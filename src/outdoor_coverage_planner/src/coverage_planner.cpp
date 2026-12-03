@@ -112,23 +112,33 @@ CoveragePlanner::CoveragePlanner(const PlanningGrid & grid, const VehicleModel &
   // 有符号距离场下，安全外廓采样点 >= 0 才算在禁行区外。
   // 轮廓段本身要贴着 0.5m 安全边界走，端点额外净距可能只有几厘米；
   // 因此起终点允许 5mm 裕量，而运动基元内部要求 1cm，避免转场插值产生负净距。
+  //这不是“把安全距离放宽”，而是给同一张有符号距离场设了两个不同的检查门槛。poseSafe() 会把车辆安全外廓的采样点变换到世界坐标后查表；采样值 ≥ 0 表示外廓在禁行区外，
+  // margin 是额外要求的净距。贴边轮廓段的端点本身可能只剩几厘米净距，如果端点也要求 1cm，合法的贴边段就没法当转场端点；但转场基元内部和终点插值还会进一步吃掉净距，
+  // 所以那里仍必须保持 1cm。
   cfg_.astar.clearance_margin = 0.01;
   cfg_.astar.start_goal_margin = 0.005;
   // 连接器可能需要在多个障碍之间绕行；默认 2s 对长距离转场太短。
+  #HybridAStarConfig 的默认值是 clearance_margin=0.02 、start_goal_margin=0.005 、max_plan_time_sec=2.0、 max_expansions=150000。
+  #把前者压到 0.01、保留后者 0.005，并把时间和节点上限用 std::max 抬到 6s / 50 万。调用者就算只构造了默认 CoveragePlannerConfig，也不会因为漏改 cfg_.astar 而得到 2s 就放弃的长距离转场。
   cfg_.astar.max_plan_time_sec = std::max(cfg_.astar.max_plan_time_sec, 6.0);
   cfg_.astar.max_expansions = std::max(cfg_.astar.max_expansions, 500000);
 }
 
+// 这段函数做的是一个标准的 2×2 PCA：把栅格点集的中心和“散布形状”算出来，再取方差最大的方向作为车道走向。
 // 用 PCA 估计点集的主方向，作为牛耕车道的走向。
 // 为什么不用固定 0°/90°：作业区通常是不规则多边形，沿长轴走行车道数最少、
 // 转弯最少；PCA 的主特征向量就是这个“最长方向”，且对栅格噪声不敏感。
 Vec2 CoveragePlanner::principalDirection(const std::vector<Vec2> & pts)
 {
+  #pts.size() < 2 时返回 (1,0)。调用方 generateLanes() 已经要求至少 20 个点，所以这是通用函数的防御性写法。
   if (pts.size() < 2) {return {1.0, 0.0};}
+  #求质心：把所有世界坐标点相加再除以数量，得到 mean。 PCA 必须围绕数据中心做，否则算出来的是点集相对原点的“扇形偏向”，不是点集自身的长轴。
   Vec2 mean{0.0, 0.0};
   for (const auto & p : pts) {mean += p;}
   mean = mean / static_cast<double>(pts.size());
 
+  #累加协方差：cxx += dx*dx、cxy += dx*dy、cyy += dy*dy 构造的是未归一化的 2×2 协方差矩阵，
+  #没有除以点数 N 是故意的：这里只要特征向量的方向，而整体乘以同一个正比例因子不会改变方向，θ 只取决于比值 2cxy / (cxx−cyy)。除以 N 或 N−1 结果完全一样。
   double cxx = 0.0;
   double cxy = 0.0;
   double cyy = 0.0;
@@ -139,10 +149,16 @@ Vec2 CoveragePlanner::principalDirection(const std::vector<Vec2> & pts)
     cxy += dx * dy;
     cyy += dy * dy;
   }
-  // 2x2 协方差矩阵的主特征向量角度
+  // 对对称矩阵 C，方差最大的方向（主特征向量）角度满足 tan(2θ) = 2cxy / (cxx−cyy)    θ = ½ · atan2(2cxy, cxx − cyy)
+  //用 atan2 而不是 atan 有两个好处：能正确判断象限；当 cxx == cyy（点集接近各向同性）时不会除零。几个边界情形可以自检：
+  // cxx > cyy, cxy = 0 → atan2(0, +) = 0 → θ = 0，沿 x 轴，正确；
+  // cxx < cyy, cxy = 0 → atan2(0, −) = π → θ = π/2，沿 y 轴，正确；
+  // cxx == cyy, cxy > 0 → θ = π/4，沿正对角线，正确。
+
   const double theta = 0.5 * std::atan2(2.0 * cxy, cxx - cyy);
   Vec2 u(std::cos(theta), std::sin(theta));
-  // 统一朝向，保证结果可复现
+  // 统一朝向，保证结果可复现,特征向量本身有符号歧义：u 和 −u 都是合法特征向量。atan2 折半后 θ ∈ (−π/2, π/2]，通常 cosθ > 0，
+  // 但接近竖直时 u.x 可能落在零附近且符号被浮点误差左右。这句把结果固定为“x 分量为正；若 x≈0 则 y 为正”。
   if (u.x < 0.0 || (std::fabs(u.x) < 1e-9 && u.y < 0.0)) {u = u * -1.0;}
   return u;
 }
