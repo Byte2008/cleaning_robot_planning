@@ -1,0 +1,255 @@
+{
+  "boundary_distance": {
+    "forbidden": {
+      "max": 8.004997253417969,
+      "mean": 2.6856478407637567,
+      "median": 2.284008502960205,
+      "min": 0.9843109250068665,
+      "p95": 5.727271747589111
+    },
+    "partition_boundary": {
+      "max": 7.026237964630127,
+      "mean": 1.7206693792729946,
+      "median": 1.3144795894622803,
+      "min": -0.07979549467563629,
+      "p95": 4.756471490859982
+    },
+    "prohibit_boundary": {
+      "max": 48.65761947631836,
+      "mean": 10.202294893305314,
+      "median": 4.961606025695801,
+      "min": 1.0188497304916382,
+      "p95": 35.87771797180175
+    },
+    "work_boundary": {
+      "max": 15.05629825592041,
+      "mean": 5.034546676271672,
+      "median": 4.204741477966309,
+      "min": 0.9956526756286621,
+      "p95": 11.502975463867182
+    }
+  },
+  "coverage": {
+    "coverage_ratio": 0.9350637756923911,
+    "covered_area_m2": 2618.59,
+    "disconnection_count": 13,
+    "executed_segments": 267,
+    "generated_segments": 267,
+    "island_count": 1,
+    "leg_count": 14,
+    "planned_island_count": 1,
+    "target_area_m2": 2800.4400000000005,
+    "uncovered_area_m2": 181.85000000000036,
+    "unreachable_segments": 0
+  },
+  "path": {
+    "cleaning_length_m": 2548.481757641453,
+    "estimated_time_s": 8577.966728254925,
+    "min_clearance_extra_m": 0.005034324713051319,
+    "min_physical_clearance_to_forbidden_m": 0.5050343247130513,
+    "safety_violation_samples": 0,
+    "sample_count": 34695,
+    "total_length_m": 3431.1866913019703,
+    "transit_length_m": 882.7049336605172
+  },
+  "planning": {
+    "contour_enabled": true,
+    "contour_offset_m": 1.05,
+    "coverage_includes_transit": true,
+    "grid_resolution_m": 0.1,
+    "interior_clearance_m": 1.6,
+    "lane_end_margin_m": 0.25,
+    "min_segment_length_m": 0.6
+  },
+  "tours": [
+    {
+      "cleaning_length_m": 27.749999999999904,
+      "complete": false,
+      "disconnected_start": false,
+      "id": 0,
+      "island_id": 0,
+      "samples": 302,
+      "segments_executed": 3,
+      "total_length_m": 29.76290294963408,
+      "transit_length_m": 2.0129029496341744,
+      "unreachable_segments": []
+    },
+    {
+      "cleaning_length_m": 248.8980881443896,
+      "complete": false,
+      "disconnected_start": true,
+      "id": 1,
+      "island_id": 0,
+      "samples": 3803,
+      "segments_executed": 44,
+      "total_length_m": 376.27653142531096,
+      "transit_length_m": 127.37844328092135,
+      "unreachable_segments": []
+    },
+    {
+      "cleaning_length_m": 352.7498280005851,
+      "complete": false,
+      "disconnected_start": true,
+      "id": 2,
+      "island_id": 0,
+      "samples": 4400,
+      "segments_executed": 30,
+      "total_length_m": 436.100494307894,
+      "transit_length_m": 83.35066630730884,
+      "unreachable_segments": []
+    },
+    {
+      "cleaning_length_m": 261.12534855299486,
+      "complete": false,
+      "disconnected_start": true,
+      "id": 3,
+      "island_id": 0,
+      "samples": 3739,
+      "segments_executed": 41,
+      "total_length_m": 367.90067935798584,
+      "transit_length_m": 106.77533080499094,
+      "unreachable_segments": []
+    },
+    {
+      "cleaning_length_m": 0.750000000000004,
+      "complete": false,
+      "disconnected_start": true,
+      "id": 4,
+      "island_id": 0,
+      "samples": 9,
+      "segments_executed": 1,
+      "total_length_m": 0.750000000000004,
+      "transit_length_m": 0.0,
+      "unreachable_segments": []
+    },
+    {
+      "cleaning_length_m": 1289.416864515082,
+      "complete": false,
+      "disconnected_start": true,
+      "id": 5,
+      "island_id": 0,
+      "samples": 17108,
+      "segments_executed": 108,
+      "total_length_m": 1693.4438072608416,
+      "transit_length_m": 404.02694274575964,
+      "unreachable_segments": []
+    },
+    {
+      "cleaning_length_m": 75.64762085766554,
+      "complete": false,
+      "disconnected_start": true,
+      "id": 6,
+      "island_id": 0,
+      "samples": 864,
+      "segments_executed": 3,
+      "total_length_m": 85.98761479330815,
+      "transit_length_m": 10.339993935642608,
+      "unreachable_segments": []
+    },
+    {
+      "cleaning_length_m": 66.09999999999997,
+      "complete": false,
+      "disconnected_start": true,
+      "id": 7,
+      "island_id": 0,
+      "samples": 1056,
+      "segments_executed": 8,
+      "total_length_m": 104.18499172152588,
+      "transit_length_m": 38.08499172152592,
+      "unreachable_segments": []
+    },
+    {
+      "cleaning_length_m": 17.349999999999987,
+      "complete": false,
+      "disconnected_start": true,
+      "id": 8,
+      "island_id": 0,
+      "samples": 324,
+      "segments_executed": 5,
+      "total_length_m": 31.981356381705385,
+      "transit_length_m": 14.631356381705398,
+      "unreachable_segments": []
+    },
+    {
+      "cleaning_length_m": 74.5998548622759,
+      "complete": false,
+      "disconnected_start": true,
+      "id": 9,
+      "island_id": 0,
+      "samples": 1042,
+      "segments_executed": 7,
+      "total_length_m": 102.65690611350578,
+      "transit_length_m": 28.05705125122988,
+      "unreachable_segments": []
+    },
+    {
+      "cleaning_length_m": 98.40000000000126,
+      "complete": false,
+      "disconnected_start": true,
+      "id": 10,
+      "island_id": 0,
+      "samples": 1030,
+      "segments_executed": 2,
+      "total_length_m": 102.77751825506544,
+      "transit_length_m": 4.377518255064195,
+      "unreachable_segments": []
+    },
+    {
+      "cleaning_length_m": 24.894152708458947,
+      "complete": false,
+      "disconnected_start": true,
+      "id": 11,
+      "island_id": 0,
+      "samples": 907,
+      "segments_executed": 13,
+      "total_length_m": 88.5638887351934,
+      "transit_length_m": 63.669736026734455,
+      "unreachable_segments": []
+    },
+    {
+      "cleaning_length_m": 1.949999999999998,
+      "complete": false,
+      "disconnected_start": true,
+      "id": 12,
+      "island_id": 0,
+      "samples": 21,
+      "segments_executed": 1,
+      "total_length_m": 1.949999999999998,
+      "transit_length_m": 0.0,
+      "unreachable_segments": []
+    },
+    {
+      "cleaning_length_m": 8.850000000000005,
+      "complete": true,
+      "disconnected_start": true,
+      "id": 13,
+      "island_id": 0,
+      "samples": 90,
+      "segments_executed": 1,
+      "total_length_m": 8.850000000000005,
+      "transit_length_m": 0.0,
+      "unreachable_segments": []
+    }
+  ],
+  "vehicle": {
+    "brush_center_distance_m": 0.61049,
+    "brush_radius_m": 0.191,
+    "lane_pitch_used_m": 0.89249,
+    "model_id": "front_dual_brush_191_frames_gzsim8_20261129_v2",
+    "overlap_required_m": 0.1,
+    "planning_min_turning_radius_m": 0.8270821405296154,
+    "reverse_speed_m_s": 0.3,
+    "safety_distance_m": 0.5,
+    "speed_range_m_s": [
+      0.3,
+      0.5
+    ],
+    "sweep_width_m": 0.99249,
+    "vehicle_size_m": [
+      1.4595,
+      0.7,
+      1.214
+    ],
+    "wheelbase_m": 0.7989
+  }
+}

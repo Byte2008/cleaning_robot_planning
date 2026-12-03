@@ -1,0 +1,55 @@
+[0.036s] Invoking command in '/home/qin/akeman_path/build/outdoor_coverage_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/qin/akeman_path/build/outdoor_coverage_planner -- -j16 -l16
+[0.192s] [  6%] Building CXX object CMakeFiles/coverage_core.dir/src/io_utils.cpp.o
+[0.926s] /home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp: In function ‘bool ocp::{anonymous}::segmentsIntersect(const ocp::Vec2&, const ocp::Vec2&, const ocp::Vec2&, const ocp::Vec2&)’:
+[0.926s] /home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp:61:45: error: call of overloaded ‘pointOnSegment(const ocp::Vec2&, const ocp::Vec2&, const ocp::Vec2&)’ is ambiguous
+[0.926s]    61 |   if (std::abs(d1) <= kEps && pointOnSegment(c, d, a)) {return true;}
+[0.926s]       |                               ~~~~~~~~~~~~~~^~~~~~~~~
+[0.927s] /home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp:43:6: note: candidate: ‘bool ocp::{anonymous}::pointOnSegment(const ocp::Vec2&, const ocp::Vec2&, const ocp::Vec2&)’
+[0.927s]    43 | bool pointOnSegment(const Vec2 & a, const Vec2 & b, const Vec2 & p)
+[0.927s]       |      ^~~~~~~~~~~~~~
+[0.927s] In file included from /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/io_utils.hpp:12,
+[0.927s]                  from /home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp:1:
+[0.927s] /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/geometry.hpp:107:6: note: candidate: ‘bool ocp::pointOnSegment(const Vec2&, const Vec2&, const Vec2&, double)’
+[0.928s]   107 | bool pointOnSegment(const Vec2 & p, const Vec2 & a, const Vec2 & b, double tol = 1e-6);
+[0.928s]       |      ^~~~~~~~~~~~~~
+[0.928s] /home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp:62:45: error: call of overloaded ‘pointOnSegment(const ocp::Vec2&, const ocp::Vec2&, const ocp::Vec2&)’ is ambiguous
+[0.928s]    62 |   if (std::abs(d2) <= kEps && pointOnSegment(c, d, b)) {return true;}
+[0.928s]       |                               ~~~~~~~~~~~~~~^~~~~~~~~
+[0.928s] /home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp:43:6: note: candidate: ‘bool ocp::{anonymous}::pointOnSegment(const ocp::Vec2&, const ocp::Vec2&, const ocp::Vec2&)’
+[0.929s]    43 | bool pointOnSegment(const Vec2 & a, const Vec2 & b, const Vec2 & p)
+[0.929s]       |      ^~~~~~~~~~~~~~
+[0.929s] /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/geometry.hpp:107:6: note: candidate: ‘bool ocp::pointOnSegment(const Vec2&, const Vec2&, const Vec2&, double)’
+[0.929s]   107 | bool pointOnSegment(const Vec2 & p, const Vec2 & a, const Vec2 & b, double tol = 1e-6);
+[0.929s]       |      ^~~~~~~~~~~~~~
+[0.929s] /home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp:63:45: error: call of overloaded ‘pointOnSegment(const ocp::Vec2&, const ocp::Vec2&, const ocp::Vec2&)’ is ambiguous
+[0.930s]    63 |   if (std::abs(d3) <= kEps && pointOnSegment(a, b, c)) {return true;}
+[0.930s]       |                               ~~~~~~~~~~~~~~^~~~~~~~~
+[0.930s] /home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp:43:6: note: candidate: ‘bool ocp::{anonymous}::pointOnSegment(const ocp::Vec2&, const ocp::Vec2&, const ocp::Vec2&)’
+[0.930s]    43 | bool pointOnSegment(const Vec2 & a, const Vec2 & b, const Vec2 & p)
+[0.931s]       |      ^~~~~~~~~~~~~~
+[0.931s] /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/geometry.hpp:107:6: note: candidate: ‘bool ocp::pointOnSegment(const Vec2&, const Vec2&, const Vec2&, double)’
+[0.931s]   107 | bool pointOnSegment(const Vec2 & p, const Vec2 & a, const Vec2 & b, double tol = 1e-6);
+[0.931s]       |      ^~~~~~~~~~~~~~
+[0.931s] /home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp:64:45: error: call of overloaded ‘pointOnSegment(const ocp::Vec2&, const ocp::Vec2&, const ocp::Vec2&)’ is ambiguous
+[0.931s]    64 |   if (std::abs(d4) <= kEps && pointOnSegment(a, b, d)) {return true;}
+[0.932s]       |                               ~~~~~~~~~~~~~~^~~~~~~~~
+[0.932s] /home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp:43:6: note: candidate: ‘bool ocp::{anonymous}::pointOnSegment(const ocp::Vec2&, const ocp::Vec2&, const ocp::Vec2&)’
+[0.932s]    43 | bool pointOnSegment(const Vec2 & a, const Vec2 & b, const Vec2 & p)
+[0.932s]       |      ^~~~~~~~~~~~~~
+[0.932s] /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/geometry.hpp:107:6: note: candidate: ‘bool ocp::pointOnSegment(const Vec2&, const Vec2&, const Vec2&, double)’
+[0.933s]   107 | bool pointOnSegment(const Vec2 & p, const Vec2 & a, const Vec2 & b, double tol = 1e-6);
+[0.933s]       |      ^~~~~~~~~~~~~~
+[0.933s] /home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp: In function ‘bool ocp::{anonymous}::isSimplePolygon(const std::vector<ocp::Vec2>&)’:
+[0.933s] /home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp:77:28: error: call of overloaded ‘segmentsIntersect(const __gnu_cxx::__alloc_traits<std::allocator<ocp::Vec2>, ocp::Vec2>::value_type&, const __gnu_cxx::__alloc_traits<std::allocator<ocp::Vec2>, ocp::Vec2>::value_type&, const __gnu_cxx::__alloc_traits<std::allocator<ocp::Vec2>, ocp::Vec2>::value_type&, const __gnu_cxx::__alloc_traits<std::allocator<ocp::Vec2>, ocp::Vec2>::value_type&)’ is ambiguous
+[0.933s]    77 |       if (segmentsIntersect(poly[i], poly[i_next], poly[j], poly[j_next])) {
+[0.934s]       |           ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[0.934s] /home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp:49:6: note: candidate: ‘bool ocp::{anonymous}::segmentsIntersect(const ocp::Vec2&, const ocp::Vec2&, const ocp::Vec2&, const ocp::Vec2&)’
+[0.934s]    49 | bool segmentsIntersect(const Vec2 & a, const Vec2 & b, const Vec2 & c, const Vec2 & d)
+[0.934s]       |      ^~~~~~~~~~~~~~~~~
+[0.934s] /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/geometry.hpp:109:6: note: candidate: ‘bool ocp::segmentsIntersect(const Vec2&, const Vec2&, const Vec2&, const Vec2&)’
+[0.935s]   109 | bool segmentsIntersect(const Vec2 & a, const Vec2 & b, const Vec2 & c, const Vec2 & d);
+[0.935s]       |      ^~~~~~~~~~~~~~~~~
+[1.442s] gmake[2]: *** [CMakeFiles/coverage_core.dir/build.make:202: CMakeFiles/coverage_core.dir/src/io_utils.cpp.o] Error 1
+[1.443s] gmake[1]: *** [CMakeFiles/Makefile2:141: CMakeFiles/coverage_core.dir/all] Error 2
+[1.443s] gmake: *** [Makefile:146: all] Error 2
+[1.445s] Invoked command in '/home/qin/akeman_path/build/outdoor_coverage_planner' returned '2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/qin/akeman_path/build/outdoor_coverage_planner -- -j16 -l16

@@ -1,0 +1,4 @@
+source;share/outdoor_coverage_planner/local_setup.bash
+source;share/outdoor_coverage_planner/local_setup.dsv
+source;share/outdoor_coverage_planner/local_setup.sh
+source;share/outdoor_coverage_planner/local_setup.zsh

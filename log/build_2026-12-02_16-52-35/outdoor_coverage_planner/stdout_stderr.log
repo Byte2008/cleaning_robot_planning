@@ -1,0 +1,47 @@
+-- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found rclcpp: 28.1.23 (/opt/ros/jazzy/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 8.4.5 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found nav_msgs: 5.3.8 (/opt/ros/jazzy/share/nav_msgs/cmake)
+-- Found visualization_msgs: 5.3.8 (/opt/ros/jazzy/share/visualization_msgs/cmake)
+-- Configuring done (0.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/qin/akeman_path/build/outdoor_coverage_planner
+[ 14%] Building CXX object CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o
+[ 14%] Building CXX object CMakeFiles/coverage_core.dir/src/geometry.cpp.o
+[ 28%] Building CXX object CMakeFiles/coverage_core.dir/src/io_utils.cpp.o
+[ 28%] Building CXX object CMakeFiles/coverage_core.dir/src/visualization.cpp.o
+[ 42%] Building CXX object CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o
+[ 42%] Building CXX object CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o
+[ 50%] Building CXX object CMakeFiles/coverage_core.dir/src/metrics.cpp.o
+[ 64%] Building CXX object CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o
+[ 64%] Building CXX object CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.o
+/home/qin/akeman_path/src/outdoor_coverage_planner/src/visualization.cpp: In function ‘ocp::{anonymous}::Canvas ocp::{anonymous}::makeCanvas(const std::vector<ocp::Vec2>&, const ocp::MapData&, const ocp::VisualizationOptions&)’:
+/home/qin/akeman_path/src/outdoor_coverage_planner/src/visualization.cpp:57:15: error: no matching function for call to ‘cv::Mat_<cv::Vec<unsigned char, 3> >::create(const int&, const int&, int)’
+   57 |   c.img.create(h, w, CV_8UC3);
+      |   ~~~~~~~~~~~~^~~~~~~~~~~~~~~
+In file included from /usr/include/opencv4/opencv2/core/mat.hpp:3773,
+                 from /usr/include/opencv4/opencv2/core.hpp:58,
+                 from /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/visualization.hpp:19,
+                 from /home/qin/akeman_path/src/outdoor_coverage_planner/src/visualization.cpp:1:
+/usr/include/opencv4/opencv2/core/mat.inl.hpp:1463:6: note: candidate: ‘void cv::Mat_<_Tp>::create(int, int) [with _Tp = cv::Vec<unsigned char, 3>]’
+ 1463 | void Mat_<_Tp>::create(int _rows, int _cols)
+      |      ^~~~~~~~~
+/usr/include/opencv4/opencv2/core/mat.inl.hpp:1463:6: note:   candidate expects 2 arguments, 3 provided
+/usr/include/opencv4/opencv2/core/mat.inl.hpp:1469:6: note: candidate: ‘void cv::Mat_<_Tp>::create(cv::Size) [with _Tp = cv::Vec<unsigned char, 3>; cv::Size = cv::Size_<int>]’
+ 1469 | void Mat_<_Tp>::create(Size _sz)
+      |      ^~~~~~~~~
+/usr/include/opencv4/opencv2/core/mat.inl.hpp:1469:6: note:   candidate expects 1 argument, 3 provided
+/usr/include/opencv4/opencv2/core/mat.inl.hpp:1475:6: note: candidate: ‘void cv::Mat_<_Tp>::create(int, const int*) [with _Tp = cv::Vec<unsigned char, 3>]’
+ 1475 | void Mat_<_Tp>::create(int _dims, const int* _sz)
+      |      ^~~~~~~~~
+/usr/include/opencv4/opencv2/core/mat.inl.hpp:1475:6: note:   candidate expects 2 arguments, 3 provided
+gmake[2]: *** [CMakeFiles/coverage_core.dir/build.make:174: CMakeFiles/coverage_core.dir/src/visualization.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[1]: *** [CMakeFiles/Makefile2:141: CMakeFiles/coverage_core.dir/all] Error 2
+gmake: *** [Makefile:146: all] Error 2

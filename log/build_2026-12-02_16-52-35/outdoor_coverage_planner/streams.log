@@ -1,0 +1,51 @@
+[0.036s] Invoking command in '/home/qin/akeman_path/build/outdoor_coverage_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/qin/akeman_path/src/outdoor_coverage_planner -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/qin/akeman_path/install/outdoor_coverage_planner
+[0.063s] -- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.381s] -- Found rclcpp: 28.1.23 (/opt/ros/jazzy/share/rclcpp/cmake)
+[0.413s] -- Found rosidl_generator_c: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.425s] -- Found rosidl_generator_cpp: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.438s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.452s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.517s] -- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[0.519s] -- Found rmw_fastrtps_cpp: 8.4.5 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[0.643s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.717s] -- Found nav_msgs: 5.3.8 (/opt/ros/jazzy/share/nav_msgs/cmake)
+[0.777s] -- Found visualization_msgs: 5.3.8 (/opt/ros/jazzy/share/visualization_msgs/cmake)
+[0.932s] -- Configuring done (0.9s)
+[0.964s] -- Generating done (0.0s)
+[0.974s] -- Build files have been written to: /home/qin/akeman_path/build/outdoor_coverage_planner
+[0.981s] Invoked command in '/home/qin/akeman_path/build/outdoor_coverage_planner' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/qin/akeman_path/src/outdoor_coverage_planner -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/qin/akeman_path/install/outdoor_coverage_planner
+[0.983s] Invoking command in '/home/qin/akeman_path/build/outdoor_coverage_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/qin/akeman_path/build/outdoor_coverage_planner -- -j16 -l16
+[1.125s] [ 14%] Building CXX object CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o
+[1.126s] [ 14%] Building CXX object CMakeFiles/coverage_core.dir/src/geometry.cpp.o
+[1.129s] [ 28%] Building CXX object CMakeFiles/coverage_core.dir/src/io_utils.cpp.o
+[1.129s] [ 28%] Building CXX object CMakeFiles/coverage_core.dir/src/visualization.cpp.o
+[1.130s] [ 42%] Building CXX object CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o
+[1.130s] [ 42%] Building CXX object CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o
+[1.131s] [ 50%] Building CXX object CMakeFiles/coverage_core.dir/src/metrics.cpp.o
+[1.132s] [ 64%] Building CXX object CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o
+[1.132s] [ 64%] Building CXX object CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.o
+[1.932s] /home/qin/akeman_path/src/outdoor_coverage_planner/src/visualization.cpp: In function ‘ocp::{anonymous}::Canvas ocp::{anonymous}::makeCanvas(const std::vector<ocp::Vec2>&, const ocp::MapData&, const ocp::VisualizationOptions&)’:
+[1.932s] /home/qin/akeman_path/src/outdoor_coverage_planner/src/visualization.cpp:57:15: error: no matching function for call to ‘cv::Mat_<cv::Vec<unsigned char, 3> >::create(const int&, const int&, int)’
+[1.932s]    57 |   c.img.create(h, w, CV_8UC3);
+[1.933s]       |   ~~~~~~~~~~~~^~~~~~~~~~~~~~~
+[1.933s] In file included from /usr/include/opencv4/opencv2/core/mat.hpp:3773,
+[1.933s]                  from /usr/include/opencv4/opencv2/core.hpp:58,
+[1.934s]                  from /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/visualization.hpp:19,
+[1.934s]                  from /home/qin/akeman_path/src/outdoor_coverage_planner/src/visualization.cpp:1:
+[1.934s] /usr/include/opencv4/opencv2/core/mat.inl.hpp:1463:6: note: candidate: ‘void cv::Mat_<_Tp>::create(int, int) [with _Tp = cv::Vec<unsigned char, 3>]’
+[1.934s]  1463 | void Mat_<_Tp>::create(int _rows, int _cols)
+[1.935s]       |      ^~~~~~~~~
+[1.935s] /usr/include/opencv4/opencv2/core/mat.inl.hpp:1463:6: note:   candidate expects 2 arguments, 3 provided
+[1.935s] /usr/include/opencv4/opencv2/core/mat.inl.hpp:1469:6: note: candidate: ‘void cv::Mat_<_Tp>::create(cv::Size) [with _Tp = cv::Vec<unsigned char, 3>; cv::Size = cv::Size_<int>]’
+[1.936s]  1469 | void Mat_<_Tp>::create(Size _sz)
+[1.936s]       |      ^~~~~~~~~
+[1.936s] /usr/include/opencv4/opencv2/core/mat.inl.hpp:1469:6: note:   candidate expects 1 argument, 3 provided
+[1.936s] /usr/include/opencv4/opencv2/core/mat.inl.hpp:1475:6: note: candidate: ‘void cv::Mat_<_Tp>::create(int, const int*) [with _Tp = cv::Vec<unsigned char, 3>]’
+[1.937s]  1475 | void Mat_<_Tp>::create(int _dims, const int* _sz)
+[1.937s]       |      ^~~~~~~~~
+[1.937s] /usr/include/opencv4/opencv2/core/mat.inl.hpp:1475:6: note:   candidate expects 2 arguments, 3 provided
+[2.066s] gmake[2]: *** [CMakeFiles/coverage_core.dir/build.make:174: CMakeFiles/coverage_core.dir/src/visualization.cpp.o] Error 1
+[2.066s] gmake[2]: *** Waiting for unfinished jobs....
+[5.340s] gmake[1]: *** [CMakeFiles/Makefile2:141: CMakeFiles/coverage_core.dir/all] Error 2
+[5.340s] gmake: *** [Makefile:146: all] Error 2
+[5.342s] Invoked command in '/home/qin/akeman_path/build/outdoor_coverage_planner' returned '2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/qin/akeman_path/build/outdoor_coverage_planner -- -j16 -l16

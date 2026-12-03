@@ -1,0 +1,206 @@
+[0.000000] (-) TimerEvent: {}
+[0.000178] (outdoor_coverage_planner) JobQueued: {'identifier': 'outdoor_coverage_planner', 'dependencies': OrderedDict()}
+[0.000287] (outdoor_coverage_planner) JobStarted: {'identifier': 'outdoor_coverage_planner'}
+[0.032606] (outdoor_coverage_planner) JobProgress: {'identifier': 'outdoor_coverage_planner', 'progress': 'cmake'}
+[0.033243] (outdoor_coverage_planner) JobProgress: {'identifier': 'outdoor_coverage_planner', 'progress': 'build'}
+[0.033884] (outdoor_coverage_planner) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/qin/akeman_path/build/outdoor_coverage_planner', '--', '-j16', '-l16'], 'cwd': '/home/qin/akeman_path/build/outdoor_coverage_planner', 'env': OrderedDict({'BUILTIN_SKILLS_SCENE': 'ide', 'ICUBE_MANAGER_LOG_DIR': '/home/qin/.config/Trae CN/logs/20261202T162854/Modular', 'GJS_DEBUG_TOPICS': 'JS ERROR;JS LOG', 'PREVIEW_PROXY_ENABLED': 'false', 'VSCODE_CWD': '/home/qin', 'PYTHONIOENCODING': 'utf-8', 'GZ_SIM_RESOURCE_PATH': '/opt/ros/jazzy/share', 'USER': 'qin', 'CFS_IPC_NAME': '/run/user/1000/vscode-ipc-76217612-0bfd-45a0-9df4-b2f433cfb694.sock', 'VSCODE_NLS_CONFIG': '{"userLocale":"zh-cn","osLocale":"en-us","resolvedLanguage":"zh-cn","defaultMessagesFile":"/usr/share/trae-cn/resources/app/out/nls.zh-cn.messages.json","locale":"zh-cn","availableLanguages":{}}', 'GZ_CONFIG_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/share/gz:/opt/ros/jazzy/opt/sdformat_vendor/share/gz:/opt/ros/jazzy/opt/gz_gui_vendor/share/gz:/opt/ros/jazzy/opt/gz_transport_vendor/share/gz:/opt/ros/jazzy/opt/gz_rendering_vendor/share/gz:/opt/ros/jazzy/opt/gz_plugin_vendor/share/gz:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/share/gz:/opt/ros/jazzy/opt/gz_msgs_vendor/share/gz:/opt/ros/jazzy/opt/gz_common_vendor/share/gz', 'GIT_EDITOR': 'true', 'ICUBE_MODULAR_DATA_DIR': '/home/qin/.config/Trae CN/ModularData', 'CI': 'true', 'XDG_SESSION_TYPE': 'wayland', 'GIT_ASKPASS': '/usr/share/trae-cn/resources/app/extensions/git/dist/askpass.sh', 'ICUBE_APP_ROOT': '/usr/share/trae-cn/resources/app', 'CLUTTER_DISABLE_MIPMAPPED_TEXT': '1', 'SHLVL': '1', 'LD_LIBRARY_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/lib:/opt/ros/jazzy/opt/gz_sensors_vendor/lib:/opt/ros/jazzy/opt/gz_physics_vendor/lib:/opt/ros/jazzy/opt/sdformat_vendor/lib:/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/opt/ortools_vendor/lib:/opt/ros/jazzy/opt/gz_gui_vendor/lib:/opt/ros/jazzy/opt/gz_transport_vendor/lib:/opt/ros/jazzy/opt/gz_rendering_vendor/lib:/opt/ros/jazzy/opt/gz_plugin_vendor/lib:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/lib:/opt/ros/jazzy/opt/gz_msgs_vendor/lib:/opt/ros/jazzy/opt/gz_common_vendor/lib:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_tools_vendor/lib:/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib:/opt/ros/jazzy/opt/gz_dartsim_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'HOME': '/home/qin', 'CHROME_DESKTOP': 'trae-cn.desktop', 'TOOLHOST_LOG_DIR': '/home/qin/.config/Trae CN/logs/20261202T162854/Modular/libtoolhost', 'OLDPWD': '/home/qin/akeman_path', 'TERM_PROGRAM_VERSION': '1.107.1', 'DESKTOP_SESSION': 'ubuntu', 'TRAE_REGION': 'i18n', 'VSCODE_IPC_HOOK': '/run/user/1000/vscode-0d86a5c7-1.10-main.sock', 'TOOLHOST_RUNTIME_MODE': 'desktop', 'TRAE_CONFIG_CHANNEL': 'trae-cn-config-channel', 'ICUBE_PRODUCT_QUALITY': 'stable', 'GIO_LAUNCHED_DESKTOP_FILE': '/usr/share/applications/trae-cn.desktop', 'ROS_PYTHON_VERSION': '3', 'GNOME_SHELL_SESSION_MODE': 'ubuntu', 'GTK_MODULES': 'gail:atk-bridge', 'PAGER': 'cat', 'VSCODE_GIT_ASKPASS_MAIN': '/usr/share/trae-cn/resources/app/extensions/git/dist/askpass-main.js', 'ICUBE_ELECTRON_PATH': '/usr/share/trae-cn/trae-cn', 'VSCODE_GIT_ASKPASS_NODE': '/usr/share/trae-cn/trae-cn', 'ICUBE_BUILD_TIME': '2026-11-30T11:06:52.188Z', 'MANAGERPID': '2110', 'TOOLHOST_RG_PATH': '/usr/share/trae-cn/resources/app/node_modules/@vscode/ripgrep/bin/rg', 'SYSTEMD_EXEC_PID': '2379', 'IM_CONFIG_CHECK_ENV': '1', 'GSM_SKIP_SSH_AGENT_WORKAROUND': 'true', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLORTERM': 'truecolor', 'NPM_CONFIG_YES': 'true', 'GIO_LAUNCHED_DESKTOP_FILE_PID': '210492', 'TRAE_JWT_TOKEN_PATH': '/home/qin/.trae-cn/trae-jwt-token', 'VSCODE_CRASH_REPORTER_PROCESS_TYPE': 'libtoolhost', 'DEBUGINFOD_URLS': 'https://debuginfod.ubuntu.com', 'TRAE_SANDBOX_STORAGE_PATH': '/home/qin/.config/Trae CN/ModularData/ai-agent/command-execution/sandbox-storage', 'IM_CONFIG_PHASE': '1', 'WAYLAND_DISPLAY': 'wayland-0', 'ROS_DISTRO': 'jazzy', 'TRAE_PROJECT_ID': '6b0fd6ed818fd0c3d60cef19', 'TOOLHOST_PATH_SUFFIX': '/usr/share/trae-cn/resources/app/node_modules/@vscode/ripgrep/bin', 'SBOX_SHM_NAME': '/sbox_policy_281383_1796204245_0', 'LOGNAME': 'qin', 'JOURNAL_STREAM': '10:18972', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'MEMORY_PRESSURE_WATCH': '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.Shell@wayland.service/memory.pressure', 'XDG_SESSION_CLASS': 'user', 'RUST_LOG': 'info', 'CFS_TOKEN': '943f219bc9ef9dce7aac1e8c682d71e7', 'USERNAME': 'qin', 'TOOLHOST_CTX_CLI_PATH': '/usr/share/trae-cn/resources/app/modules/ai-agent/bin/ctx-cli', 'TERM': 'dumb', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'SBOX_SANDBOX_LOG_DIR': '/home/qin/.config/Trae CN/logs/20261202T162854/Modular', 'ICUBE_RUST_LOG_LEVEL': 'info', 'TRAE_SANDBOX_LOG_DIR': '/home/qin/.config/Trae CN/logs/20261202T162854/Modular', 'FC_FONTATIONS': '1', 'ICUBE_PROVIDER': 'Yinli', 'ICUBE_MACHINE_ID': 'f963092dc3026203b0a40fb19c4729da90bbdf10dae8876507bea3d1793723e2', 'CARGO_TERM_COLOR': 'always', 'TRAE_USER_MESSAGE_ID': '6b0fd8038deacacec229f262', 'TRAE_CHAT_SESSION_ID': '6b0fd8038deacacec229f261', 'PATH': '/opt/ros/jazzy/opt/ortools_vendor/bin:/opt/ros/jazzy/opt/gz_msgs_vendor/bin:/opt/ros/jazzy/opt/gz_tools_vendor/bin:/opt/ros/jazzy/opt/gz_ogre_next_vendor/bin:/opt/ros/jazzy/bin:/usr/share/trae-cn/resources/app/modules/ai-agent/bin:/home/qin/.trae-cn/plugins/trae-remote-official/lark/1.0.8/bin:/home/qin/.trae-cn/tools/trae-gopls/current:/home/qin/.trae-cn/sdks/workspaces/22c8bd8e/versions/node/current:/home/qin/.trae-cn/sdks/versions/node/current:/home/qin/.trae-cn/binaries/node/versions/26.14.0/bin:/home/qin/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/usr/share/trae-cn/resources/app/node_modules/@vscode/ripgrep/bin', 'SESSION_MANAGER': 'local/qin-HP-Z2-Tower-G5-Workstation:@/tmp/.ICE-unix/2329,unix/qin-HP-Z2-Tower-G5-Workstation:/tmp/.ICE-unix/2329', 'INVOCATION_ID': '86c38d0cfd5b4d66adc5456ee7fe0bbc', 'ICUBE_ENABLE_MARSCODE_NLS': '1', 'XDG_MENU_PREFIX': 'gnome-', 'GNOME_SETUP_DISPLAY': ':1', 'TOOLHOST_FFMPEG_DIR': '/usr/share/trae-cn/resources/app/bin', 'XDG_RUNTIME_DIR': '/run/user/1000', 'GDK_BACKEND': 'x11', 'TOOLHOST_TRANSPORT': 'ipc', 'ICUBE_BUILD_VERSION': '2.3.110868', 'DISPLAY': ':0', 'LANG': 'en_US.UTF-8', 'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME', 'ICUBE_USER_DATA_DIR': '/home/qin/.trae-cn', 'TRAE_ENABLE_RECYCLE_SNAPSHOT': 'false', 'XMODIFIERS': '@im=ibus', 'TRAE_SANDBOX_DUMP_DIR': '/home/qin/.config/Trae CN/Crashpad/sandbox-pending', 'XDG_SESSION_DESKTOP': 'ubuntu', 'XAUTHORITY': '/run/user/1000/.mutter-Xwaylandauth.G4EAZ3', 'SPK_CONFIGURE_PORT': '0', 'TRAE_BRAND_NAME': 'Trae CN', 'VSCODE_GIT_IPC_HANDLE': '/run/user/1000/vscode-git-2ced7744fb.sock', 'TERM_PROGRAM': 'vscode', 'ICUBE_USE_IPV6': 'false', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'AMENT_PREFIX_PATH': '/opt/ros/jazzy', 'DEBIAN_FRONTEND': 'noninteractive', 'SHELL': '/bin/bash', 'TRAE_SANDBOX_SBOX_ID': '40f7a137488ca8a9d13305b83e1b88bf', 'TOOLHOST_IPC_SERVICE_NAME': 'toolhost', 'GIT_TERMINAL_PROMPT': '0', 'TOOLHOST_IPC_NAME': '/run/user/1000/vscode-ipc-76217612-0bfd-45a0-9df4-b2f433cfb694.sock', 'QT_ACCESSIBILITY': '1', 'NO_AT_BRIDGE': '1', 'GDMSESSION': 'ubuntu', 'TOOLHOST_SANDBOX_DISABLED': 'false', 'ICUBE_VSCODE_VERSION': '1.107.1', 'CKG_INDEXING_ENABLED': 'false', 'PYTHONUTF8': '1', 'TRAE_SANDBOX_TRACE_FILE': '/home/qin/.config/Trae CN/ModularData/ai-agent/command-execution/40f7a137488ca8a9d13305b83e1b88bf/sandbox/trace.log', 'ICUBE_QUALITY': 'stable', 'GJS_DEBUG_OUTPUT': 'stderr', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'VSCODE_GIT_ASKPASS_EXTRA_ARGS': '', 'GIT_PAGER': 'cat', 'QT_IM_MODULE': 'ibus', 'PWD': '/home/qin/akeman_path/build/outdoor_coverage_planner', 'VSCODE_CLI': '1', 'LC_ALL': 'en_US.UTF-8', 'XDG_CONFIG_DIRS': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'TERM_PRODUCT': 'TRAE', 'VSCODE_CODE_CACHE_PATH': '/home/qin/.config/Trae CN/CachedData/777b105d1500f5cc141703b7558c530188658a27', 'ICUBE_CODEMAIN_SESSION': 'fd021b89-9bc3-4271-8b7f-ffcf699455a9', 'ELECTRON_FORCE_IS_PACKAGED': 'true', 'XDG_DATA_DIRS': '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop', 'TRAE_SANDBOX_NEW_PERMISSION': '1', 'PYTHONPATH': '/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages', 'ICUBE_APP_VERSION': '3.4.28', 'ICUBE_PROXY_HOST': '127.0.0.1', 'COLCON': '1', 'CFS_TRANSPORT': 'ipc', 'MEMORY_PRESSURE_WRITE': 'c29tZSAyMDAwMDAgMjAwMDAwMAA=', 'TRAE_GLOBAL_STORAGE_DIR': '/home/qin/.config/Trae CN/User/globalStorage', 'ELECTRON_NO_ATTACH_CONSOLE': '1', 'TRAE_LANE': 'prod', 'CMAKE_PREFIX_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy', 'VSCODE_PID': '210511'}), 'shell': False}
+[0.099789] (-) TimerEvent: {}
+[0.200011] (-) TimerEvent: {}
+[0.277020] (outdoor_coverage_planner) StdoutLine: {'line': b'[ 14%] Building CXX object CMakeFiles/coverage_core.dir/src/metrics.cpp.o\n'}
+[0.277322] (outdoor_coverage_planner) StdoutLine: {'line': b'[ 14%] Building CXX object CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o\n'}
+[0.277607] (outdoor_coverage_planner) StdoutLine: {'line': b'[ 21%] Building CXX object CMakeFiles/coverage_core.dir/src/visualization.cpp.o\n'}
+[0.300118] (-) TimerEvent: {}
+[0.400411] (-) TimerEvent: {}
+[0.500653] (-) TimerEvent: {}
+[0.600911] (-) TimerEvent: {}
+[0.701149] (-) TimerEvent: {}
+[0.801352] (-) TimerEvent: {}
+[0.901546] (-) TimerEvent: {}
+[1.001759] (-) TimerEvent: {}
+[1.101978] (-) TimerEvent: {}
+[1.202236] (-) TimerEvent: {}
+[1.302540] (-) TimerEvent: {}
+[1.402811] (-) TimerEvent: {}
+[1.503079] (-) TimerEvent: {}
+[1.603370] (-) TimerEvent: {}
+[1.703620] (-) TimerEvent: {}
+[1.803880] (-) TimerEvent: {}
+[1.904130] (-) TimerEvent: {}
+[2.004363] (-) TimerEvent: {}
+[2.104615] (-) TimerEvent: {}
+[2.204856] (-) TimerEvent: {}
+[2.305087] (-) TimerEvent: {}
+[2.405326] (-) TimerEvent: {}
+[2.505561] (-) TimerEvent: {}
+[2.605793] (-) TimerEvent: {}
+[2.706016] (-) TimerEvent: {}
+[2.806235] (-) TimerEvent: {}
+[2.906388] (-) TimerEvent: {}
+[3.006574] (-) TimerEvent: {}
+[3.106759] (-) TimerEvent: {}
+[3.206943] (-) TimerEvent: {}
+[3.307168] (-) TimerEvent: {}
+[3.407386] (-) TimerEvent: {}
+[3.507606] (-) TimerEvent: {}
+[3.607793] (-) TimerEvent: {}
+[3.708017] (-) TimerEvent: {}
+[3.808247] (-) TimerEvent: {}
+[3.908392] (-) TimerEvent: {}
+[4.003281] (outdoor_coverage_planner) StdoutLine: {'line': b'[ 28%] Linking CXX shared library libcoverage_core.so\n'}
+[4.008475] (-) TimerEvent: {}
+[4.108656] (-) TimerEvent: {}
+[4.149458] (outdoor_coverage_planner) StdoutLine: {'line': b'[ 71%] Built target coverage_core\n'}
+[4.208741] (-) TimerEvent: {}
+[4.250595] (outdoor_coverage_planner) StdoutLine: {'line': b'[ 78%] Building CXX object CMakeFiles/coverage_planner_cli.dir/src/planner_cli.cpp.o\n'}
+[4.297619] (outdoor_coverage_planner) StdoutLine: {'line': b'[ 85%] Building CXX object CMakeFiles/coverage_planner_node.dir/src/planner_node.cpp.o\n'}
+[4.308846] (-) TimerEvent: {}
+[4.409046] (-) TimerEvent: {}
+[4.509221] (-) TimerEvent: {}
+[4.609377] (-) TimerEvent: {}
+[4.709551] (-) TimerEvent: {}
+[4.809728] (-) TimerEvent: {}
+[4.909903] (-) TimerEvent: {}
+[5.010083] (-) TimerEvent: {}
+[5.110264] (-) TimerEvent: {}
+[5.210456] (-) TimerEvent: {}
+[5.310661] (-) TimerEvent: {}
+[5.410842] (-) TimerEvent: {}
+[5.511021] (-) TimerEvent: {}
+[5.611216] (-) TimerEvent: {}
+[5.711418] (-) TimerEvent: {}
+[5.811626] (-) TimerEvent: {}
+[5.869047] (outdoor_coverage_planner) StdoutLine: {'line': b'[ 92%] Linking CXX executable coverage_planner_cli\n'}
+[5.911747] (-) TimerEvent: {}
+[6.011989] (-) TimerEvent: {}
+[6.112212] (-) TimerEvent: {}
+[6.212410] (-) TimerEvent: {}
+[6.312664] (-) TimerEvent: {}
+[6.313081] (outdoor_coverage_planner) StdoutLine: {'line': b'[ 92%] Built target coverage_planner_cli\n'}
+[6.412753] (-) TimerEvent: {}
+[6.512943] (-) TimerEvent: {}
+[6.613134] (-) TimerEvent: {}
+[6.713391] (-) TimerEvent: {}
+[6.813589] (-) TimerEvent: {}
+[6.913788] (-) TimerEvent: {}
+[7.013997] (-) TimerEvent: {}
+[7.114197] (-) TimerEvent: {}
+[7.214350] (-) TimerEvent: {}
+[7.314560] (-) TimerEvent: {}
+[7.414789] (-) TimerEvent: {}
+[7.514987] (-) TimerEvent: {}
+[7.615187] (-) TimerEvent: {}
+[7.715409] (-) TimerEvent: {}
+[7.815620] (-) TimerEvent: {}
+[7.915830] (-) TimerEvent: {}
+[8.016061] (-) TimerEvent: {}
+[8.116266] (-) TimerEvent: {}
+[8.216461] (-) TimerEvent: {}
+[8.316661] (-) TimerEvent: {}
+[8.416942] (-) TimerEvent: {}
+[8.517175] (-) TimerEvent: {}
+[8.617361] (-) TimerEvent: {}
+[8.717571] (-) TimerEvent: {}
+[8.817762] (-) TimerEvent: {}
+[8.917957] (-) TimerEvent: {}
+[9.018208] (-) TimerEvent: {}
+[9.118431] (-) TimerEvent: {}
+[9.218669] (-) TimerEvent: {}
+[9.318890] (-) TimerEvent: {}
+[9.419086] (-) TimerEvent: {}
+[9.519331] (-) TimerEvent: {}
+[9.619523] (-) TimerEvent: {}
+[9.719726] (-) TimerEvent: {}
+[9.819978] (-) TimerEvent: {}
+[9.920178] (-) TimerEvent: {}
+[10.020344] (-) TimerEvent: {}
+[10.120559] (-) TimerEvent: {}
+[10.220769] (-) TimerEvent: {}
+[10.320976] (-) TimerEvent: {}
+[10.421236] (-) TimerEvent: {}
+[10.521458] (-) TimerEvent: {}
+[10.621734] (-) TimerEvent: {}
+[10.721971] (-) TimerEvent: {}
+[10.822221] (-) TimerEvent: {}
+[10.922494] (-) TimerEvent: {}
+[11.022704] (-) TimerEvent: {}
+[11.122927] (-) TimerEvent: {}
+[11.223116] (-) TimerEvent: {}
+[11.323305] (-) TimerEvent: {}
+[11.423537] (-) TimerEvent: {}
+[11.523777] (-) TimerEvent: {}
+[11.624020] (-) TimerEvent: {}
+[11.724264] (-) TimerEvent: {}
+[11.824499] (-) TimerEvent: {}
+[11.924742] (-) TimerEvent: {}
+[12.024973] (-) TimerEvent: {}
+[12.125192] (-) TimerEvent: {}
+[12.225431] (-) TimerEvent: {}
+[12.325628] (-) TimerEvent: {}
+[12.425855] (-) TimerEvent: {}
+[12.526084] (-) TimerEvent: {}
+[12.626329] (-) TimerEvent: {}
+[12.726535] (-) TimerEvent: {}
+[12.826791] (-) TimerEvent: {}
+[12.927001] (-) TimerEvent: {}
+[13.027248] (-) TimerEvent: {}
+[13.127465] (-) TimerEvent: {}
+[13.227677] (-) TimerEvent: {}
+[13.327885] (-) TimerEvent: {}
+[13.428132] (-) TimerEvent: {}
+[13.528394] (-) TimerEvent: {}
+[13.615257] (outdoor_coverage_planner) StdoutLine: {'line': b'[100%] Linking CXX executable coverage_planner_node\n'}
+[13.628483] (-) TimerEvent: {}
+[13.728670] (-) TimerEvent: {}
+[13.828924] (-) TimerEvent: {}
+[13.929145] (-) TimerEvent: {}
+[14.029374] (-) TimerEvent: {}
+[14.129590] (-) TimerEvent: {}
+[14.144666] (outdoor_coverage_planner) StdoutLine: {'line': b'[100%] Built target coverage_planner_node\n'}
+[14.163476] (outdoor_coverage_planner) CommandEnded: {'returncode': 0}
+[14.164174] (outdoor_coverage_planner) JobProgress: {'identifier': 'outdoor_coverage_planner', 'progress': 'install'}
+[14.188830] (outdoor_coverage_planner) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/qin/akeman_path/build/outdoor_coverage_planner'], 'cwd': '/home/qin/akeman_path/build/outdoor_coverage_planner', 'env': OrderedDict({'BUILTIN_SKILLS_SCENE': 'ide', 'ICUBE_MANAGER_LOG_DIR': '/home/qin/.config/Trae CN/logs/20261202T162854/Modular', 'GJS_DEBUG_TOPICS': 'JS ERROR;JS LOG', 'PREVIEW_PROXY_ENABLED': 'false', 'VSCODE_CWD': '/home/qin', 'PYTHONIOENCODING': 'utf-8', 'GZ_SIM_RESOURCE_PATH': '/opt/ros/jazzy/share', 'USER': 'qin', 'CFS_IPC_NAME': '/run/user/1000/vscode-ipc-76217612-0bfd-45a0-9df4-b2f433cfb694.sock', 'VSCODE_NLS_CONFIG': '{"userLocale":"zh-cn","osLocale":"en-us","resolvedLanguage":"zh-cn","defaultMessagesFile":"/usr/share/trae-cn/resources/app/out/nls.zh-cn.messages.json","locale":"zh-cn","availableLanguages":{}}', 'GZ_CONFIG_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/share/gz:/opt/ros/jazzy/opt/sdformat_vendor/share/gz:/opt/ros/jazzy/opt/gz_gui_vendor/share/gz:/opt/ros/jazzy/opt/gz_transport_vendor/share/gz:/opt/ros/jazzy/opt/gz_rendering_vendor/share/gz:/opt/ros/jazzy/opt/gz_plugin_vendor/share/gz:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/share/gz:/opt/ros/jazzy/opt/gz_msgs_vendor/share/gz:/opt/ros/jazzy/opt/gz_common_vendor/share/gz', 'GIT_EDITOR': 'true', 'ICUBE_MODULAR_DATA_DIR': '/home/qin/.config/Trae CN/ModularData', 'CI': 'true', 'XDG_SESSION_TYPE': 'wayland', 'GIT_ASKPASS': '/usr/share/trae-cn/resources/app/extensions/git/dist/askpass.sh', 'ICUBE_APP_ROOT': '/usr/share/trae-cn/resources/app', 'CLUTTER_DISABLE_MIPMAPPED_TEXT': '1', 'SHLVL': '1', 'LD_LIBRARY_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/lib:/opt/ros/jazzy/opt/gz_sensors_vendor/lib:/opt/ros/jazzy/opt/gz_physics_vendor/lib:/opt/ros/jazzy/opt/sdformat_vendor/lib:/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/opt/ortools_vendor/lib:/opt/ros/jazzy/opt/gz_gui_vendor/lib:/opt/ros/jazzy/opt/gz_transport_vendor/lib:/opt/ros/jazzy/opt/gz_rendering_vendor/lib:/opt/ros/jazzy/opt/gz_plugin_vendor/lib:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/lib:/opt/ros/jazzy/opt/gz_msgs_vendor/lib:/opt/ros/jazzy/opt/gz_common_vendor/lib:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_tools_vendor/lib:/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib:/opt/ros/jazzy/opt/gz_dartsim_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'HOME': '/home/qin', 'CHROME_DESKTOP': 'trae-cn.desktop', 'TOOLHOST_LOG_DIR': '/home/qin/.config/Trae CN/logs/20261202T162854/Modular/libtoolhost', 'OLDPWD': '/home/qin/akeman_path', 'TERM_PROGRAM_VERSION': '1.107.1', 'DESKTOP_SESSION': 'ubuntu', 'TRAE_REGION': 'i18n', 'VSCODE_IPC_HOOK': '/run/user/1000/vscode-0d86a5c7-1.10-main.sock', 'TOOLHOST_RUNTIME_MODE': 'desktop', 'TRAE_CONFIG_CHANNEL': 'trae-cn-config-channel', 'ICUBE_PRODUCT_QUALITY': 'stable', 'GIO_LAUNCHED_DESKTOP_FILE': '/usr/share/applications/trae-cn.desktop', 'ROS_PYTHON_VERSION': '3', 'GNOME_SHELL_SESSION_MODE': 'ubuntu', 'GTK_MODULES': 'gail:atk-bridge', 'PAGER': 'cat', 'VSCODE_GIT_ASKPASS_MAIN': '/usr/share/trae-cn/resources/app/extensions/git/dist/askpass-main.js', 'ICUBE_ELECTRON_PATH': '/usr/share/trae-cn/trae-cn', 'VSCODE_GIT_ASKPASS_NODE': '/usr/share/trae-cn/trae-cn', 'ICUBE_BUILD_TIME': '2026-11-30T11:06:52.188Z', 'MANAGERPID': '2110', 'TOOLHOST_RG_PATH': '/usr/share/trae-cn/resources/app/node_modules/@vscode/ripgrep/bin/rg', 'SYSTEMD_EXEC_PID': '2379', 'IM_CONFIG_CHECK_ENV': '1', 'GSM_SKIP_SSH_AGENT_WORKAROUND': 'true', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLORTERM': 'truecolor', 'NPM_CONFIG_YES': 'true', 'GIO_LAUNCHED_DESKTOP_FILE_PID': '210492', 'TRAE_JWT_TOKEN_PATH': '/home/qin/.trae-cn/trae-jwt-token', 'VSCODE_CRASH_REPORTER_PROCESS_TYPE': 'libtoolhost', 'DEBUGINFOD_URLS': 'https://debuginfod.ubuntu.com', 'TRAE_SANDBOX_STORAGE_PATH': '/home/qin/.config/Trae CN/ModularData/ai-agent/command-execution/sandbox-storage', 'IM_CONFIG_PHASE': '1', 'WAYLAND_DISPLAY': 'wayland-0', 'ROS_DISTRO': 'jazzy', 'TRAE_PROJECT_ID': '6b0fd6ed818fd0c3d60cef19', 'TOOLHOST_PATH_SUFFIX': '/usr/share/trae-cn/resources/app/node_modules/@vscode/ripgrep/bin', 'SBOX_SHM_NAME': '/sbox_policy_281383_1796204245_0', 'LOGNAME': 'qin', 'JOURNAL_STREAM': '10:18972', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'MEMORY_PRESSURE_WATCH': '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.Shell@wayland.service/memory.pressure', 'XDG_SESSION_CLASS': 'user', 'RUST_LOG': 'info', 'CFS_TOKEN': '943f219bc9ef9dce7aac1e8c682d71e7', 'USERNAME': 'qin', 'TOOLHOST_CTX_CLI_PATH': '/usr/share/trae-cn/resources/app/modules/ai-agent/bin/ctx-cli', 'TERM': 'dumb', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'SBOX_SANDBOX_LOG_DIR': '/home/qin/.config/Trae CN/logs/20261202T162854/Modular', 'ICUBE_RUST_LOG_LEVEL': 'info', 'TRAE_SANDBOX_LOG_DIR': '/home/qin/.config/Trae CN/logs/20261202T162854/Modular', 'FC_FONTATIONS': '1', 'ICUBE_PROVIDER': 'Yinli', 'ICUBE_MACHINE_ID': 'f963092dc3026203b0a40fb19c4729da90bbdf10dae8876507bea3d1793723e2', 'CARGO_TERM_COLOR': 'always', 'TRAE_USER_MESSAGE_ID': '6b0fd8038deacacec229f262', 'TRAE_CHAT_SESSION_ID': '6b0fd8038deacacec229f261', 'PATH': '/opt/ros/jazzy/opt/ortools_vendor/bin:/opt/ros/jazzy/opt/gz_msgs_vendor/bin:/opt/ros/jazzy/opt/gz_tools_vendor/bin:/opt/ros/jazzy/opt/gz_ogre_next_vendor/bin:/opt/ros/jazzy/bin:/usr/share/trae-cn/resources/app/modules/ai-agent/bin:/home/qin/.trae-cn/plugins/trae-remote-official/lark/1.0.8/bin:/home/qin/.trae-cn/tools/trae-gopls/current:/home/qin/.trae-cn/sdks/workspaces/22c8bd8e/versions/node/current:/home/qin/.trae-cn/sdks/versions/node/current:/home/qin/.trae-cn/binaries/node/versions/26.14.0/bin:/home/qin/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/usr/share/trae-cn/resources/app/node_modules/@vscode/ripgrep/bin', 'SESSION_MANAGER': 'local/qin-HP-Z2-Tower-G5-Workstation:@/tmp/.ICE-unix/2329,unix/qin-HP-Z2-Tower-G5-Workstation:/tmp/.ICE-unix/2329', 'INVOCATION_ID': '86c38d0cfd5b4d66adc5456ee7fe0bbc', 'ICUBE_ENABLE_MARSCODE_NLS': '1', 'XDG_MENU_PREFIX': 'gnome-', 'GNOME_SETUP_DISPLAY': ':1', 'TOOLHOST_FFMPEG_DIR': '/usr/share/trae-cn/resources/app/bin', 'XDG_RUNTIME_DIR': '/run/user/1000', 'GDK_BACKEND': 'x11', 'TOOLHOST_TRANSPORT': 'ipc', 'ICUBE_BUILD_VERSION': '2.3.110868', 'DISPLAY': ':0', 'LANG': 'en_US.UTF-8', 'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME', 'ICUBE_USER_DATA_DIR': '/home/qin/.trae-cn', 'TRAE_ENABLE_RECYCLE_SNAPSHOT': 'false', 'XMODIFIERS': '@im=ibus', 'TRAE_SANDBOX_DUMP_DIR': '/home/qin/.config/Trae CN/Crashpad/sandbox-pending', 'XDG_SESSION_DESKTOP': 'ubuntu', 'XAUTHORITY': '/run/user/1000/.mutter-Xwaylandauth.G4EAZ3', 'SPK_CONFIGURE_PORT': '0', 'TRAE_BRAND_NAME': 'Trae CN', 'VSCODE_GIT_IPC_HANDLE': '/run/user/1000/vscode-git-2ced7744fb.sock', 'TERM_PROGRAM': 'vscode', 'ICUBE_USE_IPV6': 'false', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'AMENT_PREFIX_PATH': '/opt/ros/jazzy', 'DEBIAN_FRONTEND': 'noninteractive', 'SHELL': '/bin/bash', 'TRAE_SANDBOX_SBOX_ID': '40f7a137488ca8a9d13305b83e1b88bf', 'TOOLHOST_IPC_SERVICE_NAME': 'toolhost', 'GIT_TERMINAL_PROMPT': '0', 'TOOLHOST_IPC_NAME': '/run/user/1000/vscode-ipc-76217612-0bfd-45a0-9df4-b2f433cfb694.sock', 'QT_ACCESSIBILITY': '1', 'NO_AT_BRIDGE': '1', 'GDMSESSION': 'ubuntu', 'TOOLHOST_SANDBOX_DISABLED': 'false', 'ICUBE_VSCODE_VERSION': '1.107.1', 'CKG_INDEXING_ENABLED': 'false', 'PYTHONUTF8': '1', 'TRAE_SANDBOX_TRACE_FILE': '/home/qin/.config/Trae CN/ModularData/ai-agent/command-execution/40f7a137488ca8a9d13305b83e1b88bf/sandbox/trace.log', 'ICUBE_QUALITY': 'stable', 'GJS_DEBUG_OUTPUT': 'stderr', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'VSCODE_GIT_ASKPASS_EXTRA_ARGS': '', 'GIT_PAGER': 'cat', 'QT_IM_MODULE': 'ibus', 'PWD': '/home/qin/akeman_path/build/outdoor_coverage_planner', 'VSCODE_CLI': '1', 'LC_ALL': 'en_US.UTF-8', 'XDG_CONFIG_DIRS': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'TERM_PRODUCT': 'TRAE', 'VSCODE_CODE_CACHE_PATH': '/home/qin/.config/Trae CN/CachedData/777b105d1500f5cc141703b7558c530188658a27', 'ICUBE_CODEMAIN_SESSION': 'fd021b89-9bc3-4271-8b7f-ffcf699455a9', 'ELECTRON_FORCE_IS_PACKAGED': 'true', 'XDG_DATA_DIRS': '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop', 'TRAE_SANDBOX_NEW_PERMISSION': '1', 'PYTHONPATH': '/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages', 'ICUBE_APP_VERSION': '3.4.28', 'ICUBE_PROXY_HOST': '127.0.0.1', 'COLCON': '1', 'CFS_TRANSPORT': 'ipc', 'MEMORY_PRESSURE_WRITE': 'c29tZSAyMDAwMDAgMjAwMDAwMAA=', 'TRAE_GLOBAL_STORAGE_DIR': '/home/qin/.config/Trae CN/User/globalStorage', 'ELECTRON_NO_ATTACH_CONSOLE': '1', 'TRAE_LANE': 'prod', 'CMAKE_PREFIX_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy', 'VSCODE_PID': '210511'}), 'shell': False}
+[14.212122] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Install configuration: "Release"\n'}
+[14.212431] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Installing: /home/qin/akeman_path/install/outdoor_coverage_planner/lib/outdoor_coverage_planner/coverage_planner_cli\n'}
+[14.213239] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Set non-toolchain portion of runtime path of "/home/qin/akeman_path/install/outdoor_coverage_planner/lib/outdoor_coverage_planner/coverage_planner_cli" to ""\n'}
+[14.213472] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Installing: /home/qin/akeman_path/install/outdoor_coverage_planner/lib/outdoor_coverage_planner/coverage_planner_node\n'}
+[14.215880] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Set non-toolchain portion of runtime path of "/home/qin/akeman_path/install/outdoor_coverage_planner/lib/outdoor_coverage_planner/coverage_planner_node" to ""\n'}
+[14.216082] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Installing: /home/qin/akeman_path/install/outdoor_coverage_planner/lib/libcoverage_core.so\n'}
+[14.218237] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include\n'}
+[14.218724] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp\n'}
+[14.219105] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/geometry.hpp\n'}
+[14.219331] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/metrics.hpp\n'}
+[14.219604] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/hybrid_astar.hpp\n'}
+[14.219959] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/occupancy_map.hpp\n'}
+[14.220139] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/io_utils.hpp\n'}
+[14.220345] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Installing: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/coverage_planner.hpp\n'}
+[14.220517] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/vehicle_model.hpp\n'}
+[14.220695] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/visualization.hpp\n'}
+[14.220874] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/planning_grid.hpp\n'}
+[14.221064] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/launch\n'}
+[14.221242] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/launch/coverage_planner.launch.py\n'}
+[14.221420] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/config\n'}
+[14.221589] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/config/planner_params.yaml\n'}
+[14.221758] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/library_path.sh\n'}
+[14.221934] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/library_path.dsv\n'}
+[14.222132] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/ament_index/resource_index/package_run_dependencies/outdoor_coverage_planner\n'}
+[14.222325] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/ament_index/resource_index/parent_prefix_path/outdoor_coverage_planner\n'}
+[14.222495] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/ament_prefix_path.sh\n'}
+[14.222663] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/ament_prefix_path.dsv\n'}
+[14.222832] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/path.sh\n'}
+[14.223022] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/path.dsv\n'}
+[14.223188] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/local_setup.bash\n'}
+[14.223430] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/local_setup.sh\n'}
+[14.224001] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/local_setup.zsh\n'}
+[14.224241] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/local_setup.dsv\n'}
+[14.224537] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Installing: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/package.dsv\n'}
+[14.224904] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/ament_index/resource_index/packages/outdoor_coverage_planner\n'}
+[14.225208] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/ament_cmake_export_include_directories-extras.cmake\n'}
+[14.225618] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/ament_cmake_export_libraries-extras.cmake\n'}
+[14.226155] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/ament_cmake_export_dependencies-extras.cmake\n'}
+[14.226540] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/outdoor_coverage_plannerConfig.cmake\n'}
+[14.226754] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/outdoor_coverage_plannerConfig-version.cmake\n'}
+[14.227002] (outdoor_coverage_planner) StdoutLine: {'line': b'-- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/package.xml\n'}
+[14.227319] (outdoor_coverage_planner) CommandEnded: {'returncode': 0}
+[14.229648] (-) TimerEvent: {}
+[14.247600] (outdoor_coverage_planner) JobEnded: {'identifier': 'outdoor_coverage_planner', 'rc': 0}
+[14.248090] (-) EventReactorShutdown: {}

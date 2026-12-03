@@ -1,0 +1,36 @@
+[0.038s] Invoking command in '/home/qin/akeman_path/build/outdoor_coverage_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/qin/akeman_path/src/outdoor_coverage_planner -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/qin/akeman_path/install/outdoor_coverage_planner
+[0.227s] -- The CXX compiler identification is GNU 13.3.0
+[0.316s] -- Detecting CXX compiler ABI info
+[0.624s] -- Detecting CXX compiler ABI info - done
+[0.635s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.636s] -- Detecting CXX compile features
+[0.636s] -- Detecting CXX compile features - done
+[0.651s] -- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.896s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[1.179s] -- Found OpenCV: /usr (found version "4.6.0") found components: core imgproc imgcodecs 
+[1.198s] -- Found nlohmann_json: /usr/share/cmake/nlohmann_json/nlohmann_jsonConfig.cmake (found version "3.11.3") 
+[1.211s] -- Found rclcpp: 28.1.23 (/opt/ros/jazzy/share/rclcpp/cmake)
+[1.351s] -- Found rosidl_generator_c: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[1.396s] -- Found rosidl_generator_cpp: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[1.444s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.494s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.682s] -- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[1.697s] -- Found rmw_fastrtps_cpp: 8.4.5 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[2.217s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+[2.251s] -- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+[2.300s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[2.454s] -- Found nav_msgs: 5.3.8 (/opt/ros/jazzy/share/nav_msgs/cmake)
+[2.549s] -- Found visualization_msgs: 5.3.8 (/opt/ros/jazzy/share/visualization_msgs/cmake)
+[2.614s] CMake Error at CMakeLists.txt:59 (target_link_libraries):
+[2.614s]   The plain signature for target_link_libraries has already been used with
+[2.615s]   the target "coverage_planner_node".  All uses of target_link_libraries with
+[2.615s]   a target must be either all-keyword or all-plain.
+[2.615s] 
+[2.615s]   The uses of the plain signature are here:
+[2.615s] 
+[2.615s]    * /opt/ros/jazzy/share/ament_cmake_target_dependencies/cmake/ament_target_dependencies.cmake:146 (target_link_libraries)
+[2.616s] 
+[2.616s] 
+[2.616s] 
+[2.713s] -- Configuring incomplete, errors occurred!
+[2.721s] Invoked command in '/home/qin/akeman_path/build/outdoor_coverage_planner' returned '1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/qin/akeman_path/src/outdoor_coverage_planner -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/qin/akeman_path/install/outdoor_coverage_planner

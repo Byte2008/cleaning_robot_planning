@@ -1,0 +1,23 @@
+-- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found rclcpp: 28.1.23 (/opt/ros/jazzy/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 8.4.5 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found nav_msgs: 5.3.8 (/opt/ros/jazzy/share/nav_msgs/cmake)
+-- Found visualization_msgs: 5.3.8 (/opt/ros/jazzy/share/visualization_msgs/cmake)
+-- Configuring done (0.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/qin/akeman_path/build/outdoor_coverage_planner
+[ 14%] Building CXX object CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o
+[ 14%] Building CXX object CMakeFiles/coverage_core.dir/src/geometry.cpp.o
+[ 28%] Building CXX object CMakeFiles/coverage_core.dir/src/io_utils.cpp.o
+[ 28%] Building CXX object CMakeFiles/coverage_core.dir/src/visualization.cpp.o
+[ 42%] Building CXX object CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o
+[ 42%] Building CXX object CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o
+[ 50%] Building CXX object CMakeFiles/coverage_core.dir/src/metrics.cpp.o
+[ 64%] Building CXX object CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o
+[ 64%] Building CXX object CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.o

@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/coverage_planner_cli.dir/src/planner_cli.cpp.o -o coverage_planner_cli  -Wl,-rpath,/home/qin/akeman_path/build/outdoor_coverage_planner: libcoverage_core.so /usr/lib/x86_64-linux-gnu/libopencv_imgcodecs.so.4.6.0 /usr/lib/x86_64-linux-gnu/libopencv_imgproc.so.4.6.0 /usr/lib/x86_64-linux-gnu/libopencv_core.so.4.6.0 

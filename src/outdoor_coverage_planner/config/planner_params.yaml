@@ -1,0 +1,20 @@
+outdoor_coverage_planner:
+  ros__parameters:
+    # 资料与输出目录
+    data_dir: "/home/qin/akeman_path/清洁机器人路径规划资料"
+    output_dir: "/home/qin/akeman_path/output"
+    frame_id: "map"
+
+    # 规划参数
+    # lane_pitch=0 表示使用车辆模型严格行距 0.89249m（保证真实扫幅下 >=100mm 重叠）
+    lane_pitch: 0.0
+    grid_resolution: 0.10
+
+    # 沿边轮廓与内部牛耕
+    enable_contour: true
+    contour_offset: 1.05
+    enable_interior_lanes: true
+    interior_clearance: 1.60
+
+    # 是否发布 ROS 话题
+    publish: true

@@ -1,0 +1,16 @@
+[  6%] Building CXX object CMakeFiles/coverage_core.dir/src/io_utils.cpp.o
+/home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp: In function ‘bool ocp::{anonymous}::isSimplePolygon(const std::vector<ocp::Vec2>&)’:
+/home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp:77:28: error: call of overloaded ‘segmentsIntersect(const __gnu_cxx::__alloc_traits<std::allocator<ocp::Vec2>, ocp::Vec2>::value_type&, const __gnu_cxx::__alloc_traits<std::allocator<ocp::Vec2>, ocp::Vec2>::value_type&, const __gnu_cxx::__alloc_traits<std::allocator<ocp::Vec2>, ocp::Vec2>::value_type&, const __gnu_cxx::__alloc_traits<std::allocator<ocp::Vec2>, ocp::Vec2>::value_type&)’ is ambiguous
+   77 |       if (segmentsIntersect(poly[i], poly[i_next], poly[j], poly[j_next])) {
+      |           ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp:49:6: note: candidate: ‘bool ocp::{anonymous}::segmentsIntersect(const ocp::Vec2&, const ocp::Vec2&, const ocp::Vec2&, const ocp::Vec2&)’
+   49 | bool segmentsIntersect(const Vec2 & a, const Vec2 & b, const Vec2 & c, const Vec2 & d)
+      |      ^~~~~~~~~~~~~~~~~
+In file included from /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/io_utils.hpp:12,
+                 from /home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp:1:
+/home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/geometry.hpp:109:6: note: candidate: ‘bool ocp::segmentsIntersect(const Vec2&, const Vec2&, const Vec2&, const Vec2&)’
+  109 | bool segmentsIntersect(const Vec2 & a, const Vec2 & b, const Vec2 & c, const Vec2 & d);
+      |      ^~~~~~~~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/coverage_core.dir/build.make:202: CMakeFiles/coverage_core.dir/src/io_utils.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:141: CMakeFiles/coverage_core.dir/all] Error 2
+gmake: *** [Makefile:146: all] Error 2

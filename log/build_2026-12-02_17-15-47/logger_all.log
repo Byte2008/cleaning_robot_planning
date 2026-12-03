@@ -1,0 +1,176 @@
+[0.120s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--packages-select', 'outdoor_coverage_planner', '--cmake-args', '-DCMAKE_BUILD_TYPE=Release']
+[0.120s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=16, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=['outdoor_coverage_planner'], packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=['-DCMAKE_BUILD_TYPE=Release'], cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0x744c3ba6bc80>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x744c3ba6ba10>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x744c3ba6ba10>>)
+[0.157s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.157s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.157s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.157s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.157s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.157s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.158s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/qin/akeman_path'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.158s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.180s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.180s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.180s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.180s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.180s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.180s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.180s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.180s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.181s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.181s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.181s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.181s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.181s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.181s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.181s] Level 1:colcon.colcon_core.package_identification:_identify(output) by extensions ['ignore', 'ignore_ament_install']
+[0.181s] Level 1:colcon.colcon_core.package_identification:_identify(output) by extension 'ignore'
+[0.181s] Level 1:colcon.colcon_core.package_identification:_identify(output) by extension 'ignore_ament_install'
+[0.182s] Level 1:colcon.colcon_core.package_identification:_identify(output) by extensions ['colcon_pkg']
+[0.182s] Level 1:colcon.colcon_core.package_identification:_identify(output) by extension 'colcon_pkg'
+[0.182s] Level 1:colcon.colcon_core.package_identification:_identify(output) by extensions ['colcon_meta']
+[0.182s] Level 1:colcon.colcon_core.package_identification:_identify(output) by extension 'colcon_meta'
+[0.182s] Level 1:colcon.colcon_core.package_identification:_identify(output) by extensions ['ros']
+[0.182s] Level 1:colcon.colcon_core.package_identification:_identify(output) by extension 'ros'
+[0.182s] Level 1:colcon.colcon_core.package_identification:_identify(output) by extensions ['cmake', 'python']
+[0.182s] Level 1:colcon.colcon_core.package_identification:_identify(output) by extension 'cmake'
+[0.182s] Level 1:colcon.colcon_core.package_identification:_identify(output) by extension 'python'
+[0.182s] Level 1:colcon.colcon_core.package_identification:_identify(output) by extensions ['python_setup_py']
+[0.182s] Level 1:colcon.colcon_core.package_identification:_identify(output) by extension 'python_setup_py'
+[0.182s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[0.183s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[0.183s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[0.183s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[0.183s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[0.183s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[0.183s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[0.183s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[0.183s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[0.183s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[0.183s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[0.183s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[0.183s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[0.183s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[0.183s] Level 1:colcon.colcon_core.package_identification:_identify(src/outdoor_coverage_planner) by extensions ['ignore', 'ignore_ament_install']
+[0.184s] Level 1:colcon.colcon_core.package_identification:_identify(src/outdoor_coverage_planner) by extension 'ignore'
+[0.184s] Level 1:colcon.colcon_core.package_identification:_identify(src/outdoor_coverage_planner) by extension 'ignore_ament_install'
+[0.184s] Level 1:colcon.colcon_core.package_identification:_identify(src/outdoor_coverage_planner) by extensions ['colcon_pkg']
+[0.184s] Level 1:colcon.colcon_core.package_identification:_identify(src/outdoor_coverage_planner) by extension 'colcon_pkg'
+[0.184s] Level 1:colcon.colcon_core.package_identification:_identify(src/outdoor_coverage_planner) by extensions ['colcon_meta']
+[0.184s] Level 1:colcon.colcon_core.package_identification:_identify(src/outdoor_coverage_planner) by extension 'colcon_meta'
+[0.184s] Level 1:colcon.colcon_core.package_identification:_identify(src/outdoor_coverage_planner) by extensions ['ros']
+[0.184s] Level 1:colcon.colcon_core.package_identification:_identify(src/outdoor_coverage_planner) by extension 'ros'
+[0.188s] DEBUG:colcon.colcon_core.package_identification:Package 'src/outdoor_coverage_planner' with type 'ros.ament_cmake' and name 'outdoor_coverage_planner'
+[0.188s] Level 1:colcon.colcon_core.package_identification:_identify(清洁机器人路径规划资料) by extensions ['ignore', 'ignore_ament_install']
+[0.188s] Level 1:colcon.colcon_core.package_identification:_identify(清洁机器人路径规划资料) by extension 'ignore'
+[0.188s] Level 1:colcon.colcon_core.package_identification:_identify(清洁机器人路径规划资料) by extension 'ignore_ament_install'
+[0.188s] Level 1:colcon.colcon_core.package_identification:_identify(清洁机器人路径规划资料) by extensions ['colcon_pkg']
+[0.188s] Level 1:colcon.colcon_core.package_identification:_identify(清洁机器人路径规划资料) by extension 'colcon_pkg'
+[0.188s] Level 1:colcon.colcon_core.package_identification:_identify(清洁机器人路径规划资料) by extensions ['colcon_meta']
+[0.188s] Level 1:colcon.colcon_core.package_identification:_identify(清洁机器人路径规划资料) by extension 'colcon_meta'
+[0.188s] Level 1:colcon.colcon_core.package_identification:_identify(清洁机器人路径规划资料) by extensions ['ros']
+[0.188s] Level 1:colcon.colcon_core.package_identification:_identify(清洁机器人路径规划资料) by extension 'ros'
+[0.188s] Level 1:colcon.colcon_core.package_identification:_identify(清洁机器人路径规划资料) by extensions ['cmake', 'python']
+[0.188s] Level 1:colcon.colcon_core.package_identification:_identify(清洁机器人路径规划资料) by extension 'cmake'
+[0.189s] Level 1:colcon.colcon_core.package_identification:_identify(清洁机器人路径规划资料) by extension 'python'
+[0.189s] Level 1:colcon.colcon_core.package_identification:_identify(清洁机器人路径规划资料) by extensions ['python_setup_py']
+[0.189s] Level 1:colcon.colcon_core.package_identification:_identify(清洁机器人路径规划资料) by extension 'python_setup_py'
+[0.189s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.189s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.189s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.189s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.189s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.205s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.205s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.208s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 391 installed packages in /opt/ros/jazzy
+[0.209s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.282s] Level 5:colcon.colcon_core.verb:set package 'outdoor_coverage_planner' build argument 'cmake_args' from command line to '['-DCMAKE_BUILD_TYPE=Release']'
+[0.282s] Level 5:colcon.colcon_core.verb:set package 'outdoor_coverage_planner' build argument 'cmake_target' from command line to 'None'
+[0.282s] Level 5:colcon.colcon_core.verb:set package 'outdoor_coverage_planner' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.283s] Level 5:colcon.colcon_core.verb:set package 'outdoor_coverage_planner' build argument 'cmake_clean_cache' from command line to 'False'
+[0.283s] Level 5:colcon.colcon_core.verb:set package 'outdoor_coverage_planner' build argument 'cmake_clean_first' from command line to 'False'
+[0.283s] Level 5:colcon.colcon_core.verb:set package 'outdoor_coverage_planner' build argument 'cmake_force_configure' from command line to 'False'
+[0.283s] Level 5:colcon.colcon_core.verb:set package 'outdoor_coverage_planner' build argument 'ament_cmake_args' from command line to 'None'
+[0.283s] Level 5:colcon.colcon_core.verb:set package 'outdoor_coverage_planner' build argument 'catkin_cmake_args' from command line to 'None'
+[0.283s] Level 5:colcon.colcon_core.verb:set package 'outdoor_coverage_planner' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.283s] DEBUG:colcon.colcon_core.verb:Building package 'outdoor_coverage_planner' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/qin/akeman_path/build/outdoor_coverage_planner', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': ['-DCMAKE_BUILD_TYPE=Release'], 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/qin/akeman_path/install/outdoor_coverage_planner', 'merge_install': False, 'path': '/home/qin/akeman_path/src/outdoor_coverage_planner', 'symlink_install': False, 'test_result_base': None}
+[0.283s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.284s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.284s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/qin/akeman_path/src/outdoor_coverage_planner' with build type 'ament_cmake'
+[0.284s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/qin/akeman_path/src/outdoor_coverage_planner'
+[0.286s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.287s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.287s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.321s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/qin/akeman_path/build/outdoor_coverage_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/qin/akeman_path/build/outdoor_coverage_planner -- -j16 -l16
+[14.417s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/qin/akeman_path/build/outdoor_coverage_planner' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/qin/akeman_path/build/outdoor_coverage_planner -- -j16 -l16
+[14.444s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/qin/akeman_path/build/outdoor_coverage_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/qin/akeman_path/build/outdoor_coverage_planner
+[14.477s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(outdoor_coverage_planner)
+[14.480s] Level 1:colcon.colcon_core.environment:checking '/home/qin/akeman_path/install/outdoor_coverage_planner' for CMake module files
+[14.481s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/qin/akeman_path/build/outdoor_coverage_planner' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/qin/akeman_path/build/outdoor_coverage_planner
+[14.482s] Level 1:colcon.colcon_core.environment:checking '/home/qin/akeman_path/install/outdoor_coverage_planner' for CMake config files
+[14.482s] Level 1:colcon.colcon_core.shell:create_environment_hook('outdoor_coverage_planner', 'cmake_prefix_path')
+[14.483s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/hook/cmake_prefix_path.ps1'
+[14.483s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/hook/cmake_prefix_path.dsv'
+[14.484s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/hook/cmake_prefix_path.sh'
+[14.485s] Level 1:colcon.colcon_core.environment:checking '/home/qin/akeman_path/install/outdoor_coverage_planner/lib'
+[14.485s] Level 1:colcon.colcon_core.shell:create_environment_hook('outdoor_coverage_planner', 'ld_library_path_lib')
+[14.486s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/hook/ld_library_path_lib.ps1'
+[14.486s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/hook/ld_library_path_lib.dsv'
+[14.487s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/hook/ld_library_path_lib.sh'
+[14.487s] Level 1:colcon.colcon_core.environment:checking '/home/qin/akeman_path/install/outdoor_coverage_planner/bin'
+[14.487s] Level 1:colcon.colcon_core.environment:checking '/home/qin/akeman_path/install/outdoor_coverage_planner/lib/pkgconfig/outdoor_coverage_planner.pc'
+[14.487s] Level 1:colcon.colcon_core.environment:checking '/home/qin/akeman_path/install/outdoor_coverage_planner/lib/python3.12/site-packages'
+[14.488s] Level 1:colcon.colcon_core.environment:checking '/home/qin/akeman_path/install/outdoor_coverage_planner/bin'
+[14.488s] INFO:colcon.colcon_core.shell:Creating package script '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/package.ps1'
+[14.489s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/package.dsv'
+[14.490s] INFO:colcon.colcon_core.shell:Creating package script '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/package.sh'
+[14.490s] INFO:colcon.colcon_core.shell:Creating package script '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/package.bash'
+[14.491s] INFO:colcon.colcon_core.shell:Creating package script '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/package.zsh'
+[14.491s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/qin/akeman_path/install/outdoor_coverage_planner/share/colcon-core/packages/outdoor_coverage_planner)
+[14.492s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(outdoor_coverage_planner)
+[14.492s] Level 1:colcon.colcon_core.environment:checking '/home/qin/akeman_path/install/outdoor_coverage_planner' for CMake module files
+[14.493s] Level 1:colcon.colcon_core.environment:checking '/home/qin/akeman_path/install/outdoor_coverage_planner' for CMake config files
+[14.493s] Level 1:colcon.colcon_core.shell:create_environment_hook('outdoor_coverage_planner', 'cmake_prefix_path')
+[14.493s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/hook/cmake_prefix_path.ps1'
+[14.494s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/hook/cmake_prefix_path.dsv'
+[14.494s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/hook/cmake_prefix_path.sh'
+[14.495s] Level 1:colcon.colcon_core.environment:checking '/home/qin/akeman_path/install/outdoor_coverage_planner/lib'
+[14.495s] Level 1:colcon.colcon_core.shell:create_environment_hook('outdoor_coverage_planner', 'ld_library_path_lib')
+[14.495s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/hook/ld_library_path_lib.ps1'
+[14.496s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/hook/ld_library_path_lib.dsv'
+[14.496s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/hook/ld_library_path_lib.sh'
+[14.497s] Level 1:colcon.colcon_core.environment:checking '/home/qin/akeman_path/install/outdoor_coverage_planner/bin'
+[14.497s] Level 1:colcon.colcon_core.environment:checking '/home/qin/akeman_path/install/outdoor_coverage_planner/lib/pkgconfig/outdoor_coverage_planner.pc'
+[14.497s] Level 1:colcon.colcon_core.environment:checking '/home/qin/akeman_path/install/outdoor_coverage_planner/lib/python3.12/site-packages'
+[14.498s] Level 1:colcon.colcon_core.environment:checking '/home/qin/akeman_path/install/outdoor_coverage_planner/bin'
+[14.498s] INFO:colcon.colcon_core.shell:Creating package script '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/package.ps1'
+[14.499s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/package.dsv'
+[14.499s] INFO:colcon.colcon_core.shell:Creating package script '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/package.sh'
+[14.500s] INFO:colcon.colcon_core.shell:Creating package script '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/package.bash'
+[14.500s] INFO:colcon.colcon_core.shell:Creating package script '/home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/package.zsh'
+[14.501s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/qin/akeman_path/install/outdoor_coverage_planner/share/colcon-core/packages/outdoor_coverage_planner)
+[14.501s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[14.502s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[14.502s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[14.502s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[14.507s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[14.507s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[14.507s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[14.518s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[14.519s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/qin/akeman_path/install/local_setup.ps1'
+[14.520s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/qin/akeman_path/install/_local_setup_util_ps1.py'
+[14.521s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/qin/akeman_path/install/setup.ps1'
+[14.522s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/qin/akeman_path/install/local_setup.sh'
+[14.522s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/qin/akeman_path/install/_local_setup_util_sh.py'
+[14.523s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/qin/akeman_path/install/setup.sh'
+[14.524s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/qin/akeman_path/install/local_setup.bash'
+[14.524s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/qin/akeman_path/install/setup.bash'
+[14.525s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/qin/akeman_path/install/local_setup.zsh'
+[14.526s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/qin/akeman_path/install/setup.zsh'

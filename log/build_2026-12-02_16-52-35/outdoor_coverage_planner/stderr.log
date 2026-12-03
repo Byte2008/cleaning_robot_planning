@@ -1,0 +1,24 @@
+/home/qin/akeman_path/src/outdoor_coverage_planner/src/visualization.cpp: In function ‘ocp::{anonymous}::Canvas ocp::{anonymous}::makeCanvas(const std::vector<ocp::Vec2>&, const ocp::MapData&, const ocp::VisualizationOptions&)’:
+/home/qin/akeman_path/src/outdoor_coverage_planner/src/visualization.cpp:57:15: error: no matching function for call to ‘cv::Mat_<cv::Vec<unsigned char, 3> >::create(const int&, const int&, int)’
+   57 |   c.img.create(h, w, CV_8UC3);
+      |   ~~~~~~~~~~~~^~~~~~~~~~~~~~~
+In file included from /usr/include/opencv4/opencv2/core/mat.hpp:3773,
+                 from /usr/include/opencv4/opencv2/core.hpp:58,
+                 from /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/visualization.hpp:19,
+                 from /home/qin/akeman_path/src/outdoor_coverage_planner/src/visualization.cpp:1:
+/usr/include/opencv4/opencv2/core/mat.inl.hpp:1463:6: note: candidate: ‘void cv::Mat_<_Tp>::create(int, int) [with _Tp = cv::Vec<unsigned char, 3>]’
+ 1463 | void Mat_<_Tp>::create(int _rows, int _cols)
+      |      ^~~~~~~~~
+/usr/include/opencv4/opencv2/core/mat.inl.hpp:1463:6: note:   candidate expects 2 arguments, 3 provided
+/usr/include/opencv4/opencv2/core/mat.inl.hpp:1469:6: note: candidate: ‘void cv::Mat_<_Tp>::create(cv::Size) [with _Tp = cv::Vec<unsigned char, 3>; cv::Size = cv::Size_<int>]’
+ 1469 | void Mat_<_Tp>::create(Size _sz)
+      |      ^~~~~~~~~
+/usr/include/opencv4/opencv2/core/mat.inl.hpp:1469:6: note:   candidate expects 1 argument, 3 provided
+/usr/include/opencv4/opencv2/core/mat.inl.hpp:1475:6: note: candidate: ‘void cv::Mat_<_Tp>::create(int, const int*) [with _Tp = cv::Vec<unsigned char, 3>]’
+ 1475 | void Mat_<_Tp>::create(int _dims, const int* _sz)
+      |      ^~~~~~~~~
+/usr/include/opencv4/opencv2/core/mat.inl.hpp:1475:6: note:   candidate expects 2 arguments, 3 provided
+gmake[2]: *** [CMakeFiles/coverage_core.dir/build.make:174: CMakeFiles/coverage_core.dir/src/visualization.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[1]: *** [CMakeFiles/Makefile2:141: CMakeFiles/coverage_core.dir/all] Error 2
+gmake: *** [Makefile:146: all] Error 2
