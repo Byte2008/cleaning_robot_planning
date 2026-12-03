@@ -7,18 +7,30 @@ outdoor_coverage_planner:
 
     # 规划参数
     # lane_pitch=0 表示使用车辆模型严格行距 0.89249m（保证真实扫幅下 >=100mm 重叠）
+    #0 是哨兵值，不是真实行距。coverage_planner.cpp:110 会回退到 vehicle.strictLanePitch() = min(0.9, 0.99249−0.10) = 0.89249m。
+    #这样换车型时只改 vehicle_model.current.json，行距自动跟随真实刷幅；
     lane_pitch: 0.0
+    #距离场、双线性采样、poseSafe() 都在 0.1m 栅格上做。这个分辨率支撑了 5mm/1cm 的采样裕量，也决定了 contour_offset 
+    #中约 5.3cm 的数值余量（半格 0.05m）。代码调用 grid.build(..., grid_res_, 5.0)，其中 5m 裁剪余量是固定值，未暴露成参数。
     grid_resolution: 0.10
 
-    # 沿边轮廓与内部牛耕
+    # 沿边轮廓与内部牛耕，——这两个阈值是一组耦合的几何量，图中给出了剖面关系：
+    #沿边轮廓负责禁行区附近的清扫；关闭后边界窄带会明显漏扫。
     enable_contour: true
+    #vehicle_model.current.json 中 禁行区边界与车辆中间线距离：safety_distance=0.5m+刷盘半宽 0.496245m+数值余量0.053,安全凸包实际最大 `
     contour_offset: 1.05
+    #作业区内部需要高效牛耕，内部车道用 PCA 找长轴方向，车道数最少、转弯最少；与沿边轮廓分工，减少重复清扫。
     enable_interior_lanes: true
+    #内部车道只在距禁行区 ≥1.60m 的核心区生成，轮廓扫幅外缘在 1.546m，两者之间留 5.4cm 间隙。因此“生成区域”不重叠。改 contour_offset 时必须同步改这个值，
+    #否则轮廓与内部车道会重叠或留缝。
     interior_clearance: 1.60
 
     # 起始位姿：has_start_pose=true 时，路径从 (start_x, start_y, start_yaw)
     # 开始，先用 Hybrid A* 接入首段，再覆盖整个分区；yaw 单位为弧度。
+    #可选功能：真实机器人从已知位姿出发，默认关闭时，规划器自行选择每条 leg 的起点（从左往右形成牛耕顺序），
+    #避免一个不安全或错误的起点导致接入失败。开启后该点还作为 MapProcessor 的种子，防止起点所在封闭分量被误涂黑。
     has_start_pose: false
+    #仅 has_start_pose=true 时生效，yaw 单位为弧度；代码会先用 poseSafe(..., 0.005) 检查起点，再用 Hybrid A* 把起点接入首段。当前 false，所以这三个值只是占位。
     start_x: 0.0
     start_y: 0.0
     start_yaw: 0.0
@@ -26,9 +38,12 @@ outdoor_coverage_planner:
     # 地图变化自动重规划：定时检查 data_dir 下输入文件（map.yaml/map.pgm/
     # work_area.json/prohibit_area.json/vehicle_model.current.json）的修改时间和大小，
     # 变化且稳定 map_settle_sec 后自动重新规划并重新发布。
+    #重新建图或编辑作业区/禁区/车辆模型后无需重启节点。即使某次规划失败也会记录文件戳，避免坏文件让每个周期都重复报错；文件修好后 mtime 变化会再次触发。
     auto_replan: true
+    #1s 足够快地响应地图更新，又不会带来明显的文件系统开销；代码还设了 0.1s 下限防止误设为 0 时忙等。
     map_check_period_sec: 1.0
     map_settle_sec: 1.0
 
-    # 是否发布 ROS 话题
+    # 是否发布 ROS 话题，启时发布 /coverage_path（最大分区路线）、/coverage_path_markers（RViz 可视化）、/coverage_stats（统计 JSON），
+    #且都用 transient_local QoS，晚加入的 RViz 也能收到。关闭时仍会落盘 CSV/PNG，适合纯离线验证。
     publish: true
