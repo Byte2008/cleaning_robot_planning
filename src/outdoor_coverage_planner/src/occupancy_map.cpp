@@ -1,3 +1,11 @@
+// =============================================================================
+//  occupancy_map.cpp
+//  地图读取与像素语义实现。这里最容易出错的是 row 轴：
+//  ROS map_server 约定图像第 0 行对应地图最上方（y 最大），而世界坐标 y 向上，
+//  因此 worldToPixel / cellCenter 里都做了翻转。所有下游栅格化都依赖这两处，
+//  修改时必须成对检查。
+// =============================================================================
+
 #include "ocp/occupancy_map.hpp"
 
 #include <algorithm>
@@ -65,6 +73,9 @@ void skipWhitespaceAndComments(std::istream & is)
 
 }  // namespace
 
+// 世界坐标 -> 连续像素坐标。
+// col 方向正常；row 方向翻转：世界 y 越大，图像 row 越小（图像第 0 行在最上方）。
+// 返回 false 表示点在地图范围外，调用者应把该点视为不可通行。
 bool MapData::worldToPixel(double x, double y, double & col, double & row) const
 {
   col = (x - origin.x) / resolution - 0.5;
@@ -74,6 +85,9 @@ bool MapData::worldToPixel(double x, double y, double & col, double & row) const
          row <= static_cast<double>(height) - 0.5;
 }
 
+// 像素中心 -> 世界坐标。与 worldToPixel 严格互逆：
+//   x = origin.x + (col + 0.5) * res
+//   y = origin.y + (height - row - 0.5) * res
 Vec2 MapData::cellCenter(int col, int row) const
 {
   return {
@@ -82,6 +96,8 @@ Vec2 MapData::cellCenter(int col, int row) const
   };
 }
 
+// 该像素的占据概率：occ = negate ? v/255 : (255-v)/255。
+// negate=0 时，灰度越黑（v 越小）占据概率越高，符合 ROS 地图习惯。
 double MapData::occupancyAt(int col, int row) const
 {
   if (col < 0 || col >= width || row < 0 || row >= height) {return 1.0;}
@@ -89,12 +105,16 @@ double MapData::occupancyAt(int col, int row) const
   return negate ? (v / 255.0) : ((255.0 - v) / 255.0);
 }
 
+// 该像素是否可通行：occupancy < free_thresh。
+// 未知区域（介于 free 与 occupied 之间）一律视为不可通行，保证安全。
 bool MapData::traversableAt(int col, int row) const
 {
   if (col < 0 || col >= width || row < 0 || row >= height) {return false;}
   return occupancyAt(col, row) < free_thresh;
 }
 
+// 世界坐标是否可通行：最近邻取整后查像素。
+// 超出地图范围直接返回 false，与 PlanningGrid 的“地图外即禁行”保持一致。
 bool MapData::traversableAtWorld(double x, double y) const
 {
   double col = 0.0;
@@ -106,6 +126,8 @@ bool MapData::traversableAtWorld(double x, double y) const
   return traversableAt(c, r);
 }
 
+// 直接解析 P5/P6 PGM，避免 OpenCV 对彩色 PGM 做通道转换时与 ROS
+// map_server 的像素语义产生偏差。P6 取 RGB 平均值（资料里 R=G=B）。
 MapData loadPgm(const std::string & pgm_path)
 {
   std::ifstream ifs(pgm_path, std::ios::binary);
@@ -155,6 +177,12 @@ MapData loadPgm(const std::string & pgm_path)
   return map;
 }
 
+// 读取 ROS 标准 map.yaml。资料里的 image 指向旧机器的绝对路径，
+// 文件通常不存在，因此这里按候选顺序回退：
+//   1) 原样路径；
+//   2) 相对 yaml 目录；
+//   3) yaml 同目录的 map.pgm；
+//   4) image 的 basename 放到 yaml 目录下。
 MapData loadMapYaml(const std::string & yaml_path)
 {
   std::ifstream ifs(yaml_path);

@@ -1,3 +1,15 @@
+// =============================================================================
+//  planning_grid.cpp
+//  PlanningGrid 的实现。构建顺序与 build() 中的步骤号一致：
+//    1) 以作业区外接框建立精细栅格范围；
+//    2) 栅格化作业区/禁区；
+//    3) 采样原始地图障碍；
+//    4) 合成 forbidden = 作业区外 ∪ 禁区 ∪ 障碍；
+//    5) 计算有符号距离场；
+//    6) 派生 target / center_seed。
+//  其中第 5 步是后续所有安全判断的性能基础：把多边形相交降级为距离场查表。
+// =============================================================================
+
 #include "ocp/planning_grid.hpp"
 
 #include <algorithm>
@@ -11,6 +23,9 @@
 namespace ocp
 {
 
+// 构建精细栅格。这里是整个规划器的“几何底图”：
+// 所有禁行区域、目标区、中心种子区和距离场都在这个函数里一次性算好，
+// 后续 CoveragePlanner / HybridAStar 只做查询，不再修改栅格。
 void PlanningGrid::build(const MapData & map,
   const std::vector<Vec2> & work_area,
   const std::vector<std::vector<Vec2>> & prohibited,
@@ -110,18 +125,23 @@ void PlanningGrid::build(const MapData & map,
             << "m^2" << std::endl;
 }
 
+// 世界坐标 -> 栅格列/行（连续值）。
+// 减 0.5 是为了让整数索引对应“栅格中心”：cellCenter(c,r) 的逆变换。
 void PlanningGrid::worldToGrid(double x, double y, double & col, double & row) const
 {
   col = (x - origin_.x) / res_ - 0.5;
   row = (y - origin_.y) / res_ - 0.5;
 }
 
+// 栅格索引 -> 栅格中心的世界坐标。与 worldToGrid 严格互逆。
 Vec2 PlanningGrid::cellCenter(int col, int row) const
 {
   return {origin_.x + (static_cast<double>(col) + 0.5) * res_,
     origin_.y + (static_cast<double>(row) + 0.5) * res_};
 }
 
+// 判断世界坐标是否落在栅格范围内。注意这里用连续坐标比较，
+// 因此刚好在边界上的点也算在内，避免边界位姿被误判为越界。
 bool PlanningGrid::inGrid(double x, double y) const
 {
   double c = 0.0;
@@ -130,6 +150,9 @@ bool PlanningGrid::inGrid(double x, double y) const
   return c >= 0.0 && r >= 0.0 && c <= width_ - 1.0 && r <= height_ - 1.0;
 }
 
+// 把世界坐标多边形填进掩码。OpenCV 的 fillPoly 使用像素索引，
+// 这里用 lround 把世界坐标四舍五入到最近的像素，与 distanceTransform 的
+// 像素中心语义保持一致。
 void PlanningGrid::fillPolygonMask(cv::Mat1b & mask, const std::vector<Vec2> & poly,
   uint8_t value) const
 {
@@ -144,6 +167,12 @@ void PlanningGrid::fillPolygonMask(cv::Mat1b & mask, const std::vector<Vec2> & p
   cv::fillPoly(mask, std::vector<std::vector<cv::Point>>{pts}, cv::Scalar(value));
 }
 
+// 计算有符号距离场（单位：米）。
+// 为什么不能用 distanceTransform(free) 的单一结果：
+//   禁行区内部和边界都返回 0，无法区分“刚好压线”和“已经越界 0.3m”，
+//   会让安全外廓越界却被当成安全。
+// 这里分别算“自由区到最近禁行像素”和“禁行区到最近自由像素”，相减得到
+// 正/负号明确的距离：自由区为正、禁行区为负，零等值线就是边界。
 cv::Mat1f PlanningGrid::signedDistanceMeters(const cv::Mat1b & free_mask) const
 {
   // d_in：自由区内部到最近禁行像素的距离
@@ -163,6 +192,8 @@ cv::Mat1f PlanningGrid::signedDistanceMeters(const cv::Mat1b & free_mask) const
   return s;
 }
 
+// 双线性采样距离场。超出栅格返回 0，等价于“视作禁行边界”，
+// 这样越界位姿一定不安全，不需要额外分支。
 float PlanningGrid::bilinear(const cv::Mat1f & img, double col, double row)
 {
   if (img.empty()) {return 0.0f;}
@@ -188,6 +219,13 @@ float PlanningGrid::bilinear(const cv::Mat1f & img, double col, double row)
     fx * fy * v11);
 }
 
+// 以下 5 个 distanceTo* 都是“世界坐标 -> 栅格连续坐标 -> 双线性采样”的组合，
+// 只是查询的距离场不同：
+//   forbidden  : 作业区外/禁区/障碍的综合禁行区（安全判断用）
+//   work       : 作业区外边界
+//   prohibit   : 禁区边界
+//   obstacle   : 地图障碍边界
+//   center     : 分区（centerSeed）边界
 float PlanningGrid::distanceToForbidden(double x, double y) const
 {
   double c = 0.0;
@@ -228,6 +266,11 @@ float PlanningGrid::distanceToCenterBoundary(double x, double y) const
   return bilinear(dist_center_, c, r);
 }
 
+// 位姿安全性：车辆安全外廓的所有采样点都必须位于 forbidden 之外。
+// 为什么直接内联采样而不调用 VehicleModel::safetySamplesWorld：
+//   Hybrid A* 会对每个基元调用几十万次，构造 vector 的开销不可忽略；
+//   这里直接遍历预计算采样点，只做旋转平移和一次距离场查询。
+// margin 是额外数值裕量，用于抵消 0.1m 栅格和双线性插值的离散误差。
 bool PlanningGrid::poseSafe(const Pose2 & pose, const VehicleModel & vehicle,
   double margin) const
 {
@@ -246,6 +289,8 @@ bool PlanningGrid::poseSafe(const Pose2 & pose, const VehicleModel & vehicle,
   return true;
 }
 
+// 世界坐标点是否在作业区内。这里用最近邻取整，而不是双线性，
+// 因为 inside_work_ 是布尔掩码，插值没有意义。
 bool PlanningGrid::insideWorkAt(double x, double y) const
 {
   double c = 0.0;
@@ -255,6 +300,7 @@ bool PlanningGrid::insideWorkAt(double x, double y) const
   return inside_work_(static_cast<int>(std::lround(r)), static_cast<int>(std::lround(c))) != 0;
 }
 
+// 调试辅助：把 0/1 或 0/255 掩码统一放大成 0/255 后保存为图片。
 void PlanningGrid::saveMask(const cv::Mat1b & mask, const std::string & path)
 {
   cv::Mat out;

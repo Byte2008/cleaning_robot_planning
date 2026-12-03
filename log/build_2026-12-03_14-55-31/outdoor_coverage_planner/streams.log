@@ -1,0 +1,62 @@
+[0.040s] Invoking command in '/home/qin/akeman_path/build/outdoor_coverage_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/qin/akeman_path/build/outdoor_coverage_planner -- -j16 -l16
+[0.262s] [ 13%] Building CXX object CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o
+[0.263s] [ 13%] Building CXX object CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.o
+[0.265s] [ 26%] Building CXX object CMakeFiles/coverage_core.dir/src/metrics.cpp.o
+[0.265s] [ 26%] Building CXX object CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o
+[0.266s] [ 33%] Building CXX object CMakeFiles/coverage_core.dir/src/map_processor.cpp.o
+[0.266s] [ 40%] Building CXX object CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o
+[0.270s] [ 46%] Building CXX object CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o
+[0.271s] [ 53%] Building CXX object CMakeFiles/coverage_core.dir/src/io_utils.cpp.o
+[4.295s] [ 60%] Linking CXX shared library libcoverage_core.so
+[4.451s] [ 73%] Built target coverage_core
+[4.518s] [ 80%] Building CXX object CMakeFiles/coverage_planner_cli.dir/src/planner_cli.cpp.o
+[4.547s] [ 86%] Building CXX object CMakeFiles/coverage_planner_node.dir/src/planner_node.cpp.o
+[6.161s] [ 93%] Linking CXX executable coverage_planner_cli
+[6.669s] [ 93%] Built target coverage_planner_cli
+[13.807s] [100%] Linking CXX executable coverage_planner_node
+[14.404s] [100%] Built target coverage_planner_node
+[14.421s] Invoked command in '/home/qin/akeman_path/build/outdoor_coverage_planner' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/qin/akeman_path/build/outdoor_coverage_planner -- -j16 -l16
+[14.448s] Invoking command in '/home/qin/akeman_path/build/outdoor_coverage_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/qin/akeman_path/build/outdoor_coverage_planner
+[14.471s] -- Install configuration: "Release"
+[14.472s] -- Installing: /home/qin/akeman_path/install/outdoor_coverage_planner/lib/outdoor_coverage_planner/coverage_planner_cli
+[14.473s] -- Set non-toolchain portion of runtime path of "/home/qin/akeman_path/install/outdoor_coverage_planner/lib/outdoor_coverage_planner/coverage_planner_cli" to ""
+[14.474s] -- Installing: /home/qin/akeman_path/install/outdoor_coverage_planner/lib/outdoor_coverage_planner/coverage_planner_node
+[14.476s] -- Set non-toolchain portion of runtime path of "/home/qin/akeman_path/install/outdoor_coverage_planner/lib/outdoor_coverage_planner/coverage_planner_node" to ""
+[14.477s] -- Installing: /home/qin/akeman_path/install/outdoor_coverage_planner/lib/libcoverage_core.so
+[14.479s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include
+[14.479s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp
+[14.479s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/geometry.hpp
+[14.480s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/metrics.hpp
+[14.480s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/map_processor.hpp
+[14.480s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/hybrid_astar.hpp
+[14.480s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/occupancy_map.hpp
+[14.480s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/io_utils.hpp
+[14.480s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/coverage_planner.hpp
+[14.481s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/vehicle_model.hpp
+[14.481s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/visualization.hpp
+[14.481s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/include/ocp/planning_grid.hpp
+[14.481s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/launch
+[14.481s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/launch/coverage_planner.launch.py
+[14.482s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/config
+[14.482s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/config/planner_params.yaml
+[14.482s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/library_path.sh
+[14.482s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/library_path.dsv
+[14.482s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/ament_index/resource_index/package_run_dependencies/outdoor_coverage_planner
+[14.482s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/ament_index/resource_index/parent_prefix_path/outdoor_coverage_planner
+[14.483s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/ament_prefix_path.sh
+[14.483s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/ament_prefix_path.dsv
+[14.483s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/path.sh
+[14.483s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/path.dsv
+[14.484s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/local_setup.bash
+[14.484s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/local_setup.sh
+[14.484s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/local_setup.zsh
+[14.484s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/local_setup.dsv
+[14.485s] -- Installing: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/package.dsv
+[14.485s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/ament_index/resource_index/packages/outdoor_coverage_planner
+[14.485s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/ament_cmake_export_include_directories-extras.cmake
+[14.485s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/ament_cmake_export_libraries-extras.cmake
+[14.486s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/ament_cmake_export_dependencies-extras.cmake
+[14.486s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/outdoor_coverage_plannerConfig.cmake
+[14.486s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/outdoor_coverage_plannerConfig-version.cmake
+[14.486s] -- Up-to-date: /home/qin/akeman_path/install/outdoor_coverage_planner/share/outdoor_coverage_planner/package.xml
+[14.487s] Invoked command in '/home/qin/akeman_path/build/outdoor_coverage_planner' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/qin/akeman_path/build/outdoor_coverage_planner

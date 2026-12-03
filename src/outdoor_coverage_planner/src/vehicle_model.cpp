@@ -22,6 +22,9 @@ double getDouble(const nlohmann::json & j, const char * key)
 }
 }  // namespace
 
+// 从 JSON 读取车辆模型。所有尺寸都以 base_link 为参考系；
+// 读取完成后立即预计算碰撞采样点，因为规划器会反复使用同一个模型，
+// 把采样放在构造阶段可以避免每个位姿重复生成。
 VehicleModel VehicleModel::fromJsonFile(const std::string & path)
 {
   std::ifstream ifs(path);
@@ -98,6 +101,11 @@ VehicleModel VehicleModel::fromJsonFile(const std::string & path)
   return m;
 }
 
+// 预计算安全外廓的碰撞采样点（base_link 坐标系）。
+// 为什么既做内部网格采样又做边界加密：
+//   只检查边界时，一棵很小的树/杆子可能整个落在足迹内部，而边界采样点
+//   到它的距离都大于 0，会漏检；内部网格能覆盖这种“完全在体内”的障碍。
+// 边界加密则保证凸包边缘不会出现大于 step 的空隙。
 void VehicleModel::buildCollisionSamples(double step)
 {
   step = std::max(0.05, step);
@@ -130,6 +138,9 @@ void VehicleModel::buildCollisionSamples(double step)
   }
 }
 
+// 双前刷最外侧到 base_link 中线的横向半宽 = max(|center_y| + radius)。
+// 这个值用于 centerSeed 阈值和扫幅矩形宽度；两个刷盘之间的间隙按用户要求
+// 整体计入覆盖，所以不做“内缘”修正。
 double VehicleModel::brushHalfWidth() const
 {
   // 双刷左右对称：|center_y| + radius
@@ -140,6 +151,8 @@ double VehicleModel::brushHalfWidth() const
   return half;
 }
 
+// 刷盘前沿相对 base_link 的最远纵向距离 = max(center_x + radius)。
+// 覆盖带从 base_link 向前延伸到这里。
 double VehicleModel::brushFrontOffset() const
 {
   double off = 0.0;
@@ -149,6 +162,8 @@ double VehicleModel::brushFrontOffset() const
   return off;
 }
 
+// 刷盘后沿相对 base_link 的最近纵向距离 = min(center_x - radius)。
+// 覆盖带的起点需要从这里开始，否则会漏掉刷盘后半部分扫过的区域。
 double VehicleModel::brushRearOffset() const
 {
   double off = std::numeric_limits<double>::infinity();
@@ -175,6 +190,8 @@ std::vector<Vec2> VehicleModel::brushSwathCorners(const Vec2 & a, const Vec2 & b
   };
 }
 
+// 把安全外廓顶点从 base_link 坐标变换到世界坐标。
+// 主要用于调试/可视化；规划热路径用的是预计算的 safety_samples。
 std::vector<Vec2> VehicleModel::safetyFootprintWorld(const Pose2 & pose) const
 {
   std::vector<Vec2> out;
@@ -185,6 +202,9 @@ std::vector<Vec2> VehicleModel::safetyFootprintWorld(const Pose2 & pose) const
   return out;
 }
 
+// 把预计算的碰撞采样点变换到世界坐标。
+// 这里会构造 vector，适合调试；Hybrid A* 的热路径由 PlanningGrid::poseSafe
+// 直接内联同样的变换，避免频繁分配。
 std::vector<Vec2> VehicleModel::safetySamplesWorld(const Pose2 & pose) const
 {
   std::vector<Vec2> out;
@@ -198,6 +218,10 @@ std::vector<Vec2> VehicleModel::safetySamplesWorld(const Pose2 & pose) const
   return out;
 }
 
+// 严格满足“相邻路线至少 100mm 重叠”的行距。
+// JSON 中的 lane_pitch=0.9 是按 1.0m 名义宽度算的；用真实刷包络 0.99249m
+// 时，0.9m 行距只剩 92.49mm 重叠，不满足要求。因此取
+//   min(0.9, sweep_width - overlap) = min(0.9, 0.89249) = 0.89249m。
 double VehicleModel::strictLanePitch() const
 {
   // 资料文字要求相邻路线至少 100mm 重叠。
@@ -205,6 +229,9 @@ double VehicleModel::strictLanePitch() const
   return std::min(lane_pitch, sweep_width - overlap);
 }
 
+// 把 JSON 参数与资料文字做一致性检查，返回人类可读的警告列表。
+// 这里不抛异常，因为有些差异是“资料文字与权威 JSON 不一致”，
+// 规划器应按 JSON 继续运行，但需要把差异显式打印出来，避免误以为漏读。
 std::vector<std::string> VehicleModel::validateAgainstDocumentation() const
 {
   std::vector<std::string> warnings;
@@ -247,6 +274,7 @@ std::vector<std::string> VehicleModel::validateAgainstDocumentation() const
   return warnings;
 }
 
+// 输出一行人类可读摘要，用于 CLI 日志和规划结果 JSON。
 std::string VehicleModel::summary() const
 {
   std::ostringstream oss;

@@ -1,3 +1,11 @@
+// =============================================================================
+//  hybrid_astar.cpp
+//  Hybrid A* 连接器实现。搜索状态是 (x, y, yaw)，运动基元是
+//  前进/倒车 × 左转/直行/右转，曲率固定为 ±1/R 或 0。
+//  这样搜索出的每一小段都满足最小转弯半径，不需要后处理平滑。
+//  阅读顺序：plan() -> checkPrimitive() -> integrate()。
+// =============================================================================
+
 #include "ocp/hybrid_astar.hpp"
 
 #include <algorithm>
@@ -22,6 +30,8 @@ struct QueueItem
 };
 }  // namespace
 
+// 最小转弯半径取“名义自行车模型”和“仿真后端限制”的较大值。
+// 如果只取名义值，规划出的路径在 gz-sim8 里可能因为舵轮限位而无法执行。
 HybridAStar::HybridAStar(const PlanningGrid & grid, const VehicleModel & vehicle,
   const HybridAStarConfig & cfg)
 : grid_(grid), vehicle_(vehicle), cfg_(cfg)
@@ -30,6 +40,9 @@ HybridAStar::HybridAStar(const PlanningGrid & grid, const VehicleModel & vehicle
   curvature_ = 1.0 / radius_;
 }
 
+// 把 (ix, iy, iyaw) 三个离散索引拼成一个 64 位 key，用作哈希表键。
+// 每个字段 21 位，位置范围 ±100 万格，足够覆盖本项目地图；
+// 用位运算而不是字符串/结构体，是为了让 unordered_map 的哈希和比较足够快。
 uint64_t HybridAStar::makeKey(int ix, int iy, int iyaw) const
 {
   // 三个 21 位字段拼成一个 64 位 key。位置范围 ±100 万格，足够覆盖本项目地图。
@@ -39,6 +52,9 @@ uint64_t HybridAStar::makeKey(int ix, int iy, int iyaw) const
   return (ux << 42) | (uy << 21) | uyaw;
 }
 
+// 把连续航向映射到 [0, yaw_bins) 的离散索引。
+// 先 normalizeAngle 到 (-pi, pi]，再四舍五入；最后处理负数取模，
+// 保证 -pi 和 +pi 落在同一个 bin 附近，不会因为边界产生重复状态。
 int HybridAStar::yawIndex(double yaw) const
 {
   const double bin = 2.0 * kPi / static_cast<double>(cfg_.yaw_bins);
@@ -63,6 +79,10 @@ Pose2 HybridAStar::integrate(const Pose2 & p, double k, double ds)
   return Pose2(x, y, normalizeAngle(new_yaw));
 }
 
+// 检查一个运动基元从 start 出发是否安全，并返回终点位姿。
+// 关键：基元长度可能是 0.25m，但碰撞检查必须按约 0.1m 细分。
+// 如果不细分，基元可能“跨过”一根细杆或墙角，导致搜索认为可行、
+// 实际执行时却撞上。
 bool HybridAStar::checkPrimitive(const Pose2 & start, double k, double ds,
   Pose2 & end) const
 {
@@ -90,6 +110,10 @@ double HybridAStar::heuristic(const Pose2 & a, const Pose2 & goal) const
   return d + 0.5 * dyaw;
 }
 
+// 主搜索循环。整体是标准 A* 框架，但有三个 Hybrid 化改动：
+//   1) 状态离散化包含 yaw，同一个 (x,y) 可以对应多个 yaw；
+//   2) 扩展用车辆运动基元，而不是栅格邻接；
+//   3) 到达目标用 xy/yaw 容差收束，避免离散化导致永远到不了精确点。
 bool HybridAStar::plan(const Pose2 & start, const Pose2 & goal,
   std::vector<Pose2> & path) const
 {
@@ -107,7 +131,8 @@ bool HybridAStar::plan(const Pose2 & start, const Pose2 & goal,
 
   const auto t0 = std::chrono::steady_clock::now();
 
-  // 起点离散化
+  // 起点离散化。注意：搜索状态用离散 key，但节点里保存的 pose 是连续值，
+  // 这样回溯出的路径不会因为离散化而变成锯齿。
   const int sx = static_cast<int>(std::floor((start.x - grid_.origin().x) / cfg_.xy_resolution));
   const int sy = static_cast<int>(std::floor((start.y - grid_.origin().y) / cfg_.xy_resolution));
   const int syaw = yawIndex(start.yaw);
@@ -127,7 +152,8 @@ bool HybridAStar::plan(const Pose2 & start, const Pose2 & goal,
   open.push({start_node.f, 0.0, start_key});
 
   // 6 个运动基元：前进/倒车 × 左转/直行/右转。
-  // 曲率固定为 ±1/R，保证生成的每一段都满足最小转弯半径。
+  // 曲率固定为 ±1/R，保证生成的每一段都满足最小转弯半径；
+  // 倒车 ds 为负，直接复用同一套积分和碰撞检查。
   struct Primitive
   {
     double curvature;
@@ -145,6 +171,7 @@ bool HybridAStar::plan(const Pose2 & start, const Pose2 & goal,
   uint64_t best_goal_key = 0;
   bool found = false;
 
+  // 主循环：每次取 f 最小的节点扩展，直到到达目标容差、超时或超节点上限。
   while (!open.empty()) {
     if (++last_expansions_ > cfg_.max_expansions) {break;}
     const auto elapsed = std::chrono::duration<double>(
@@ -206,7 +233,8 @@ bool HybridAStar::plan(const Pose2 & start, const Pose2 & goal,
     return false;
   }
 
-  // 回溯
+  // 回溯。从目标 key 沿 parent_key 一路走回起点；raw 里保存的是连续 pose，
+  // 不是离散 key，所以最终路径不会出现栅格台阶。
   std::vector<Pose2> raw;
   uint64_t key = best_goal_key;
   while (true) {
@@ -241,6 +269,9 @@ bool HybridAStar::plan(const Pose2 & start, const Pose2 & goal,
   return !path.empty();
 }
 
+// 把离散路径按弧长重采样成固定间隔（默认 0.1m）的连续位姿。
+// 这样下游统计、可视化和 ROS 发布都面对统一采样密度，不需要关心
+// Hybrid A* 内部基元长度（前进 0.25m / 倒车 0.20m）。
 std::vector<Pose2> HybridAStar::resamplePath(const std::vector<Pose2> & raw,
   double step) const
 {

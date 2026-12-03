@@ -87,7 +87,10 @@ struct CoveragePlannerConfig
   double min_segment_length = 0.60;   // 过短的清扫段丢弃
   double lane_end_margin = 0.25;      // 车道两端预留的转弯余量
 
-  // 沿边轮廓：在距离禁行区 contour_offset 的位置提取等距轮廓
+  // 沿边轮廓：在距离禁行区 contour_offset 的位置提取等距轮廓。
+  // 1.05 = 刷半宽 0.496245 + 安全距离 0.5 + 约 0.054 的栅格/曲率裕量。
+  // 下限由安全外廓横向半宽（≈0.997m）决定；上限由内部核心区边界
+  // (interior_clearance - 刷半宽 ≈ 1.104m) 决定，1.05 取在下界附近。
   bool enable_contour = true;
   double contour_offset = 1.05;
   double contour_approx_eps = 0.12;
@@ -96,7 +99,9 @@ struct CoveragePlannerConfig
   double min_contour_length = 0.6;    // 沿边子段最短长度
 
   // 内部牛耕车道：只生成在距离禁行区 >= interior_clearance 的核心区，
-  // 避免与沿边轮廓重复覆盖。contour_offset + 刷半宽 + 余量 ≈ 1.55~1.6。
+  // 避免与沿边轮廓重复覆盖。
+  // 1.60 ≈ contour_offset 1.05 + 刷半宽 0.496 + 0.054，使核心区刚好从
+  // 轮廓扫幅外缘（1.05+0.496=1.546m）之外开始，避免两者之间留下未覆盖带。
   bool enable_interior_lanes = true;
   double interior_clearance = 1.60;
 

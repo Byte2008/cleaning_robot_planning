@@ -11,41 +11,82 @@
 
 #include <opencv2/imgproc.hpp>
 
+// =============================================================================
+//  coverage_planner.cpp
+//  CoveragePlanner 的实现。整个文件按“分区 -> 生成段 -> 排序连接 -> 覆盖统计”
+//  四层组织，阅读顺序建议与 plan() 的调用顺序一致：
+//      buildIslands()
+//        -> buildContourSegments() / buildInteriorLaneSegments()
+//        -> buildTours()
+//        -> 覆盖率栅格化与统计
+//
+//  核心设计：清扫段的“几何生成”与“运动可行性”分离。
+//    - 几何生成只回答“这块区域怎么扫”，输出 CleaningSegment 的中心线；
+//    - 运动可行性由 trimSegmentToSafe()（端点安全）和 HybridAStar（曲率约束）
+//      在排序阶段统一保证。
+//  这样某一段被判定不可执行时，只需丢弃或切分该段，不会影响其它区域的规划。
+// =============================================================================
+
 namespace ocp
 {
 namespace
 {
 
 // 从掩码中提取所有非零像素中心的世界坐标，用作 PCA 样本。
+//mask	const cv::Mat1b &	单通道 8 位无符号掩码图（CV_8U），尺寸 = 栅格行×列。像素非零表示该格属于作业区，零表示不属于。
+// 这里通常是 grid.insideWork() 的引用
+//grid	const PlanningGrid &	规划栅格对象，提供 cellCenter(col,row) 做索引→世界坐标换算（内部用 origin_ 和 res_）
 std::vector<Vec2> maskToWorldPoints(const cv::Mat1b & mask, const PlanningGrid & grid)
 {
   std::vector<Vec2> pts;
+  //countNonZero 先把非零像素数一遍，reserve 一次性把容量开够。代价是多扫一遍掩码，换来的是循环里 0 次 realloc。
+  // cv::countNonZero(mask)   // 数掩码里非零像素的个数 = K          pts.reserve(K)           // 把 capacity 提到至少 K
+  // 注意它只对单通道 CV_8U 有效，正好匹配 cv::Mat1b。
   pts.reserve(cv::countNonZero(mask));
   for (int r = 0; r < mask.rows; ++r) {
+    //取第 r 行首地址，而不是用 mask.at<uint8_t>(r,c)。两个好处：① 省掉每次访问的行列计算和 Debug 下的边界检查；② ptr(row) 内部按 step 偏移，
+    // 所以即使 mask 是某个大图的 ROI 子矩阵（行尾有 padding），也能正确跳到行首。这是 OpenCV 里遍历像素的标准写法。
     const uint8_t * row = mask.ptr<uint8_t>(r);
     for (int c = 0; c < mask.cols; ++c) {
+      //判据是非零，不要求等于 255——掩码的语义只是“这个格子属于作业区”，1 和 255 等价。cellCenter的实现world.x = origin.x + (col + 0.5) * res 
+      // 中+0.5 是关键：整数索引 (c,r) 指的是格子的左上角， 而采样点应该落在格子中心，所以要偏半格。它和 worldToGrid() 里的 -0.5 严格互逆，两边改动必须同步。
       if (row[c]) {pts.push_back(grid.cellCenter(c, r));}
     }
   }
+  //返回值是 std::vector<Vec2>，每个元素是 {x, y} 世界坐标（单位：米），长度等于掩码非零像素数。
   return pts;
 }
 
-// 判断世界点是否落在掩码内（最近邻）
+// maskToWorldPoints 把格子中心变成世界点，maskAtWorld 把任意世界点落回格子上查掩码。它被调用的位置很关键——coverage_planner.cpp:224，
+// 沿每条车道每 0.1 m 采一个点，用来判断“这个位置还在作业区里吗”。
 bool maskAtWorld(const cv::Mat1b & mask, const PlanningGrid & grid, double x, double y)
 {
   double col = 0.0;
   double row = 0.0;
+  //worldToGrid 输出的不是格子索引，而是以格为单位的连续坐标：整数部分对应格子编号，小数部分是格内的相对位置。所以 col = 2.0 
+  // 表示正好落在 2 号格子的中心，col = 2.38 表示在 2 号格里偏右 38% 处。
   grid.worldToGrid(x, y, col, row);
+  //lround 就是注释里“最近邻”三个字的全部含义：四舍五入到最近的格子中心。注意不能用 static_cast<int>(col) 截断——截断是向零取整，
+  // 等于把格子边界当成左边界，会系统性地偏半格，而且对负坐标行为不一致（-0.3 → 0，但那个点其实属于 -1 号格）。
+  // lround 对 ±0.5 的平局是“远离零取整”（2.5 → 3），所以恰好在格线上的点归到索引大的一侧。
+  //static_cast 是 C++ 的显式类型转换：std::lround 返回 long，赋给 int 是收窄。
   const int c = static_cast<int>(std::lround(col));
   const int r = static_cast<int>(std::lround(row));
+  //越界返回 false（视为不在作业区）。这是必须的：mask(r,c) 不做范围检查，越界就是读野内存。
+  //取整发生在越界检查之前，所以判定实际是“最近的格子中心是否在作业区”，等价于把掩码向外膨胀了半格（Chebyshev 意义下）。一个落在多边形外、
+  // 但离某个内部格中心不到 res/2 的点，会被判为 true。0.2 m 分辨率下这是最多 10 cm 的宽容度——对覆盖规划是有益的（避免边界锯齿导致车道被切碎），
+  // 但如果要做精确贴边，就得换双线性插值或距离场。
   if (c < 0 || r < 0 || c >= mask.cols || r >= mask.rows) {return false;}
   return mask(r, c) != 0;
 }
 
 // 把 cv::Mat1i 中某个 label 的区域提取成 0/255 掩码，并与另一个掩码取交
+//这个函数是“标签图 → 单目标二值掩码”的过滤器：labels 里每个格子存的是所属岛的编号（0 表示不属于任何岛），函数把 == label 的格子写成 255，其余保持 0。
 cv::Mat1b labelMask(const cv::Mat1i & labels, int label)
 {
+  //用 (Size, 初值) 构造：分配与 labels 同尺寸的 CV_8U 单通道图，并整体填 0
   cv::Mat1b out(labels.size(), 0);
+  //每行取一次首地址。labels 是 const&，所以 ptr<int>() 的 const 重载返回 const int*；out 非 const，返回可写的 uint8_t*。这是双层循环的标准优化：把 row * step 的乘法提到内层之外，内层只剩 [c] 的偏移。
   for (int r = 0; r < labels.rows; ++r) {
     const int * lrow = labels.ptr<int>(r);
     uint8_t * orow = out.ptr<uint8_t>(r);
@@ -58,6 +99,10 @@ cv::Mat1b labelMask(const cv::Mat1i & labels, int label)
 
 }  // namespace
 
+// 构造函数把配置解析成运行期参数：
+//   - lane_pitch 为 0 时使用车辆模型的严格行距，保证 100mm 重叠；
+//   - 同步 Hybrid A* 的裕量/时间/节点上限。这些值必须在这里统一设置，
+//     否则调用者只改 CoveragePlannerConfig 时容易漏掉连接器参数。
 CoveragePlanner::CoveragePlanner(const PlanningGrid & grid, const VehicleModel & vehicle,
   const CoveragePlannerConfig & cfg)
 : grid_(grid), vehicle_(vehicle), cfg_(cfg)
@@ -74,6 +119,9 @@ CoveragePlanner::CoveragePlanner(const PlanningGrid & grid, const VehicleModel &
   cfg_.astar.max_expansions = std::max(cfg_.astar.max_expansions, 500000);
 }
 
+// 用 PCA 估计点集的主方向，作为牛耕车道的走向。
+// 为什么不用固定 0°/90°：作业区通常是不规则多边形，沿长轴走行车道数最少、
+// 转弯最少；PCA 的主特征向量就是这个“最长方向”，且对栅格噪声不敏感。
 Vec2 CoveragePlanner::principalDirection(const std::vector<Vec2> & pts)
 {
   if (pts.size() < 2) {return {1.0, 0.0};}
@@ -99,6 +147,12 @@ Vec2 CoveragePlanner::principalDirection(const std::vector<Vec2> & pts)
   return u;
 }
 
+// 把 centerSeed（base_link 可到达的区域）做 8 连通分量，得到互不连通的作业分区。
+// 为什么在 centerSeed 而不是 target 上分区：target 只要求刷盘能扫到，可能包含
+// 车辆中心根本进不去的窄缝；按 centerSeed 分区才能保证每个分区内部存在一条
+// 车辆真正能走的中心线。
+// 为什么用 8 连通：安全距离已经由 centerSeed 的阈值保证，允许斜向通过可以
+// 避免把一条本可通行的斜向走廊切成两半。
 void CoveragePlanner::buildIslands()
 {
   cv::Mat1i labels;
@@ -141,6 +195,8 @@ void CoveragePlanner::buildIslands()
   }
 }
 
+// 在给定掩码上生成牛耕式直车道。这是“内部车道”和“补扫车道”共用的底层函数。
+// 调用者只需提供允许行驶的掩码、行距，以及是否要求采样点属于同一分区。
 std::vector<CleaningSegment> CoveragePlanner::generateLanes(const cv::Mat1b & mask,
   int island_id, double pitch, bool require_label)
 {
@@ -148,6 +204,8 @@ std::vector<CleaningSegment> CoveragePlanner::generateLanes(const cv::Mat1b & ma
   const auto pts = maskToWorldPoints(mask, grid_);
   if (pts.size() < 20) {return out;}
 
+  // 阶段 1：用掩码内所有像素中心估计主方向，并把点投影到 (u, v) 坐标系。
+  // u 沿主方向（车道方向），v 垂直主方向（换道方向）。
   const Vec2 u = principalDirection(pts);
   const Vec2 v = u.leftPerp();
 
@@ -163,6 +221,8 @@ std::vector<CleaningSegment> CoveragePlanner::generateLanes(const cv::Mat1b & ma
   }
   if (vmax - vmin < 0.2) {return out;}
 
+  // 阶段 2：按行距 pitch 在 v 方向铺车道，每条车道再沿 u 方向以 0.1m 采样，
+  // 得到“该车道哪些区间可以安全行驶”的布尔序列。
   const double step = 0.10;
   const int lane_count = static_cast<int>(std::ceil((vmax - vmin) / pitch)) + 1;
 
@@ -199,6 +259,8 @@ std::vector<CleaningSegment> CoveragePlanner::generateLanes(const cv::Mat1b & ma
       valid.push_back(ok ? 1 : 0);
     }
 
+    // 阶段 3：把连续的 true 区间变成清扫段。两端各缩 lane_end_margin，
+    // 给连接器留出转弯空间；长度不足 min_segment_length 的碎片直接丢弃。
     // 提取连续区间
     size_t i = 0;
     while (i < valid.size()) {
@@ -222,6 +284,9 @@ std::vector<CleaningSegment> CoveragePlanner::generateLanes(const cv::Mat1b & ma
   return out;
 }
 
+// 内部牛耕车道：只在离禁行区足够远的核心区生成，避免和沿边轮廓重复清扫。
+// 外圈由 contour 负责，内圈由 lane 负责，两者在空间上互斥，这是本规划器
+// 控制“总路径长度/重复覆盖率”的主要手段。
 std::vector<CleaningSegment> CoveragePlanner::buildInteriorLaneSegments(const Island & island)
 {
   if (!cfg_.enable_interior_lanes) {return {};}
@@ -254,6 +319,10 @@ std::vector<CleaningSegment> CoveragePlanner::buildInteriorLaneSegments(const Is
   return generateLanes(mask, island.id, lane_pitch_, false);
 }
 
+// 把清扫段两端逐步向内收缩，直到用“实际子折线航向”计算出的起终点位姿安全。
+// 为什么需要它：轮廓段在切分时用的是整条轮廓的切线航向，子折线首点的航向
+// 可能不同；直接拿子折线首点作为 A* 起点会偶发“起点不安全”（expansions=0）。
+// 收缩按 0.1m 步进，最多 200 次，避免在极端几何下死循环。
 bool CoveragePlanner::trimSegmentToSafe(CleaningSegment & seg) const
 {
   Polyline & line = seg.centerline;
@@ -307,6 +376,14 @@ bool CoveragePlanner::trimSegmentToSafe(CleaningSegment & seg) const
   return seg.length >= cfg_.min_segment_length;
 }
 
+// 沿边轮廓：在“到禁行区距离 = contour_offset”的等值线上提取闭合轮廓，
+// 再把轮廓按安全性和曲率切成若干可执行子段。
+// 为什么用等值线而不是直接沿 centerSeed 边界：centerSeed 的阈值是刷半宽+0.5m，
+// 直接沿它走会让车体离障碍太近；contour_offset 取 1.05m，使刷盘外缘仍保持
+// 约 0.5m 安全距离，同时给纵向 footprint 留余量。
+// 1.05 的来源：安全外廓横向半宽 ≈ 刷半宽 0.496 + 安全距离 0.5 = 0.996m，
+// 再加约 0.05m（半个 0.1m 栅格）的离散/曲率裕量；上限受 interior_clearance
+// 约束：1.60 - 刷半宽 0.496 ≈ 1.104m，超过它轮廓扫幅会侵入内部核心区。
 std::vector<CleaningSegment> CoveragePlanner::buildContourSegments(const Island & island)
 {
   std::vector<CleaningSegment> out;
@@ -329,6 +406,8 @@ std::vector<CleaningSegment> CoveragePlanner::buildContourSegments(const Island 
   if (cv::countNonZero(level) == 0) {return out;}
 
   std::vector<std::vector<cv::Point>> contours;
+  // RETR_LIST 取所有轮廓（外轮廓和孔洞），因为树/建筑可能形成内部孔洞；
+  // CHAIN_APPROX_NONE 保留全部像素点，后续再按米制容差简化。
   cv::findContours(level, contours, cv::RETR_LIST, cv::CHAIN_APPROX_NONE);
   if (contours.empty()) {return out;}
 
@@ -399,6 +478,9 @@ std::vector<CleaningSegment> CoveragePlanner::buildContourSegments(const Island 
   return out;
 }
 
+// 把清扫段按指定方向重采样成 0.1m 位姿序列。
+// 段本身不保存方向，reversed 是排序阶段做出的调度决策；这样同一段几何
+// 可以被正向或反向执行，而不需要复制两份数据。
 std::vector<Pose2> CoveragePlanner::orientedPoses(const CleaningSegment & seg,
   bool reversed) const
 {
@@ -408,6 +490,9 @@ std::vector<Pose2> CoveragePlanner::orientedPoses(const CleaningSegment & seg,
   return polylineToPoses(line);
 }
 
+// 计算清扫段按指定方向执行时的起点/终点位姿。
+// 这里不做重采样，直接取折线端点的航向，用于排序阶段的代价估计；
+// 真正执行时会用 orientedPoses() 的 0.1m 重采样结果。
 Pose2 CoveragePlanner::startPoseOf(const CleaningSegment & seg, bool reversed) const
 {
   Polyline line = seg.centerline;
@@ -424,6 +509,9 @@ Pose2 CoveragePlanner::endPoseOf(const CleaningSegment & seg, bool reversed) con
   return poses.empty() ? Pose2() : poses.back();
 }
 
+// 把一条直线清扫段的刷盘扫幅栅格化到覆盖掩码上。
+// 这里传入的是 base_link 的起终点 a->b，扫幅矩形的纵向偏移由车辆模型负责，
+// 不能简单地把 a、b 各向两侧扩半宽。
 void CoveragePlanner::rasterizeSwath(const Vec2 & a, const Vec2 & b,
   cv::Mat1b & covered) const
 {
@@ -441,6 +529,9 @@ void CoveragePlanner::rasterizeSwath(const Vec2 & a, const Vec2 & b,
   cv::fillConvexPoly(covered, pts, cv::Scalar(255));
 }
 
+// 检查某个清扫段按指定方向行驶时，整条重采样路径上的位姿是否都安全。
+// 安全外廓前后不对称，因此正向和反向必须分别检查；排序阶段只会在
+// dir_ok 为 true 的方向中选择。
 bool CoveragePlanner::segmentDirectionSafe(const CleaningSegment & seg, bool reversed) const
 {
   const auto poses = orientedPoses(seg, reversed);
@@ -451,6 +542,8 @@ bool CoveragePlanner::segmentDirectionSafe(const CleaningSegment & seg, bool rev
   return true;
 }
 
+// 转场路径的扫幅栅格化。转场可能包含倒车，刷盘在车头，
+// 因此覆盖带应沿“车头朝向”偏移，而不是沿运动方向。
 void CoveragePlanner::rasterizeTransitSwath(const std::vector<Pose2> & poses,
   cv::Mat1b & covered) const
 {
@@ -470,6 +563,9 @@ void CoveragePlanner::rasterizeTransitSwath(const std::vector<Pose2> & poses,
   }
 }
 
+// 把一条清扫段按实际方向加入 tour，并同步更新覆盖掩码。
+// 覆盖栅格化用未重采样的原始折线，避免把一条直车道拆成很多小矩形后
+// 在边界处产生锯齿；路径记录则用 0.1m 重采样，保证下游统计/发布一致。
 void CoveragePlanner::appendCleaningSegment(const CleaningSegment & seg, bool reversed,
   Tour & tour, cv::Mat1b & covered)
 {
@@ -519,6 +615,16 @@ void CoveragePlanner::appendCleaningSegment(const CleaningSegment & seg, bool re
   tour.sequence.push_back(seg.id);
 }
 
+// 排序 + 连接：把一堆无序清扫段组织成一条（或若干条）可执行 tour。
+//
+// 三个阶段：
+//   1) 预筛方向：安全外廓前后不对称，同一段正向安全不代表反向安全；
+//   2) 开启新 leg：从剩余段中选一个“最合适”的起点，后续 leg 从上一 leg
+//      终点附近重新开始（实际部署时可由人工/拖车转移）；
+//   3) 贪心扩展：每次在最近候选中用 Hybrid A* 验证连通性，选第一个能连通的段。
+//
+// 为什么要分 leg：地图可能被建筑/围墙物理隔断，强行用一条路径连接会穿越障碍。
+// 本规划器不伪造连接，而是显式输出 disconnected_start，提示需要人工/拖车转移。
 std::vector<Tour> CoveragePlanner::buildTours(const Island & island,
   std::vector<CleaningSegment> & segments)
 {
@@ -527,7 +633,7 @@ std::vector<Tour> CoveragePlanner::buildTours(const Island & island,
 
   std::vector<int> remaining;
   std::vector<int> permanently_unreachable;
-  // 预计算每个段两个方向是否安全。安全外廓是前后不对称的，轮廓段正向安全
+  // 阶段 1：预计算每个段两个方向是否安全。安全外廓是前后不对称的，轮廓段正向安全
   // 不代表反向也安全，所以排序时必须先筛掉不可执行的方向。
   std::vector<std::array<bool, 2>> dir_ok(segments.size());
   for (size_t i = 0; i < segments.size(); ++i) {
@@ -563,7 +669,7 @@ std::vector<Tour> CoveragePlanner::buildTours(const Island & island,
 
   while (!remaining.empty()) {
     // ---------------------------------------------------------------------
-    // 开启一条新 leg
+    // 阶段 2：开启一条新 leg
     // ---------------------------------------------------------------------
     if (!leg_active) {
       size_t seed_idx = 0;
@@ -602,15 +708,24 @@ std::vector<Tour> CoveragePlanner::buildTours(const Island & island,
           connector))
         {
           rasterizeTransitSwath(connector, result_covered_);
-          for (size_t i = 1; i < connector.size(); ++i) {
+          // 从 connector[0]（即起点本身）开始记录，保证路径第一个采样点
+          // 就是用户设置的起始位姿，而不是起点后 0.1m 的位置。
+          for (size_t i = 0; i < connector.size(); ++i) {
             PathSample s;
             s.pose = connector[i];
             s.type = PathPointType::TRANSIT;
             s.segment_id = -1;
             tour.samples.push_back(s);
-            tour.transit_length +=
-              (connector[i].position() - connector[i - 1].position()).norm();
+            if (i > 0) {
+              tour.transit_length +=
+                (connector[i].position() - connector[i - 1].position()).norm();
+            }
           }
+        } else {
+          std::cout << "[warn] 起点 (" << cfg_.start_pose.x << ", "
+                    << cfg_.start_pose.y << ", " << cfg_.start_pose.yaw
+                    << ") 无法通过 A* 连接到分区 " << island.id
+                    << " 的首段，该 leg 将直接从首段开始" << std::endl;
         }
       }
 
@@ -622,7 +737,7 @@ std::vector<Tour> CoveragePlanner::buildTours(const Island & island,
     }
 
     // ---------------------------------------------------------------------
-    // 当前 leg 内：贪心选择下一段
+    // 阶段 3：当前 leg 内贪心选择下一段
     // ---------------------------------------------------------------------
     const Pose2 current = tour.samples.back().pose;
 
@@ -767,17 +882,23 @@ double CoveragePlanner::estimateTime(const Tour & tour) const
   return tour.total_length / v;
 }
 
+// 规划主入口。返回值同时包含路径（tours）和覆盖统计，
+// 调用者不需要再单独触发一次覆盖计算。
 CoveragePlannerResult CoveragePlanner::plan()
 {
   CoveragePlannerResult result;
   result.config = cfg_;
   result.covered_mask = cv::Mat1b::zeros(grid_.height(), grid_.width());
-  // 把覆盖掩码成员暴露给 buildTour 使用（避免大量参数传递）
+  // 把覆盖掩码成员暴露给 buildTour 使用（避免大量参数传递）。
+  // cv::Mat 是浅拷贝，result_covered_ 与 result.covered_mask 共享同一块缓冲区，
+  // 因此 buildTours 里画上的扫幅会直接出现在最终结果中。
   result_covered_ = result.covered_mask;
 
+  // 步骤 1：连通分区。
   buildIslands();
   result.island_count = static_cast<int>(islands_.size());
 
+  // 步骤 2~5：逐分区生成段、排序、连接。
   int next_seg_id = 0;
   for (const auto & island : islands_) {
     std::vector<CleaningSegment> segs;
@@ -812,7 +933,10 @@ CoveragePlannerResult CoveragePlanner::plan()
     }
   }
 
-  // 覆盖率统计
+  // 步骤 6：覆盖率统计。
+  // target 是“刷盘能安全扫到”的目标区，不是整个作业区；covered 是规划过程中
+  // 由 appendCleaningSegment / rasterizeTransitSwath 直接画出的扫幅掩码。
+  // 覆盖率只统计二者交集，避免把车辆根本不能靠近的边界算成漏扫。
   const cv::Mat1b & target = grid_.targetMask();
   result.target_area = cv::countNonZero(target) * grid_.resolution() * grid_.resolution();
   cv::Mat1b both;

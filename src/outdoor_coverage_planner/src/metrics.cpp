@@ -15,6 +15,9 @@ namespace
 
 // 求一个位姿下安全外廓的最小距离场值。
 // 值 >= 0 表示安全外廓完全在禁行区外；数值本身是“额外净距”。
+// 求一个位姿下安全外廓的最小距离场值。
+// 返回值 >= 0 表示安全外廓完全在禁行区外；数值本身是“额外净距”
+// （相对 0.5m 安全距离多出来的部分）。
 double clearanceExtra(const PlanningGrid & grid, const VehicleModel & vehicle,
   const Pose2 & pose)
 {
@@ -29,6 +32,8 @@ double clearanceExtra(const PlanningGrid & grid, const VehicleModel & vehicle,
   return std::isfinite(best) ? best : 0.0;
 }
 
+// 线性插值分位数。p=0.95 时返回 95% 分位，用于观察尾部风险
+// （例如少量贴边采样点的净距分布），比只看 min/max 更稳健。
 double percentile(std::vector<double> v, double p)
 {
   if (v.empty()) {return 0.0;}
@@ -42,6 +47,8 @@ double percentile(std::vector<double> v, double p)
 
 }  // namespace
 
+// 汇总统计：min/mean/median/p95/max。
+// 入参按值传递，因为函数内部需要排序；调用者通常不再需要原顺序。
 SummaryStats summarize(std::vector<double> values)
 {
   SummaryStats s;
@@ -57,6 +64,9 @@ SummaryStats summarize(std::vector<double> values)
   return s;
 }
 
+// 对规划结果的每个路径采样点计算指标。
+// 注意：这里用距离场采样，与 PlanningGrid::poseSafe 使用同一套判据，
+// 保证“规划时认为安全”和“统计时认为安全”不会出现口径不一致。
 PathMetrics computeMetrics(const CoveragePlannerResult & result,
   const PlanningGrid & grid, const VehicleModel & vehicle)
 {
@@ -113,6 +123,8 @@ PathMetrics computeMetrics(const CoveragePlannerResult & result,
   return m;
 }
 
+// 输出每个路径采样点的位姿/类型/段 id。这是最基础的轨迹文件，
+// 可直接导入 Excel/Python 做轨迹回放或误差分析。
 bool writePathCsv(const CoveragePlannerResult & result, const std::string & path)
 {
   std::ofstream ofs(path);
@@ -131,6 +143,8 @@ bool writePathCsv(const CoveragePlannerResult & result, const std::string & path
   return true;
 }
 
+// 输出每个采样点到四类边界的距离和额外净距。
+// clearance_extra 为负表示安全外廓越过了 0.5m 安全线；正常情况下应为 0 违规。
 bool writeBoundaryCsv(const PathMetrics & metrics, const std::string & path)
 {
   std::ofstream ofs(path);
@@ -148,6 +162,9 @@ bool writeBoundaryCsv(const PathMetrics & metrics, const std::string & path)
   return true;
 }
 
+// 输出每个清扫段的元数据，并标记它是否被执行。
+// 先收集所有 tour.sequence 里的 id 并排序，再用 binary_search 判断，
+// 比每个段都遍历一遍 tours 更高效。
 bool writeSegmentCsv(const CoveragePlannerResult & result, const std::string & path)
 {
   std::ofstream ofs(path);
@@ -175,6 +192,9 @@ bool writeSegmentCsv(const CoveragePlannerResult & result, const std::string & p
   return true;
 }
 
+// 把规划结果组织成稳定的 JSON 结构。
+// 字段按 vehicle / planning / coverage / path / boundary_distance / tours
+// 分组，便于下游脚本按固定路径读取；新增字段应保持向后兼容。
 nlohmann::json metricsToJson(const CoveragePlannerResult & result,
   const PathMetrics & metrics, const VehicleModel & vehicle)
 {
@@ -260,6 +280,7 @@ nlohmann::json metricsToJson(const CoveragePlannerResult & result,
   return j;
 }
 
+// 把统计 JSON 写入文件。dump(2) 带缩进，方便人工查看和 diff。
 bool writeStatsJson(const CoveragePlannerResult & result, const PathMetrics & metrics,
   const VehicleModel & vehicle, const std::string & path)
 {

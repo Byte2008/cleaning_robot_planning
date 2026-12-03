@@ -1,3 +1,13 @@
+// =============================================================================
+//  map_processor.cpp
+//  MapProcessor 的实现。处理顺序：
+//    1) 建立工作区 ROI；
+//    2) 把与工作区相交的禁行区多边形烘焙成障碍像素；
+//    3) 对工作区内自由像素做连通分量，按“边界开口”判据找出封闭区并涂黑；
+//    4) 把结果写入地图副本。
+//  所有计算都限制在 ROI 内，避免对整张大图做无意义的光栅化/连通分析。
+// =============================================================================
+
 #include "ocp/map_processor.hpp"
 
 #include <algorithm>
@@ -34,7 +44,8 @@ int toPixelIndex(double v)
   return static_cast<int>(std::lround(clamped));
 }
 
-// 世界坐标包围盒 -> 像素 ROI。margin 以像素为单位。
+// 世界坐标包围盒 -> 像素 ROI。注意 MapData::worldToPixel 的 row 轴已翻转：
+// y1（世界坐标上边）对应较小的 row，所以这里传入 (x0,y1) 和 (x1,y0)。
 Roi pixelBoxToRoi(const MapData & map, double x0, double y0, double x1, double y1,
   int margin)
 {
@@ -60,6 +71,8 @@ Roi pixelBoxToRoi(const MapData & map, double x0, double y0, double x1, double y
   return {c0, r0, c1 - c0 + 1, r1 - r0 + 1};
 }
 
+// 两个 ROI 求交。用于把禁行区的局部 bbox 裁剪到工作区 ROI 内，
+// 这样后续 fillPoly/dilate 只在真正可能相交的小块上做。
 bool intersectRoi(const Roi & a, const Roi & b, Roi & out)
 {
   const int c0 = std::max(a.c0, b.c0);
@@ -71,6 +84,7 @@ bool intersectRoi(const Roi & a, const Roi & b, Roi & out)
   return true;
 }
 
+// 多边形在世界坐标下的包围盒，转换成像素 ROI。margin 以像素为单位。
 Roi polygonPixelBox(const MapData & map, const std::vector<Vec2> & poly, int margin = 0)
 {
   double x0 = std::numeric_limits<double>::infinity();
@@ -87,6 +101,7 @@ Roi polygonPixelBox(const MapData & map, const std::vector<Vec2> & poly, int mar
 }
 
 // 把多边形填入已经建立好的局部掩码；顶点坐标平移到 ROI 原点。
+// 这里用 toPixelIndex 而不是 lround，是为了防止远超出地图的顶点把 int 撑爆。
 void fillPolygonInRoi(const MapData & map, const std::vector<Vec2> & poly,
   const Roi & roi, cv::Mat1b & mask)
 {
@@ -104,6 +119,8 @@ void fillPolygonInRoi(const MapData & map, const std::vector<Vec2> & poly,
 
 }  // namespace
 
+// 构造函数只做参数边界检查：非法连通性回退到 4，负值归零。
+// 这样上层即使传入奇怪参数，process() 内部也不会出现负半径/负面积。
 MapProcessor::MapProcessor(MapProcessOptions options)
 : options_(options)
 {
@@ -115,6 +132,9 @@ MapProcessor::MapProcessor(MapProcessOptions options)
   options_.min_enclosed_area_m2 = std::max(0.0, options_.min_enclosed_area_m2);
 }
 
+// 地图预处理主函数。输入只读，返回修改后的副本。
+// 输出地图的像素语义与输入保持一致：障碍灰度值 = negate ? 255 : 0，
+// 不能无条件写 0，否则 negate 地图会被反转。
 MapData MapProcessor::process(const MapData & map,
   const std::vector<Vec2> & work_area,
   const std::vector<std::vector<Vec2>> & prohibited,
@@ -200,6 +220,9 @@ MapData MapProcessor::process(const MapData & map,
   }
 
   // ---- 3. 封闭区：工作区内自由连通分量 + 边界开口种子 ----
+  // 思路：先把“禁行区已经变成障碍”后的自由空间做连通分量，再判断哪些分量
+  // 能通过工作区边界开口与外界连通。不能连通的，就是被建筑/围墙封死的口袋，
+  // 直接涂成障碍，避免规划器把车开进去。
   cv::Mat1b enclosed_mask = cv::Mat1b::zeros(work_roi.rows, work_roi.cols);
   if (options_.fill_enclosed) {
     cv::Mat1b free_work = cv::Mat1b::zeros(work_roi.rows, work_roi.cols);
@@ -348,6 +371,7 @@ MapData MapProcessor::process(const MapData & map,
   }
 
   // ---- 4. 写入副本 ----
+  // 只遍历 ROI，且只写两类像素；地图其余部分保持原样。
   MapData out = map;
   const uint8_t obstacle_gray = map.negate ? 255 : 0;
   for (int r = 0; r < work_roi.rows; ++r) {

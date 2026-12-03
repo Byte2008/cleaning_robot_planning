@@ -95,6 +95,9 @@ CliOptions parseArgs(int argc, char ** argv)
 
 }  // namespace
 
+// 离线主流程：读取 -> 预处理 -> 建栅格 -> 规划 -> 统计 -> 落盘。
+// 与 ROS 节点共用同一套 coverage_core，因此 CLI 的结果可以直接用来
+// 验证节点里的算法行为，只是不发布话题。
 int main(int argc, char ** argv)
 {
   try {

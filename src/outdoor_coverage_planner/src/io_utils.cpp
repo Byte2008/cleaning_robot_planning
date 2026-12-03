@@ -173,7 +173,9 @@ std::vector<Vec2> heuristicTspOrder(const std::vector<Vec2> & poly)
   return out;
 }
 
-// 去掉重复点；必要时把无序/自交的顶点重排成最小周长简单多边形，并统一为逆时针。
+// 去重 + 必要时重排 + 统一逆时针。
+// 为什么需要重排：栅格化 fillPoly 对自交/乱序顶点会得到错误区域；
+// 小规模（<=10）用穷举最小周长，大规模用最近邻 + 2-opt 近似。
 std::vector<Vec2> normalizePolygonOrder(std::vector<Vec2> poly, bool always_reorder)
 {
   std::vector<Vec2> unique;
@@ -221,6 +223,8 @@ std::string joinPath(const std::string & a, const std::string & b)
   return a + "/" + b;
 }
 
+// 读取作业区 JSON。顶点顺序可能来自人工编辑，可能无序或自交，
+// 因此统一走 normalizePolygonOrder 做去重/重排/逆时针化。
 std::vector<Vec2> loadWorkArea(const std::string & path)
 {
   std::ifstream ifs(path);
@@ -238,6 +242,9 @@ std::vector<Vec2> loadWorkArea(const std::string & path)
   return normalizePolygonOrder(std::move(pts), false);
 }
 
+// 读取禁区 JSON（数组的数组）。每个多边形至少 3 点；
+// always_reorder=true 表示即使看起来简单，也按最小周长重排，
+// 因为禁区多边形通常是人工从图纸抄录的，顶点顺序经常不可靠。
 std::vector<std::vector<Vec2>> loadProhibitAreas(const std::string & path)
 {
   std::ifstream ifs(path);
