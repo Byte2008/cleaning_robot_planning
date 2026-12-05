@@ -177,30 +177,74 @@ Vec2 CoveragePlanner::principalDirection(const std::vector<Vec2> & pts)
 }
 
 // 把 centerSeed（base_link 可到达的区域）做 8 连通分量，得到互不连通的作业分区。
-// 为什么在 centerSeed 而不是 target 上分区：target 只要求刷盘能扫到，可能包含
-// 车辆中心根本进不去的窄缝；按 centerSeed 分区才能保证每个分区内部存在一条
-// 车辆真正能走的中心线。
-// 为什么用 8 连通：安全距离已经由 centerSeed 的阈值保证，允许斜向通过可以
-// 避免把一条本可通行的斜向走廊切成两半。
+// 为什么在 centerSeed 而不是 target 上分区：target 只要求刷盘能扫到，可能包含 车辆中心根本进不去的窄缝；按 centerSeed 
+// 分区才能保证每个分区内部存在一条车辆真正能走的中心线。
+// 为什么用 8 连通：安全距离已经由 centerSeed 的阈值保证，允许斜向通过可以避免把一条本可通行的斜向走廊切成两半。
+//函数返回 void，结果全写在两个成员变量里，同时打印到控制台：
+// island_labels_：标签图，0 为背景，1…n-1 为连通块编号（保持 OpenCV 原始编号，不随排序改变）。
+// islands_：vector<Island>，只包含面积 ≥ 2.0 m² 的岛，按 area 降序排列，id 已被重编为 0, 1, 2…。
+// 控制台输出形如：
+// plaintext
+// [CoveragePlanner] 检测到 4 个面积 >= 2m^2 的可达分区
+//   分区 0: area=183.4m^2, centroid=(12.35, 8.70)
+//   分区 1: area=57.12m^2, centroid=(3.05, 19.4)
+//   ...
+// 随后 plan() 按这个顺序遍历 islands_，为每个岛生成沿边轮廓段 + 内部牛耕段，再排序连接成 tour。所以"大区优先"体现在处理顺序上，而不是最终路径的物理位置。
+//三个值得记住的点
+// label ≠ id：前者是连通分量的原始身份（和标签图绑定），后者是面积排序后的调度序号。写调试信息时别混用。
+// 坐标不统一：bbox 留在栅格像素坐标，centroid 换成世界坐标（米）。这是刻意的——抠图用像素框，路径规划用米。
+// 面积过滤有代价：被 continue 掉的小岛不会进入 islands_，plan() 完全不会处理它们，其像素仍留在 targetMask 里，最终拉低 coverage_ratio。如果发现覆盖率莫名上不去，先检查是不是 min_island_area 设大了。
 void CoveragePlanner::buildIslands()
 {
+  //在 cv::connectedComponentsWithStats(...) 调用内部。严格说它们不是通过 = 赋值的：这三个参数是 OpenCV 的 OutputArray（输出参数），
+  // 函数内部为它们各自分配缓冲区并写入数据。
+  //栈上定义的只是三个 cv::Mat 对象头，真正的数据由 OpenCV 在堆上分配；其中只有 labels 的数据通过浅拷贝活到了函数之外。
   cv::Mat1i labels;
   cv::Mat1i stats;
   cv::Mat centroids;
   // 8 连通：允许斜向通过；安全距离已由 centerSeed 保证。
+  //n分量总数，含背景 0，故 n ≥ 1;centerSeedMask() 输入：8-bit 单通道二值图，非零 = 车辆中心可达
+  //labels 输出：H×W，CV_32S；0=背景，1..n-1=分区,labels：输出标签图，和输入同尺寸。像素值为 0（背景）或 1…n-1（所属连通块）。;   
+  // stats 输出：n×5，CV_32S：L T W H AREA（像素),n 行 × 5 列。每行对应一个标签（第 0 行是背景的统计），五列依次是 LEFT / TOP / WIDTH / HEIGHT / AREA，全部是像素单位。
+  //centroids  输出：n×2，CV_64F，亚像素质心（栅格坐标）;centroids：输出质心表，n 行 × 2 列，double 类型。第 0 行是背景质心，无意义。列 0 是栅格 x，列 1 是栅格 y，都是亚像素坐标。
+  // 8  连通表示上下左右 + 四个对角都算相邻；4 则只算上下左右。这里选 8 是因为安全距离已由 centerSeed 阈值保证，斜向通过不会碰撞，避免把一条本可通行的斜走廊切成两块。
+  //CV_32S：ltype，决定 labels 的元素类型（32 位有符号整数）。可选项还有 CV_16U（分量少于 65536 时更省内存）。注意它不约束后两张表——stats 固定是 CV_32S，centroids 固定是 CV_64F。
+  //函数内部做了什么?一次调用完成三件事，内部只扫描两遍：第一遍：逐像素扫描前景，打临时标签；遇到已标记邻居时记录等价关系，用并查集合并。
+  // 第二遍：把等价类归一为最终标签，同时累加每类的像素数、坐标和、最小/最大行列（得到包围盒），最后用坐标和 ÷ 像素数得到质心。所以它比"先调 connectedComponents()，
+  // 再自己逐个分量统计"高效得多——后者要多扫一遍图。在这一段代码里的作用
+  // 这一行是所有后续步骤的数据源头：n 决定循环次数，labels 存进 island_labels_，stats 提供面积和 bbox，centroids 提供分区质心。后面过滤、排序、编号都基于这四个结果。
   const int n = cv::connectedComponentsWithStats(
     grid_.centerSeedMask(), labels, stats, centroids, 8, CV_32S);
 
+  //island_labels_ = labels; — cv::Mat 是引用计数浅拷贝，浅拷贝只复制"对象头"，不复制真正的像素数据——两个 cv::Mat 变量指向同一块内存，共享缓冲区。标签图被保存下来，供 generateLanes(..., require_label=true) 检查采样点是否仍在同一岛内。
   island_labels_ = labels;
+  //保证函数可重复调用，结果幂等。islands_ 定义在头文件里，是 CoveragePlanner 类的私有成员变量：它是 Island 结构的容器std::vector<Island> islands_; ，作为分区清单贯穿整个规划流程
+  //调用 islands_.clear() 会销毁容器里所有 Island 对象，把 size() 归零，但保留已分配的 capacity（内存不还给系统，下次 push_back 可直接复用）。
   islands_.clear();
   for (int i = 1; i < n; ++i) {
+    /*
+    struct Island          // ← 第 165 行，就在这里
+   {
+      int label = -1;      // OpenCV 连通分量原始编号
+      int id = -1;         // 面积排序后的新编号
+      double area = 0.0;   // m²
+      Vec2 centroid;       // 世界坐标（米）
+      cv::Rect bbox;       // 栅格坐标（像素）
+   };
+    
+    */
     Island isl;
     isl.label = i;
-    isl.area = static_cast<double>(stats(i, cv::CC_STAT_AREA)) *
-      grid_.resolution() * grid_.resolution();
+    //area = 像素数 × res² — res = 0.1 m，所以 1 像素 = 0.01 m²；阈值 2.0 m² 相当于 200 像素。
+    isl.area = static_cast<double>(stats(i, cv::CC_STAT_AREA)) *grid_.resolution() * grid_.resolution();
+    //小岛完全不进入 vector，后续 plan() 只遍历 islands_，因此这些区域不会产生任何清扫段，最终会留在 target 里算作漏扫。
     if (isl.area < cfg_.min_island_area) {continue;}
+    // bbox 用 Rect(L, T, W, H) 包住连通块的外接矩形，始终是栅格像素坐标。
+    //cv::Rect 的构造函数签名是 Rect(x, y, width, height)，四个参数分别是左上角坐标和宽高。
+    //CC_STAT_LEFT	0	连通块最左列的列索引	x；CC_STAT_TOP	1	连通块最上行的行索引	y
     isl.bbox = cv::Rect(stats(i, cv::CC_STAT_LEFT), stats(i, cv::CC_STAT_TOP),
         stats(i, cv::CC_STAT_WIDTH), stats(i, cv::CC_STAT_HEIGHT));
+    //centroid 先被赋成栅格坐标，再经 lround → cellCenter 转成世界坐标。这是唯一一个转成世界坐标的几何量。
     isl.centroid = {centroids.at<double>(i, 0), centroids.at<double>(i, 1)};
     // 注意：centroids 是栅格坐标，换回世界坐标
     isl.centroid = grid_.cellCenter(
@@ -226,88 +270,165 @@ void CoveragePlanner::buildIslands()
 
 // 在给定掩码上生成牛耕式直车道。这是“内部车道”和“补扫车道”共用的底层函数。
 // 调用者只需提供允许行驶的掩码、行距，以及是否要求采样点属于同一分区。
+//这个函数做的事情可以一句话概括：把一张“哪里能扫”的掩码，变成若干条沿区域长轴的直线清扫段（CleaningSegment），供后面的排序与连接阶段使用。
 std::vector<CleaningSegment> CoveragePlanner::generateLanes(const cv::Mat1b & mask,
   int island_id, double pitch, bool require_label)
 {
   std::vector<CleaningSegment> out;
+  //mask（const cv::Mat1b&）​：单通道 8 位二值掩码（CV_8U），尺寸是规划栅格的行×列，即 grid_.height() × grid_.width()；非零表示该格可用。注意在这条调用链里它不是原始占据图，
+  // 也不是注释里提到的 grid_.insideWork()，而是 buildInteriorLaneSegments() 临时构造的“内部核心区”掩码，函数只按“非零/零”解释它，值写 1 还是 255 都一样。
+  //grid_（const PlanningGrid&）​：CoveragePlanner 的成员，不是图像，而是规划栅格对象，内部保存 width_ / height_ / res_（默认 0.1 m）/ origin_ 以及各张掩码和距离场。
+  // 这里只用到它的 cellCenter(c, r)：把掩码中每个非零格的格子中心换算成世界坐标（米），作为 PCA 样本；返回值 pts 的长度等于掩码非零格数。
+  /*
+  origin_ = {lo.x - margin, lo.y - margin};   // margin = 5 m
+  width_  = ceil((hi.x - lo.x + 2*margin) / res_) + 1;  // res_ = 0.1 m
+  height_ = ceil((hi.y - lo.y + 2*margin) / res_) + 1;
+  其中 lo/hi 是作业区和禁区多边形的世界坐标外接框。也就是说：
+  原始地图 MapData.gray 是 W0 × H0 像素、分辨率默认 0.2 m/像素，原点也由地图 YAML 决定；
+  规划栅格是另起的一套坐标：原点 = 工作区包围盒左下角再外扩 5 m，分辨率 0.1 m，尺寸按上式算；
+  例如工作区 40 m × 30 m，则栅格约为 ceil(50/0.1)+1 = 501 × ceil(40/0.1)+1 = 401，和原始图宽度没有必然关系。
+  grid_ 内部的所有掩码（inside_work_、forbidden_、island_labels_、这里的局部 mask 等）都是这套规划栅格尺寸，彼此一致；maskToWorldPoints() 依赖这个不变量——如果传入的 
+  mask 行列数和 grid_ 不一致，cellCenter(c,r) 的索引→世界坐标换算就会错位，PCA 得到的车道方向也是错的。  
+  */
   const auto pts = maskToWorldPoints(mask, grid_);
   if (pts.size() < 20) {return out;}
 
-  // 阶段 1：用掩码内所有像素中心估计主方向，并把点投影到 (u, v) 坐标系。
-  // u 沿主方向（车道方向），v 垂直主方向（换道方向）。
+  // 阶段 1：定坐标系。​ maskToWorldPoints() 把掩码里所有非零格子的中心转成世界坐标；少于 20 个点直接放弃（样本太少，PCA 没意义）。principalDirection(pts) 
+  // 用 2×2 协方差矩阵的主特征向量给出区域长轴 u = (cosθ, sinθ)，其中 θ = ½·atan2(2cxy, cxx−cyy)；v = u.leftPerp() 是逆时针转 90° 的换道方向。
+  // 随后把所有点投影到这两个正交轴上，得到 [umin, umax] 和 [vmin, vmax]——相当于把区域旋转到一个“横平竖直”的局部坐标系里，车道的行距就沿 v 方向铺。
+  // 若 vmax − vmin < 0.2 m，区域太窄，返回空。
   const Vec2 u = principalDirection(pts);
   const Vec2 v = u.leftPerp();
 
+  //把点集从世界坐标投影到刚求出的正交坐标系 (u, v)，并扫描出所有点在这两个轴上的最小/最大坐标，即旋转坐标系下的包围盒。
+  //把 umin 初始化为 +∞（来自 <limits>）。
   double umin = std::numeric_limits<double>::infinity();
+  //对称地初始化为 −∞，作为“求最大值”的哨兵：任何有限值都大于 −∞，第一次 std::max(−∞, pu) 必然返回 pu。
   double umax = -std::numeric_limits<double>::infinity();
   double vmin = std::numeric_limits<double>::infinity();
   double vmax = -std::numeric_limits<double>::infinity();
+  //遍历 pts（maskToWorldPoints 产出的 std::vector<Vec2>，每个元素是格子中心的世界坐标，单位米）。const auto& 避免复制；p 在循环内只读。
   for (const auto & p : pts) {
+    //向量点积。因为 u 是单位向量（|u|=1），p·u = |p|·cosα 正好等于 点 p 在 u 轴上的有符号投影坐标（米）。u 是区域主方向，所以 pu 可以理解为“沿车道方向走到哪儿了”。
     const double pu = p.dot(u);
+    //v 是与 u 正交的单位向量，pv 是点在 换道方向 上的投影坐标，决定“这条点属于第几条车道”。
     const double pv = p.dot(v);
+    //用当前点的 pu 更新 u 方向的极值。遍历结束后，[umin, umax] 就是整个点集沿主方向的覆盖范围。
     umin = std::min(umin, pu); umax = std::max(umax, pu);
+    //同理更新 v 方向极值，得到 [vmin, vmax]，即区域在换道方向上的宽度范围。
     vmin = std::min(vmin, pv); vmax = std::max(vmax, pv);
   }
+  /*
+  循环结束后，这四个数就是后续铺车道的依据：
+  vmax - vmin < 0.2 → 区域太窄，直接返回空；
+  lane_count = ceil((vmax - vmin) / pitch) + 1，第 k 条车道位于 lane_v = vmin + k * pitch；
+  每条车道沿 u 方向的采样区间是 [umin - 0.2, umax + 0.2]，两端各多留 0.2 m 覆盖边缘格。
+  */
   if (vmax - vmin < 0.2) {return out;}
 
-  // 阶段 2：按行距 pitch 在 v 方向铺车道，每条车道再沿 u 方向以 0.1m 采样，
-  // 得到“该车道哪些区间可以安全行驶”的布尔序列。
+  // 阶段 2：铺车道 + 采样判定。​ lane_count = ceil((vmax−vmin)/pitch)+1，第 k 条车道位于 lane_v = vmin + k·pitch，超过 vmax 就停。每条车道沿 u 从 umin−0.2 
+  // 到 umax+0.2 每 0.1 m 采一个点 p = u·pu + v·lane_v（两端各多采 0.2 m 是为了覆盖旋转后投影略微越界的边缘格）。每个采样点要过三关：
+  // maskAtWorld()——最近邻取整回格子，掩码非零才算在作业区；若 require_label，再查 island_labels_ 是否等于 island_id，防止采样点串到相邻分区；
+  // poseSafe()——以 yaw = u.angle() 和 yaw + π 两个朝向各检查一次，两个方向都安全才记为有效，这样后续排序阶段可以自由选行驶方向，不必回头重裁。
+  // 结果存成两条平行数组：u_samples（采样位置）和 valid（0/1 可行序列）。
+  //这段是生成车道的核心循环：沿 v 方向铺车道，沿每条车道的 u 方向每 0.1 m 采一个点，逐点做“能不能走”的判定，最后把结果记成布尔序列。
+  //采样步长 0.1 m，与规划栅格分辨率一致（也是 trimSegmentToSafe() 的收缩步长）。它决定后续区间端点的定位精度。
   const double step = 0.10;
+  //预估车道条数。ceil 给出覆盖宽度所需的步数，+1 把“步数”变成“线条数”，并保证宽度恰好是 pitch 整数倍时最后一条边界车道也能生成；多算的那条由下面的 break 兜底。
   const int lane_count = static_cast<int>(std::ceil((vmax - vmin) / pitch)) + 1;
-
+  //k 是车道序号，从 vmin 那侧开始逐条向 vmax 推进。
   for (int k = 0; k < lane_count; ++k) {
+    //第 k 条车道在 v 轴上的坐标。显式转 double 避免整数乘法带来精度问题。static_cast<double>(k) 的作用是把变量 k 显式转换成 double 类型。常用于避免整数除法
     const double lane_v = vmin + static_cast<double>(k) * pitch;
+    //超出区域宽度就退出。1e-9 是浮点容差，避免误差把恰好落在 vmax 上的车道误判为越界；因为 k 递增，后面只会更大，所以用 break 而非 continue。
     if (lane_v > vmax + 1e-9) {break;}
 
     // 沿车道方向逐点采样，得到“该车道可安全行驶”的连续区间
+    //两个平行数组，下标一一对应：u_samples[i] 是采样位置，valid[i] 是该点是否可行。uint8_t 存 0/1 比 bool 更直观且无代理类型问题。
     std::vector<double> u_samples;
     std::vector<uint8_t> valid;
+    //沿 u 方向从 umin-0.2 采样到 umax+0.2：两端多 0.2 m 是为了覆盖旋转后投影略微越界的边缘格；末尾 +1e-9 抵消浮点累加误差，确保最后一个采样点不被漏掉。
     for (double pu = umin - 0.2; pu <= umax + 0.2 + 1e-9; pu += step) {
+      //把局部坐标 (pu, lane_v) 反变换回世界坐标。因为 u、v 是正交单位向量，这就是旋转坐标系的逆变换（转置即逆）。
       const Vec2 p = u * pu + v * lane_v;
+      //最近邻查掩码：worldToGrid → lround → 越界检查 → 非零为真。这里的 mask 是“内部核心区”掩码，所以已隐含了岛标签和距禁区距离两重约束。
       bool ok = maskAtWorld(mask, grid_, p.x, p.y);
+      //只有掩码判定通过、且调用方要求二次校验时才执行标签检查。当前调用传的是 false，这段不会走到。
+      //require_label 分支里比较的是 island_labels_ 的原始连通分量 label，而参数名和调用方传的是排序后的 island.id。当前 require_label=false 所以不会触发；
+      // 将来若打开这个开关，必须传 island.label，否则所有点都会被判为异岛、车道全空。
       if (ok && require_label) {
         double col = 0.0;
         double row = 0.0;
+        //世界坐标 → 连续栅格坐标（以格为单位）。整数部分是格号，小数部分是格内偏移。
         grid_.worldToGrid(p.x, p.y, col, row);
+        //四舍五入到最近的格中心，与 maskAtWorld() 的取整方式完全一致，保证两处判定落在同一格。lround 在平局时远离零取整。
         const int c = static_cast<int>(std::lround(col));
         const int r = static_cast<int>(std::lround(row));
+        //边界检查 + island_labels_(r, c) != island_id → ok = false;
+        // 先查越界（cv::Mat::operator() 不做范围检查，越界是读野内存），再要求该格标签等于目标岛，防止采样点串到相邻分区。
         if (c < 0 || r < 0 || c >= island_labels_.cols || r >= island_labels_.rows ||
           island_labels_(r, c) != island_id)
         {
           ok = false;
         }
       }
+      //只有通过掩码（和可选标签）判定的点，才值得做更贵的车辆位姿检查。
       if (ok) {
-        // 车道可能被反向行驶；两个方向都安全才生成，
-        // 这样排序阶段可以自由选择方向，不必再回头裁剪。
+        // 车道可能被反向行驶；两个方向都安全才生成， 这样排序阶段可以自由选择方向，不必再回头裁剪。
+        //取车道主方向的航向角，即 atan2(u.y, u.x)。
         const double yaw = u.angle();
+        //分别以正向和反向（kPi 就是 π，normalizeAngle 把角度规整到标准区间）检查车辆外廓是否全部避开禁行区，额外余量 0.02 m 抵消栅格离散误差。&& 是短路运算：正向不安全就不查反向。
+        // 要求双向都安全，排序阶段才能自由选行驶方向，不必回头重裁。
         ok = grid_.poseSafe(Pose2(p.x, p.y, yaw), vehicle_, 0.02) &&
           grid_.poseSafe(Pose2(p.x, p.y, normalizeAngle(yaw + kPi)), vehicle_, 0.02);
       }
+      //无论 ok 与否都记录，保证两数组始终同步；ok ? 1 : 0 把 bool 转成 0/1。下一阶段正是扫描 valid 里连续的 1，再用 u_samples[i]/[j] 取区间端点。
       u_samples.push_back(pu);
       valid.push_back(ok ? 1 : 0);
     }
 
-    // 阶段 3：把连续的 true 区间变成清扫段。两端各缩 lane_end_margin，
-    // 给连接器留出转弯空间；长度不足 min_segment_length 的碎片直接丢弃。
-    // 提取连续区间
+    // 阶段 3：把有效区间变成清扫段。​ 扫描 valid 找出每段连续的 true（下标 i..j），两端各缩进 cfg_.lane_end_margin，给连接器留下掉头空间；如果剩余长度不足 
+    // cfg_.min_segment_length 就丢弃碎片。合格的段写成：centerline = {u·u0 + v·lane_v, u·u1 + v·lane_v}（一条两点直线折线），is_contour = false，length = u1 − u0。
+    // 最后还要过 trimSegmentToSafe() 这道总闸门：按实际折线航向重新检查起终点安全（余量 5 mm），不足就每次向内缩 0.1 m（最多 200 次）；再按 0.1 m 重采样、复查所有中间位姿，
+    // 并更新长度——任何一步失败都不产出该段。
+    //扫描游标。size_t 是无符号类型，与 vector::size() 一致，避免有符号/无符号比较警告。
     size_t i = 0;
+    //用 while 而非 for，是因为找到区间后要把 i 直接跳到区间末尾之后，不能只靠固定步进。
     while (i < valid.size()) {
+      //跳过判定为不可行的采样点（0），只从第一个有效点开始提取区间。
       if (!valid[i]) {++i; continue;}
+      //用 j 作为区间右端游标，从 i 出发向右探。
       size_t j = i;
+      //只要“下一个点存在且仍有效”就扩展 j。循环结束时 j 就是这段连续 1 的最后一个下标。&& 短路保证先查边界再访问 valid[j+1]；若只有一个 true，则 j == i，形成长度为 1 的区间
+      // （后面会被最小长度过滤掉）。
       while (j + 1 < valid.size() && valid[j + 1]) {++j;}
       // 两端各留 lane_end_margin，给转向/连接器留空间
+      //区间起点对应的 u 坐标 = 第一个有效采样位置 + lane_end_margin。缩掉端头是为了给连接器/掉头留出空间；注意缩的是米数，不是采样点个数。
       const double u0 = u_samples[i] + cfg_.lane_end_margin;
       const double u1 = u_samples[j] - cfg_.lane_end_margin;
+      //缩端后的实际长度不足阈值就丢弃碎片，避免产出“刚起步就要转弯”的极短段，减少转场次数。
       if (u1 - u0 >= cfg_.min_segment_length) {
+        //默认构造一个清扫段对象。
         CleaningSegment seg;
+        //记录所属岛，供后续排序、覆盖率统计使用。
         seg.island_id = island_id;
+        //标记为内部车道段，区别于沿边轮廓段（buildContourSegments() 生成），排序阶段会区分处理。
         seg.is_contour = false;
+        //把局部坐标 (u0, lane_v)、(u1, lane_v) 反变换回世界坐标，得到一条两点的直线折线。花括号是 std::vector<Vec2> 的初始化列表。几何上方向是 u 正方向，
+        // 但实际执行方向由排序阶段决定——采样阶段已要求正反都 poseSafe。
         seg.centerline = {u * u0 + v * lane_v, u * u1 + v * lane_v};
+        //段长度（米），因为中心线是直线，它就等于两点欧氏距离；用缩端后的值，而非原始区间长度。
         seg.length = u1 - u0;
+        //最后一道安全闸门：按实际折线航向复查两端位姿，不安全就每次向内缩 0.1 m（最多 200 次）；成功才加入输出，失败则整段丢弃（不尝试切分）。
         if (trimSegmentToSafe(seg)) {out.push_back(seg);}
       }
+      //游标移动到当前区间之后继续扫描；中间被缩掉的端头不会被重复访问。
       i = j + 1;
+      /*
+      两点补充：这段输出的车道段没有排序：generateLanes() 按车道编号 k 从 vmin 向 vmax 逐条产出，每段方向固定为 u 正方向；执行顺序和是否反向行驶留给后面的
+       buildTours() / Hybrid A* 决定。前面采样时要求正反两个朝向都 poseSafe，正是为了让这里可以自由选方向。lane_end_margin 和 trimSegmentToSafe() 是两级不同的收缩：
+       前者在这里按 u 方向统一缩掉端头、给转场留空间；后者在构造完段之后，根据实际折线航向复查位姿安全，不够就再按 0.1 m 逐步内缩——后者失败时整段丢弃，不会尝试切分成更短的段。
+       */
     }
   }
   return out;
