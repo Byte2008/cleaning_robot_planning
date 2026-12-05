@@ -1,5 +1,5 @@
 CMakeFiles/coverage_planner_node.dir/src/planner_node.cpp.o: \
- /home/qin/akeman_path/src/outdoor_coverage_planner/src/planner_node.cpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/src/planner_node.cpp \
  /usr/include/stdc-predef.h /usr/include/c++/13/array \
  /usr/include/c++/13/compare /usr/include/c++/13/initializer_list \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
@@ -744,7 +744,7 @@ CMakeFiles/coverage_planner_node.dir/src/planner_node.cpp.o: \
  /opt/ros/jazzy/include/std_msgs/std_msgs/msg/detail/string__traits.hpp \
  /opt/ros/jazzy/include/std_msgs/std_msgs/msg/detail/string__type_support.hpp \
  /opt/ros/jazzy/include/std_msgs/std_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/coverage_planner.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/coverage_planner.hpp \
  /usr/include/opencv4/opencv2/core.hpp \
  /usr/include/opencv4/opencv2/core/cvdef.h \
  /usr/include/opencv4/opencv2/core/version.hpp \
@@ -787,14 +787,14 @@ CMakeFiles/coverage_planner_node.dir/src/planner_node.cpp.o: \
  /usr/include/opencv4/opencv2/core/optim.hpp \
  /usr/include/opencv4/opencv2/core/ovx.hpp \
  /usr/include/opencv4/opencv2/core/cvdef.h \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/geometry.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/hybrid_astar.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/planning_grid.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/occupancy_map.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/vehicle_model.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/io_utils.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/map_processor.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/metrics.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/geometry.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/hybrid_astar.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/planning_grid.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/occupancy_map.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/vehicle_model.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/io_utils.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/map_processor.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/metrics.hpp \
  /usr/include/nlohmann/json.hpp /usr/include/nlohmann/adl_serializer.hpp \
  /usr/include/nlohmann/detail/abi_macros.hpp \
  /usr/include/nlohmann/detail/conversions/from_json.hpp \
@@ -851,4 +851,4 @@ CMakeFiles/coverage_planner_node.dir/src/planner_node.cpp.o: \
  /usr/include/nlohmann/ordered_map.hpp /usr/include/c++/13/any \
  /usr/include/nlohmann/detail/macro_unscope.hpp \
  /usr/include/nlohmann/thirdparty/hedley/hedley_undef.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/visualization.hpp
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/visualization.hpp

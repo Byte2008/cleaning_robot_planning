@@ -1,0 +1,87 @@
+[0.035s] Invoking command in '/home/qin/clearning_planning/build/outdoor_coverage_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/qin/clearning_planning/src/outdoor_coverage_planner -DCMAKE_BUILD_TYPE=Release -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/qin/clearning_planning/install/outdoor_coverage_planner
+[0.313s] -- The CXX compiler identification is GNU 13.3.0
+[0.407s] -- Detecting CXX compiler ABI info
+[0.724s] -- Detecting CXX compiler ABI info - done
+[0.737s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.737s] -- Detecting CXX compile features
+[0.738s] -- Detecting CXX compile features - done
+[0.760s] -- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[1.016s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[1.107s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[1.330s] -- Found OpenCV: /usr (found version "4.6.0") found components: core imgproc imgcodecs 
+[1.349s] -- Found nlohmann_json: /usr/share/cmake/nlohmann_json/nlohmann_jsonConfig.cmake (found version "3.11.3") 
+[1.363s] -- Found rclcpp: 28.1.23 (/opt/ros/jazzy/share/rclcpp/cmake)
+[1.520s] -- Found rosidl_generator_c: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[1.572s] -- Found rosidl_generator_cpp: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[1.629s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.686s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.892s] -- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[1.908s] -- Found rmw_fastrtps_cpp: 8.4.5 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[2.454s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+[2.489s] -- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+[2.541s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[2.710s] -- Found nav_msgs: 5.3.8 (/opt/ros/jazzy/share/nav_msgs/cmake)
+[2.816s] -- Found visualization_msgs: 5.3.8 (/opt/ros/jazzy/share/visualization_msgs/cmake)
+[3.006s] -- Configuring done (2.9s)
+[3.038s] -- Generating done (0.0s)
+[3.048s] -- Build files have been written to: /home/qin/clearning_planning/build/outdoor_coverage_planner
+[3.056s] Invoked command in '/home/qin/clearning_planning/build/outdoor_coverage_planner' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/qin/clearning_planning/src/outdoor_coverage_planner -DCMAKE_BUILD_TYPE=Release -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/qin/clearning_planning/install/outdoor_coverage_planner
+[3.059s] Invoking command in '/home/qin/clearning_planning/build/outdoor_coverage_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/qin/clearning_planning/build/outdoor_coverage_planner -- -j16 -l16
+[3.198s] [ 20%] Building CXX object CMakeFiles/coverage_core.dir/src/geometry.cpp.o
+[3.198s] [ 20%] Building CXX object CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o
+[3.198s] [ 20%] Building CXX object CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o
+[3.199s] [ 26%] Building CXX object CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.o
+[3.201s] [ 33%] Building CXX object CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o
+[3.202s] [ 40%] Building CXX object CMakeFiles/coverage_core.dir/src/visualization.cpp.o
+[3.202s] [ 46%] Building CXX object CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o
+[3.204s] [ 53%] Building CXX object CMakeFiles/coverage_core.dir/src/metrics.cpp.o
+[3.206s] [ 60%] Building CXX object CMakeFiles/coverage_core.dir/src/map_processor.cpp.o
+[3.206s] [ 66%] Building CXX object CMakeFiles/coverage_core.dir/src/io_utils.cpp.o
+[7.483s] [ 73%] Linking CXX shared library libcoverage_core.so
+[7.627s] [ 73%] Built target coverage_core
+[7.690s] [ 86%] Building CXX object CMakeFiles/coverage_planner_node.dir/src/planner_node.cpp.o
+[7.690s] [ 86%] Building CXX object CMakeFiles/coverage_planner_cli.dir/src/planner_cli.cpp.o
+[9.384s] [ 93%] Linking CXX executable coverage_planner_cli
+[9.881s] [ 93%] Built target coverage_planner_cli
+[17.352s] [100%] Linking CXX executable coverage_planner_node
+[17.946s] [100%] Built target coverage_planner_node
+[17.964s] Invoked command in '/home/qin/clearning_planning/build/outdoor_coverage_planner' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/qin/clearning_planning/build/outdoor_coverage_planner -- -j16 -l16
+[17.989s] Invoking command in '/home/qin/clearning_planning/build/outdoor_coverage_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/qin/clearning_planning/build/outdoor_coverage_planner
+[18.012s] -- Install configuration: "Release"
+[18.013s] -- Execute custom install script
+[18.013s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/lib/outdoor_coverage_planner/coverage_planner_cli
+[18.034s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/lib/outdoor_coverage_planner/coverage_planner_node
+[18.055s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/lib/libcoverage_core.so
+[18.077s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/coverage_planner.hpp
+[18.098s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/geometry.hpp
+[18.119s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/hybrid_astar.hpp
+[18.140s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/io_utils.hpp
+[18.161s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/map_processor.hpp
+[18.182s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/metrics.hpp
+[18.203s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/occupancy_map.hpp
+[18.224s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/planning_grid.hpp
+[18.245s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/vehicle_model.hpp
+[18.266s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/visualization.hpp
+[18.287s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/launch/coverage_planner.launch.py
+[18.308s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/config/planner_params.yaml
+[18.329s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/library_path.sh
+[18.349s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/library_path.dsv
+[18.371s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/ament_index/resource_index/package_run_dependencies/outdoor_coverage_planner
+[18.393s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/ament_index/resource_index/parent_prefix_path/outdoor_coverage_planner
+[18.414s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/ament_prefix_path.sh
+[18.435s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/ament_prefix_path.dsv
+[18.457s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/path.sh
+[18.479s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/path.dsv
+[18.500s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/local_setup.bash
+[18.522s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/local_setup.sh
+[18.543s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/local_setup.zsh
+[18.565s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/local_setup.dsv
+[18.586s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/package.dsv
+[18.607s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/ament_index/resource_index/packages/outdoor_coverage_planner
+[18.628s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/ament_cmake_export_include_directories-extras.cmake
+[18.649s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/ament_cmake_export_libraries-extras.cmake
+[18.670s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/ament_cmake_export_dependencies-extras.cmake
+[18.691s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/outdoor_coverage_plannerConfig.cmake
+[18.713s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/outdoor_coverage_plannerConfig-version.cmake
+[18.734s] -- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/package.xml
+[18.756s] Invoked command in '/home/qin/clearning_planning/build/outdoor_coverage_planner' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/qin/clearning_planning/build/outdoor_coverage_planner

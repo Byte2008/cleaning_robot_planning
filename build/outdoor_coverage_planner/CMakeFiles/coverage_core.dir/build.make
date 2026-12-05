@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/qin/akeman_path/src/outdoor_coverage_planner
+CMAKE_SOURCE_DIR = /home/qin/clearning_planning/src/outdoor_coverage_planner
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/qin/akeman_path/build/outdoor_coverage_planner
+CMAKE_BINARY_DIR = /home/qin/clearning_planning/build/outdoor_coverage_planner
 
 # Include any dependencies generated for this target.
 include CMakeFiles/coverage_core.dir/depend.make
@@ -70,144 +70,144 @@ include CMakeFiles/coverage_core.dir/progress.make
 include CMakeFiles/coverage_core.dir/flags.make
 
 CMakeFiles/coverage_core.dir/src/geometry.cpp.o: CMakeFiles/coverage_core.dir/flags.make
-CMakeFiles/coverage_core.dir/src/geometry.cpp.o: /home/qin/akeman_path/src/outdoor_coverage_planner/src/geometry.cpp
+CMakeFiles/coverage_core.dir/src/geometry.cpp.o: /home/qin/clearning_planning/src/outdoor_coverage_planner/src/geometry.cpp
 CMakeFiles/coverage_core.dir/src/geometry.cpp.o: CMakeFiles/coverage_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/coverage_core.dir/src/geometry.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/geometry.cpp.o -MF CMakeFiles/coverage_core.dir/src/geometry.cpp.o.d -o CMakeFiles/coverage_core.dir/src/geometry.cpp.o -c /home/qin/akeman_path/src/outdoor_coverage_planner/src/geometry.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/coverage_core.dir/src/geometry.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/geometry.cpp.o -MF CMakeFiles/coverage_core.dir/src/geometry.cpp.o.d -o CMakeFiles/coverage_core.dir/src/geometry.cpp.o -c /home/qin/clearning_planning/src/outdoor_coverage_planner/src/geometry.cpp
 
 CMakeFiles/coverage_core.dir/src/geometry.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/coverage_core.dir/src/geometry.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/akeman_path/src/outdoor_coverage_planner/src/geometry.cpp > CMakeFiles/coverage_core.dir/src/geometry.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/clearning_planning/src/outdoor_coverage_planner/src/geometry.cpp > CMakeFiles/coverage_core.dir/src/geometry.cpp.i
 
 CMakeFiles/coverage_core.dir/src/geometry.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/coverage_core.dir/src/geometry.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/akeman_path/src/outdoor_coverage_planner/src/geometry.cpp -o CMakeFiles/coverage_core.dir/src/geometry.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/clearning_planning/src/outdoor_coverage_planner/src/geometry.cpp -o CMakeFiles/coverage_core.dir/src/geometry.cpp.s
 
 CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o: CMakeFiles/coverage_core.dir/flags.make
-CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o: /home/qin/akeman_path/src/outdoor_coverage_planner/src/vehicle_model.cpp
+CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o: /home/qin/clearning_planning/src/outdoor_coverage_planner/src/vehicle_model.cpp
 CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o: CMakeFiles/coverage_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o -MF CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o.d -o CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o -c /home/qin/akeman_path/src/outdoor_coverage_planner/src/vehicle_model.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o -MF CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o.d -o CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o -c /home/qin/clearning_planning/src/outdoor_coverage_planner/src/vehicle_model.cpp
 
 CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/akeman_path/src/outdoor_coverage_planner/src/vehicle_model.cpp > CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/clearning_planning/src/outdoor_coverage_planner/src/vehicle_model.cpp > CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.i
 
 CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/akeman_path/src/outdoor_coverage_planner/src/vehicle_model.cpp -o CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/clearning_planning/src/outdoor_coverage_planner/src/vehicle_model.cpp -o CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.s
 
 CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.o: CMakeFiles/coverage_core.dir/flags.make
-CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.o: /home/qin/akeman_path/src/outdoor_coverage_planner/src/occupancy_map.cpp
+CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.o: /home/qin/clearning_planning/src/outdoor_coverage_planner/src/occupancy_map.cpp
 CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.o: CMakeFiles/coverage_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.o -MF CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.o.d -o CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.o -c /home/qin/akeman_path/src/outdoor_coverage_planner/src/occupancy_map.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.o -MF CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.o.d -o CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.o -c /home/qin/clearning_planning/src/outdoor_coverage_planner/src/occupancy_map.cpp
 
 CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/akeman_path/src/outdoor_coverage_planner/src/occupancy_map.cpp > CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/clearning_planning/src/outdoor_coverage_planner/src/occupancy_map.cpp > CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.i
 
 CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/akeman_path/src/outdoor_coverage_planner/src/occupancy_map.cpp -o CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/clearning_planning/src/outdoor_coverage_planner/src/occupancy_map.cpp -o CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.s
 
 CMakeFiles/coverage_core.dir/src/map_processor.cpp.o: CMakeFiles/coverage_core.dir/flags.make
-CMakeFiles/coverage_core.dir/src/map_processor.cpp.o: /home/qin/akeman_path/src/outdoor_coverage_planner/src/map_processor.cpp
+CMakeFiles/coverage_core.dir/src/map_processor.cpp.o: /home/qin/clearning_planning/src/outdoor_coverage_planner/src/map_processor.cpp
 CMakeFiles/coverage_core.dir/src/map_processor.cpp.o: CMakeFiles/coverage_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/coverage_core.dir/src/map_processor.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/map_processor.cpp.o -MF CMakeFiles/coverage_core.dir/src/map_processor.cpp.o.d -o CMakeFiles/coverage_core.dir/src/map_processor.cpp.o -c /home/qin/akeman_path/src/outdoor_coverage_planner/src/map_processor.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/coverage_core.dir/src/map_processor.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/map_processor.cpp.o -MF CMakeFiles/coverage_core.dir/src/map_processor.cpp.o.d -o CMakeFiles/coverage_core.dir/src/map_processor.cpp.o -c /home/qin/clearning_planning/src/outdoor_coverage_planner/src/map_processor.cpp
 
 CMakeFiles/coverage_core.dir/src/map_processor.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/coverage_core.dir/src/map_processor.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/akeman_path/src/outdoor_coverage_planner/src/map_processor.cpp > CMakeFiles/coverage_core.dir/src/map_processor.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/clearning_planning/src/outdoor_coverage_planner/src/map_processor.cpp > CMakeFiles/coverage_core.dir/src/map_processor.cpp.i
 
 CMakeFiles/coverage_core.dir/src/map_processor.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/coverage_core.dir/src/map_processor.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/akeman_path/src/outdoor_coverage_planner/src/map_processor.cpp -o CMakeFiles/coverage_core.dir/src/map_processor.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/clearning_planning/src/outdoor_coverage_planner/src/map_processor.cpp -o CMakeFiles/coverage_core.dir/src/map_processor.cpp.s
 
 CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o: CMakeFiles/coverage_core.dir/flags.make
-CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o: /home/qin/akeman_path/src/outdoor_coverage_planner/src/planning_grid.cpp
+CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o: /home/qin/clearning_planning/src/outdoor_coverage_planner/src/planning_grid.cpp
 CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o: CMakeFiles/coverage_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o -MF CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o.d -o CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o -c /home/qin/akeman_path/src/outdoor_coverage_planner/src/planning_grid.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o -MF CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o.d -o CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o -c /home/qin/clearning_planning/src/outdoor_coverage_planner/src/planning_grid.cpp
 
 CMakeFiles/coverage_core.dir/src/planning_grid.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/coverage_core.dir/src/planning_grid.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/akeman_path/src/outdoor_coverage_planner/src/planning_grid.cpp > CMakeFiles/coverage_core.dir/src/planning_grid.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/clearning_planning/src/outdoor_coverage_planner/src/planning_grid.cpp > CMakeFiles/coverage_core.dir/src/planning_grid.cpp.i
 
 CMakeFiles/coverage_core.dir/src/planning_grid.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/coverage_core.dir/src/planning_grid.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/akeman_path/src/outdoor_coverage_planner/src/planning_grid.cpp -o CMakeFiles/coverage_core.dir/src/planning_grid.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/clearning_planning/src/outdoor_coverage_planner/src/planning_grid.cpp -o CMakeFiles/coverage_core.dir/src/planning_grid.cpp.s
 
 CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o: CMakeFiles/coverage_core.dir/flags.make
-CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o: /home/qin/akeman_path/src/outdoor_coverage_planner/src/hybrid_astar.cpp
+CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o: /home/qin/clearning_planning/src/outdoor_coverage_planner/src/hybrid_astar.cpp
 CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o: CMakeFiles/coverage_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o -MF CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o.d -o CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o -c /home/qin/akeman_path/src/outdoor_coverage_planner/src/hybrid_astar.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o -MF CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o.d -o CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o -c /home/qin/clearning_planning/src/outdoor_coverage_planner/src/hybrid_astar.cpp
 
 CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/akeman_path/src/outdoor_coverage_planner/src/hybrid_astar.cpp > CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/clearning_planning/src/outdoor_coverage_planner/src/hybrid_astar.cpp > CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.i
 
 CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/akeman_path/src/outdoor_coverage_planner/src/hybrid_astar.cpp -o CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/clearning_planning/src/outdoor_coverage_planner/src/hybrid_astar.cpp -o CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.s
 
 CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o: CMakeFiles/coverage_core.dir/flags.make
-CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o: /home/qin/akeman_path/src/outdoor_coverage_planner/src/coverage_planner.cpp
+CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o: /home/qin/clearning_planning/src/outdoor_coverage_planner/src/coverage_planner.cpp
 CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o: CMakeFiles/coverage_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o -MF CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o.d -o CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o -c /home/qin/akeman_path/src/outdoor_coverage_planner/src/coverage_planner.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o -MF CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o.d -o CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o -c /home/qin/clearning_planning/src/outdoor_coverage_planner/src/coverage_planner.cpp
 
 CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/akeman_path/src/outdoor_coverage_planner/src/coverage_planner.cpp > CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/clearning_planning/src/outdoor_coverage_planner/src/coverage_planner.cpp > CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.i
 
 CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/akeman_path/src/outdoor_coverage_planner/src/coverage_planner.cpp -o CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/clearning_planning/src/outdoor_coverage_planner/src/coverage_planner.cpp -o CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.s
 
 CMakeFiles/coverage_core.dir/src/metrics.cpp.o: CMakeFiles/coverage_core.dir/flags.make
-CMakeFiles/coverage_core.dir/src/metrics.cpp.o: /home/qin/akeman_path/src/outdoor_coverage_planner/src/metrics.cpp
+CMakeFiles/coverage_core.dir/src/metrics.cpp.o: /home/qin/clearning_planning/src/outdoor_coverage_planner/src/metrics.cpp
 CMakeFiles/coverage_core.dir/src/metrics.cpp.o: CMakeFiles/coverage_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/coverage_core.dir/src/metrics.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/metrics.cpp.o -MF CMakeFiles/coverage_core.dir/src/metrics.cpp.o.d -o CMakeFiles/coverage_core.dir/src/metrics.cpp.o -c /home/qin/akeman_path/src/outdoor_coverage_planner/src/metrics.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/coverage_core.dir/src/metrics.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/metrics.cpp.o -MF CMakeFiles/coverage_core.dir/src/metrics.cpp.o.d -o CMakeFiles/coverage_core.dir/src/metrics.cpp.o -c /home/qin/clearning_planning/src/outdoor_coverage_planner/src/metrics.cpp
 
 CMakeFiles/coverage_core.dir/src/metrics.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/coverage_core.dir/src/metrics.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/akeman_path/src/outdoor_coverage_planner/src/metrics.cpp > CMakeFiles/coverage_core.dir/src/metrics.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/clearning_planning/src/outdoor_coverage_planner/src/metrics.cpp > CMakeFiles/coverage_core.dir/src/metrics.cpp.i
 
 CMakeFiles/coverage_core.dir/src/metrics.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/coverage_core.dir/src/metrics.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/akeman_path/src/outdoor_coverage_planner/src/metrics.cpp -o CMakeFiles/coverage_core.dir/src/metrics.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/clearning_planning/src/outdoor_coverage_planner/src/metrics.cpp -o CMakeFiles/coverage_core.dir/src/metrics.cpp.s
 
 CMakeFiles/coverage_core.dir/src/visualization.cpp.o: CMakeFiles/coverage_core.dir/flags.make
-CMakeFiles/coverage_core.dir/src/visualization.cpp.o: /home/qin/akeman_path/src/outdoor_coverage_planner/src/visualization.cpp
+CMakeFiles/coverage_core.dir/src/visualization.cpp.o: /home/qin/clearning_planning/src/outdoor_coverage_planner/src/visualization.cpp
 CMakeFiles/coverage_core.dir/src/visualization.cpp.o: CMakeFiles/coverage_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/coverage_core.dir/src/visualization.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/visualization.cpp.o -MF CMakeFiles/coverage_core.dir/src/visualization.cpp.o.d -o CMakeFiles/coverage_core.dir/src/visualization.cpp.o -c /home/qin/akeman_path/src/outdoor_coverage_planner/src/visualization.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/coverage_core.dir/src/visualization.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/visualization.cpp.o -MF CMakeFiles/coverage_core.dir/src/visualization.cpp.o.d -o CMakeFiles/coverage_core.dir/src/visualization.cpp.o -c /home/qin/clearning_planning/src/outdoor_coverage_planner/src/visualization.cpp
 
 CMakeFiles/coverage_core.dir/src/visualization.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/coverage_core.dir/src/visualization.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/akeman_path/src/outdoor_coverage_planner/src/visualization.cpp > CMakeFiles/coverage_core.dir/src/visualization.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/clearning_planning/src/outdoor_coverage_planner/src/visualization.cpp > CMakeFiles/coverage_core.dir/src/visualization.cpp.i
 
 CMakeFiles/coverage_core.dir/src/visualization.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/coverage_core.dir/src/visualization.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/akeman_path/src/outdoor_coverage_planner/src/visualization.cpp -o CMakeFiles/coverage_core.dir/src/visualization.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/clearning_planning/src/outdoor_coverage_planner/src/visualization.cpp -o CMakeFiles/coverage_core.dir/src/visualization.cpp.s
 
 CMakeFiles/coverage_core.dir/src/io_utils.cpp.o: CMakeFiles/coverage_core.dir/flags.make
-CMakeFiles/coverage_core.dir/src/io_utils.cpp.o: /home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp
+CMakeFiles/coverage_core.dir/src/io_utils.cpp.o: /home/qin/clearning_planning/src/outdoor_coverage_planner/src/io_utils.cpp
 CMakeFiles/coverage_core.dir/src/io_utils.cpp.o: CMakeFiles/coverage_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/coverage_core.dir/src/io_utils.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/io_utils.cpp.o -MF CMakeFiles/coverage_core.dir/src/io_utils.cpp.o.d -o CMakeFiles/coverage_core.dir/src/io_utils.cpp.o -c /home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/coverage_core.dir/src/io_utils.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coverage_core.dir/src/io_utils.cpp.o -MF CMakeFiles/coverage_core.dir/src/io_utils.cpp.o.d -o CMakeFiles/coverage_core.dir/src/io_utils.cpp.o -c /home/qin/clearning_planning/src/outdoor_coverage_planner/src/io_utils.cpp
 
 CMakeFiles/coverage_core.dir/src/io_utils.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/coverage_core.dir/src/io_utils.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp > CMakeFiles/coverage_core.dir/src/io_utils.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qin/clearning_planning/src/outdoor_coverage_planner/src/io_utils.cpp > CMakeFiles/coverage_core.dir/src/io_utils.cpp.i
 
 CMakeFiles/coverage_core.dir/src/io_utils.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/coverage_core.dir/src/io_utils.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/akeman_path/src/outdoor_coverage_planner/src/io_utils.cpp -o CMakeFiles/coverage_core.dir/src/io_utils.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qin/clearning_planning/src/outdoor_coverage_planner/src/io_utils.cpp -o CMakeFiles/coverage_core.dir/src/io_utils.cpp.s
 
 # Object files for target coverage_core
 coverage_core_OBJECTS = \
@@ -240,7 +240,7 @@ libcoverage_core.so: /usr/lib/x86_64-linux-gnu/libopencv_imgcodecs.so.4.6.0
 libcoverage_core.so: /usr/lib/x86_64-linux-gnu/libopencv_imgproc.so.4.6.0
 libcoverage_core.so: /usr/lib/x86_64-linux-gnu/libopencv_core.so.4.6.0
 libcoverage_core.so: CMakeFiles/coverage_core.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking CXX shared library libcoverage_core.so"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking CXX shared library libcoverage_core.so"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/coverage_core.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -252,6 +252,6 @@ CMakeFiles/coverage_core.dir/clean:
 .PHONY : CMakeFiles/coverage_core.dir/clean
 
 CMakeFiles/coverage_core.dir/depend:
-	cd /home/qin/akeman_path/build/outdoor_coverage_planner && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/qin/akeman_path/src/outdoor_coverage_planner /home/qin/akeman_path/src/outdoor_coverage_planner /home/qin/akeman_path/build/outdoor_coverage_planner /home/qin/akeman_path/build/outdoor_coverage_planner /home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles/coverage_core.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/qin/clearning_planning/build/outdoor_coverage_planner && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/qin/clearning_planning/src/outdoor_coverage_planner /home/qin/clearning_planning/src/outdoor_coverage_planner /home/qin/clearning_planning/build/outdoor_coverage_planner /home/qin/clearning_planning/build/outdoor_coverage_planner /home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles/coverage_core.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/coverage_core.dir/depend
 

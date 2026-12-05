@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/qin/akeman_path/src/outdoor_coverage_planner
+CMAKE_SOURCE_DIR = /home/qin/clearning_planning/src/outdoor_coverage_planner
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/qin/akeman_path/build/outdoor_coverage_planner
+CMAKE_BINARY_DIR = /home/qin/clearning_planning/build/outdoor_coverage_planner
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -142,9 +142,9 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles /home/qin/akeman_path/build/outdoor_coverage_planner//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles /home/qin/clearning_planning/build/outdoor_coverage_planner//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles 0
 .PHONY : all
 
 # The main clean target

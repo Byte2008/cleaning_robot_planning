@@ -1,5 +1,5 @@
 CMakeFiles/coverage_planner_cli.dir/src/planner_cli.cpp.o: \
- /home/qin/akeman_path/src/outdoor_coverage_planner/src/planner_cli.cpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/src/planner_cli.cpp \
  /usr/include/stdc-predef.h /usr/include/c++/13/cmath \
  /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
@@ -271,15 +271,15 @@ CMakeFiles/coverage_planner_cli.dir/src/planner_cli.cpp.o: \
  /usr/include/opencv4/opencv2/core/cvdef.h \
  /usr/include/opencv4/opencv2/imgproc.hpp \
  /usr/include/opencv4/opencv2/imgproc/segmentation.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/coverage_planner.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/geometry.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/hybrid_astar.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/planning_grid.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/occupancy_map.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/vehicle_model.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/io_utils.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/map_processor.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/metrics.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/coverage_planner.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/geometry.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/hybrid_astar.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/planning_grid.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/occupancy_map.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/vehicle_model.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/io_utils.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/map_processor.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/metrics.hpp \
  /usr/include/nlohmann/json.hpp /usr/include/c++/13/iterator \
  /usr/include/c++/13/bits/stream_iterator.h \
  /usr/include/nlohmann/adl_serializer.hpp \
@@ -352,4 +352,4 @@ CMakeFiles/coverage_planner_cli.dir/src/planner_cli.cpp.o: \
  /usr/include/nlohmann/ordered_map.hpp /usr/include/c++/13/any \
  /usr/include/nlohmann/detail/macro_unscope.hpp \
  /usr/include/nlohmann/thirdparty/hedley/hedley_undef.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/visualization.hpp
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/visualization.hpp

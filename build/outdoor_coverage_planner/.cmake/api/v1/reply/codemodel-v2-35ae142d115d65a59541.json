@@ -7,7 +7,7 @@
 				{
 					"build" : ".",
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-.-Release-028e39d6d12560780704.json",
+					"jsonFile" : "directory-.-Release-d6efec9ac6ff0f29594e.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.15"
@@ -48,28 +48,28 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "coverage_core::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-coverage_core-Release-85de75b9abb92aa2a5c5.json",
+					"jsonFile" : "target-coverage_core-Release-656b1caf26eaef68c623.json",
 					"name" : "coverage_core",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "coverage_planner_cli::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-coverage_planner_cli-Release-48453ad35f61c9cd4fc5.json",
+					"jsonFile" : "target-coverage_planner_cli-Release-dd51713ef501d8e68a38.json",
 					"name" : "coverage_planner_cli",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "coverage_planner_node::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-coverage_planner_node-Release-3616436164db74872a6f.json",
+					"jsonFile" : "target-coverage_planner_node-Release-b7369a0db9bb25a661fb.json",
 					"name" : "coverage_planner_node",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "outdoor_coverage_planner_uninstall::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-outdoor_coverage_planner_uninstall-Release-03bc6261eb0cbc9c20bf.json",
+					"jsonFile" : "target-outdoor_coverage_planner_uninstall-Release-7ef4eb58f1d3f9d8d256.json",
 					"name" : "outdoor_coverage_planner_uninstall",
 					"projectIndex" : 0
 				},
@@ -86,8 +86,8 @@
 	"kind" : "codemodel",
 	"paths" : 
 	{
-		"build" : "/home/qin/akeman_path/build/outdoor_coverage_planner",
-		"source" : "/home/qin/akeman_path/src/outdoor_coverage_planner"
+		"build" : "/home/qin/clearning_planning/build/outdoor_coverage_planner",
+		"source" : "/home/qin/clearning_planning/src/outdoor_coverage_planner"
 	},
 	"version" : 
 	{

@@ -149,9 +149,8 @@ public:
   CoveragePlannerNode() : rclcpp::Node("outdoor_coverage_planner")
   {
     // ---- 参数声明 ----
-    data_dir_ = declare_parameter<std::string>(
-      "data_dir", "/home/qin/akeman_path/清洁机器人路径规划资料");
-    output_dir_ = declare_parameter<std::string>("output_dir", "/home/qin/akeman_path/output");
+    data_dir_ = declare_parameter<std::string>("data_dir", "data");
+    output_dir_ = declare_parameter<std::string>("output_dir", "output");
     frame_id_ = declare_parameter<std::string>("frame_id", "map");
     lane_pitch_ = declare_parameter<double>("lane_pitch", 0.0);
     grid_res_ = declare_parameter<double>("grid_resolution", 0.10);

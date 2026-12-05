@@ -1,7 +1,7 @@
 CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o: \
- /home/qin/akeman_path/src/outdoor_coverage_planner/src/vehicle_model.cpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/src/vehicle_model.cpp \
  /usr/include/stdc-predef.h \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/vehicle_model.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/vehicle_model.hpp \
  /usr/include/c++/13/string /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
@@ -128,7 +128,7 @@ CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o: \
  /usr/include/c++/13/bits/stl_vector.h \
  /usr/include/c++/13/bits/stl_bvector.h \
  /usr/include/c++/13/bits/vector.tcc \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/geometry.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/geometry.hpp \
  /usr/include/c++/13/cmath /usr/include/math.h \
  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \

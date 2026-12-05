@@ -29,8 +29,8 @@ namespace
 
 struct CliOptions
 {
-  std::string data_dir = "/home/qin/akeman_path/清洁机器人路径规划资料";
-  std::string output_dir = "/home/qin/akeman_path/output";
+  std::string data_dir = "data";
+  std::string output_dir = "output";
   double lane_pitch = 0.0;
   double grid_res = 0.10;
   double contour_offset = 1.05;

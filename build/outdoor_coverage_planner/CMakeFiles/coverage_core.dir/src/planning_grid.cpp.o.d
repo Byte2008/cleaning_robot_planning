@@ -1,7 +1,7 @@
 CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o: \
- /home/qin/akeman_path/src/outdoor_coverage_planner/src/planning_grid.cpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/src/planning_grid.cpp \
  /usr/include/stdc-predef.h \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/planning_grid.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/planning_grid.hpp \
  /usr/include/c++/13/string /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
@@ -271,9 +271,9 @@ CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o: \
  /usr/include/opencv4/opencv2/core/optim.hpp \
  /usr/include/opencv4/opencv2/core/ovx.hpp \
  /usr/include/opencv4/opencv2/core/cvdef.h \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/geometry.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/occupancy_map.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/vehicle_model.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/geometry.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/occupancy_map.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/vehicle_model.hpp \
  /usr/include/c++/13/iostream /usr/include/opencv4/opencv2/imgproc.hpp \
  /usr/include/opencv4/opencv2/imgproc/segmentation.hpp \
  /usr/include/opencv4/opencv2/imgcodecs.hpp

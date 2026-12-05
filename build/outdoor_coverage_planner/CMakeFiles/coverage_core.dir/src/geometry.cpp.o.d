@@ -1,7 +1,7 @@
 CMakeFiles/coverage_core.dir/src/geometry.cpp.o: \
- /home/qin/akeman_path/src/outdoor_coverage_planner/src/geometry.cpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/src/geometry.cpp \
  /usr/include/stdc-predef.h \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/geometry.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/geometry.hpp \
  /usr/include/c++/13/cmath /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \

@@ -1,7 +1,7 @@
 CMakeFiles/coverage_core.dir/src/metrics.cpp.o: \
- /home/qin/akeman_path/src/outdoor_coverage_planner/src/metrics.cpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/src/metrics.cpp \
  /usr/include/stdc-predef.h \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/metrics.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/metrics.hpp \
  /usr/include/c++/13/string /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
@@ -342,12 +342,12 @@ CMakeFiles/coverage_core.dir/src/metrics.cpp.o: \
  /usr/include/nlohmann/ordered_map.hpp /usr/include/c++/13/any \
  /usr/include/nlohmann/detail/macro_unscope.hpp \
  /usr/include/nlohmann/thirdparty/hedley/hedley_undef.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/coverage_planner.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/geometry.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/hybrid_astar.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/planning_grid.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/occupancy_map.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/vehicle_model.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/coverage_planner.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/geometry.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/hybrid_astar.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/planning_grid.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/occupancy_map.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/vehicle_model.hpp \
  /usr/include/c++/13/fstream \
  /usr/include/x86_64-linux-gnu/c++/13/bits/basic_file.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++io.h \

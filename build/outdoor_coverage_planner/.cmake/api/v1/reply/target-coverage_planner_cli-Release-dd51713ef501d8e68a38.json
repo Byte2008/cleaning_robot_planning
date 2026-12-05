@@ -11,7 +11,6 @@
 		"commands" : 
 		[
 			"add_executable",
-			"install",
 			"target_link_libraries"
 		],
 		"files" : 
@@ -32,17 +31,11 @@
 			{
 				"command" : 1,
 				"file" : 0,
-				"line" : 65,
-				"parent" : 0
-			},
-			{
-				"command" : 2,
-				"file" : 0,
 				"line" : 41,
 				"parent" : 0
 			},
 			{
-				"command" : 2,
+				"command" : 1,
 				"file" : 0,
 				"line" : 32,
 				"parent" : 0
@@ -61,11 +54,11 @@
 			"includes" : 
 			[
 				{
-					"backtrace" : 3,
-					"path" : "/home/qin/akeman_path/src/outdoor_coverage_planner/include"
+					"backtrace" : 2,
+					"path" : "/home/qin/clearning_planning/src/outdoor_coverage_planner/include"
 				},
 				{
-					"backtrace" : 3,
+					"backtrace" : 2,
 					"isSystem" : true,
 					"path" : "/usr/include/opencv4"
 				}
@@ -75,7 +68,7 @@
 			{
 				"backtraces" : 
 				[
-					3
+					2
 				],
 				"standard" : "17"
 			},
@@ -88,25 +81,11 @@
 	"dependencies" : 
 	[
 		{
-			"backtrace" : 3,
+			"backtrace" : 2,
 			"id" : "coverage_core::@6890427a1f51a3e7e1df"
 		}
 	],
 	"id" : "coverage_planner_cli::@6890427a1f51a3e7e1df",
-	"install" : 
-	{
-		"destinations" : 
-		[
-			{
-				"backtrace" : 2,
-				"path" : "lib/outdoor_coverage_planner"
-			}
-		],
-		"prefix" : 
-		{
-			"path" : "/home/qin/akeman_path/install/outdoor_coverage_planner"
-		}
-	},
 	"link" : 
 	{
 		"commandFragments" : 
@@ -120,26 +99,26 @@
 				"role" : "flags"
 			},
 			{
-				"fragment" : "-Wl,-rpath,/home/qin/akeman_path/build/outdoor_coverage_planner:",
+				"fragment" : "-Wl,-rpath,/home/qin/clearning_planning/build/outdoor_coverage_planner",
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 3,
+				"backtrace" : 2,
 				"fragment" : "libcoverage_core.so",
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 4,
+				"backtrace" : 3,
 				"fragment" : "/usr/lib/x86_64-linux-gnu/libopencv_imgcodecs.so.4.6.0",
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 4,
+				"backtrace" : 3,
 				"fragment" : "/usr/lib/x86_64-linux-gnu/libopencv_imgproc.so.4.6.0",
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 4,
+				"backtrace" : 3,
 				"fragment" : "/usr/lib/x86_64-linux-gnu/libopencv_core.so.4.6.0",
 				"role" : "libraries"
 			}

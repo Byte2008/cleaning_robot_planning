@@ -54,10 +54,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/qin/akeman_path/src/outdoor_coverage_planner
+CMAKE_SOURCE_DIR = /home/qin/clearning_planning/src/outdoor_coverage_planner
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/qin/akeman_path/build/outdoor_coverage_planner
+CMAKE_BINARY_DIR = /home/qin/clearning_planning/build/outdoor_coverage_planner
 
 #=============================================================================
 # Directory level rules for the build root directory
@@ -87,14 +87,14 @@ clean: CMakeFiles/coverage_planner_node.dir/clean
 CMakeFiles/uninstall.dir/all: CMakeFiles/outdoor_coverage_planner_uninstall.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/uninstall.dir/build.make CMakeFiles/uninstall.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/uninstall.dir/build.make CMakeFiles/uninstall.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles --progress-num= "Built target uninstall"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles --progress-num= "Built target uninstall"
 .PHONY : CMakeFiles/uninstall.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/uninstall.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/uninstall.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles 0
 .PHONY : CMakeFiles/uninstall.dir/rule
 
 # Convenience name for target.
@@ -113,14 +113,14 @@ CMakeFiles/uninstall.dir/clean:
 CMakeFiles/outdoor_coverage_planner_uninstall.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/outdoor_coverage_planner_uninstall.dir/build.make CMakeFiles/outdoor_coverage_planner_uninstall.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/outdoor_coverage_planner_uninstall.dir/build.make CMakeFiles/outdoor_coverage_planner_uninstall.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles --progress-num= "Built target outdoor_coverage_planner_uninstall"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles --progress-num= "Built target outdoor_coverage_planner_uninstall"
 .PHONY : CMakeFiles/outdoor_coverage_planner_uninstall.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/outdoor_coverage_planner_uninstall.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/outdoor_coverage_planner_uninstall.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles 0
 .PHONY : CMakeFiles/outdoor_coverage_planner_uninstall.dir/rule
 
 # Convenience name for target.
@@ -139,14 +139,14 @@ CMakeFiles/outdoor_coverage_planner_uninstall.dir/clean:
 CMakeFiles/coverage_core.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/coverage_core.dir/build.make CMakeFiles/coverage_core.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/coverage_core.dir/build.make CMakeFiles/coverage_core.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11 "Built target coverage_core"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11 "Built target coverage_core"
 .PHONY : CMakeFiles/coverage_core.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/coverage_core.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles 11
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles 11
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/coverage_core.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles 0
 .PHONY : CMakeFiles/coverage_core.dir/rule
 
 # Convenience name for target.
@@ -165,14 +165,14 @@ CMakeFiles/coverage_core.dir/clean:
 CMakeFiles/coverage_planner_cli.dir/all: CMakeFiles/coverage_core.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/coverage_planner_cli.dir/build.make CMakeFiles/coverage_planner_cli.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/coverage_planner_cli.dir/build.make CMakeFiles/coverage_planner_cli.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles --progress-num=12,13 "Built target coverage_planner_cli"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles --progress-num=12,13 "Built target coverage_planner_cli"
 .PHONY : CMakeFiles/coverage_planner_cli.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/coverage_planner_cli.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles 13
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles 13
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/coverage_planner_cli.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles 0
 .PHONY : CMakeFiles/coverage_planner_cli.dir/rule
 
 # Convenience name for target.
@@ -191,14 +191,14 @@ CMakeFiles/coverage_planner_cli.dir/clean:
 CMakeFiles/coverage_planner_node.dir/all: CMakeFiles/coverage_core.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/coverage_planner_node.dir/build.make CMakeFiles/coverage_planner_node.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/coverage_planner_node.dir/build.make CMakeFiles/coverage_planner_node.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles --progress-num=14,15 "Built target coverage_planner_node"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles --progress-num=14,15 "Built target coverage_planner_node"
 .PHONY : CMakeFiles/coverage_planner_node.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/coverage_planner_node.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles 13
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles 13
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/coverage_planner_node.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/akeman_path/build/outdoor_coverage_planner/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/qin/clearning_planning/build/outdoor_coverage_planner/CMakeFiles 0
 .PHONY : CMakeFiles/coverage_planner_node.dir/rule
 
 # Convenience name for target.

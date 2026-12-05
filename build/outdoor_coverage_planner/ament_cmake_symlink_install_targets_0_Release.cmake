@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/qin/clearning_planning/build/outdoor_coverage_planner/coverage_planner_cli" "/home/qin/clearning_planning/build/outdoor_coverage_planner/coverage_planner_node" "TARGETS" "coverage_planner_cli" "coverage_planner_node" "RUNTIME_DESTINATION" "lib/outdoor_coverage_planner")

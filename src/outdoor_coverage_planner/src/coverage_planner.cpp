@@ -82,6 +82,12 @@ bool maskAtWorld(const cv::Mat1b & mask, const PlanningGrid & grid, double x, do
 
 // 把 cv::Mat1i 中某个 label 的区域提取成 0/255 掩码，并与另一个掩码取交
 //这个函数是“标签图 → 单目标二值掩码”的过滤器：labels 里每个格子存的是所属岛的编号（0 表示不属于任何岛），函数把 == label 的格子写成 255，其余保持 0。
+//labelMask() 输出的不是原始占据地图，而是一张"派生二值掩码"——在这类掩码里约定是 0 = 否/背景，非零 = 是/选中。
+//labels 是 connectedComponentsWithStats() 产生的标签图：0 是背景，1, 2, 3... 是各个连通分区的编号。labelMask(labels, k) 的目的不
+// 是"标记障碍"，而是把第 k 个岛从标签图里抠出来，形成一张单目标的前景图：lrow[c] == label → orow[c] = 255：这个格子属于目标岛（前景，选中）
+//其余 → 0：背景 / 不属于，后续所有消费者都按"非零为真"来读这类掩码。
+//原始占据图 MapData::gray  0 的含义	黑色 → 障碍/占据（negate=0）   255 的含义	白色 → 自由
+//派生二值掩码 cv::Mat1b    0 的含义		否、背景、不属于该类          255 的含义	是、选中、属于该类
 cv::Mat1b labelMask(const cv::Mat1i & labels, int label)
 {
   //用 (Size, 初值) 构造：分配与 labels 同尺寸的 CV_8U 单通道图，并整体填 0
@@ -118,27 +124,34 @@ CoveragePlanner::CoveragePlanner(const PlanningGrid & grid, const VehicleModel &
   cfg_.astar.clearance_margin = 0.01;
   cfg_.astar.start_goal_margin = 0.005;
   // 连接器可能需要在多个障碍之间绕行；默认 2s 对长距离转场太短。
-  #HybridAStarConfig 的默认值是 clearance_margin=0.02 、start_goal_margin=0.005 、max_plan_time_sec=2.0、 max_expansions=150000。
-  #把前者压到 0.01、保留后者 0.005，并把时间和节点上限用 std::max 抬到 6s / 50 万。调用者就算只构造了默认 CoveragePlannerConfig，也不会因为漏改 cfg_.astar 而得到 2s 就放弃的长距离转场。
+  //HybridAStarConfig 的默认值是 clearance_margin=0.02 、start_goal_margin=0.005 、max_plan_time_sec=2.0、 max_expansions=150000。
+  //把前者压到 0.01、保留后者 0.005，并把时间和节点上限用 std::max 抬到 6s / 50 万。调用者就算只构造了默认 CoveragePlannerConfig，也不会因为漏改 cfg_.astar 而得到 2s 就放弃的长距离转场。
   cfg_.astar.max_plan_time_sec = std::max(cfg_.astar.max_plan_time_sec, 6.0);
   cfg_.astar.max_expansions = std::max(cfg_.astar.max_expansions, 500000);
 }
 
-// 这段函数做的是一个标准的 2×2 PCA：把栅格点集的中心和“散布形状”算出来，再取方差最大的方向作为车道走向。
+// 这段函数做的是一个标准的 2×2 PCA：把栅格点集的中心和“散布形状”算出来，再取方差最大的方向作为车道走向。PCA 估计的“主方向”，
+// 就是把点集投影上去后方差最大的那个单位方向——直观上就是这团点摊成椭圆后的长轴方向。它等价于：过质心的所有直线中，各点到直线的垂直距离平方和最小的那条直线的方向。
 // 用 PCA 估计点集的主方向，作为牛耕车道的走向。
 // 为什么不用固定 0°/90°：作业区通常是不规则多边形，沿长轴走行车道数最少、
 // 转弯最少；PCA 的主特征向量就是这个“最长方向”，且对栅格噪声不敏感。
+//参数pts中每个元素是含 double x; double y; 的结构体（外加 +、-、*、/、+= 等运算符），这里表示一个世界坐标点，是"可通行的内部核心区格点"，不是障碍/禁行区。
+//pts 中每个 {x, y} 是：精细栅格（0.1m）中属于作业区、不在禁区、不是障碍/未知、车辆中心可达、且离禁行区至少 1.6m 的格子中心世界坐标。他们是可以自由通行的点（更准确说是内部牛耕核心区的可行驶点），用来做 PCA 求车道长轴方向。
 Vec2 CoveragePlanner::principalDirection(const std::vector<Vec2> & pts)
 {
-  #pts.size() < 2 时返回 (1,0)。调用方 generateLanes() 已经要求至少 20 个点，所以这是通用函数的防御性写法。
+  //pts.size() < 2 时返回 (1,0)。调用方 generateLanes() 已经要求至少 20 个点，所以这是通用函数的防御性写法。
+  //return {1.0, 0.0}; 是列表初始化：编译器知道返回类型是 Vec2，于是用花括号里的两个值调用 Vec2(double, double) 构造函数，
+  // 构造出一个 x=1, y=0 的临时对象返回。"点不够时方向无解"，就退化为沿 x 轴的单位向量，
   if (pts.size() < 2) {return {1.0, 0.0};}
-  #求质心：把所有世界坐标点相加再除以数量，得到 mean。 PCA 必须围绕数据中心做，否则算出来的是点集相对原点的“扇形偏向”，不是点集自身的长轴。
+  //求质心：把所有世界坐标点相加再除以数量，得到 mean。 PCA 必须围绕数据中心做，否则算出来的是点集相对原点的“扇形偏向”，不是点集自身的长轴。
   Vec2 mean{0.0, 0.0};
-  for (const auto & p : pts) {mean += p;}
+  for (const auto & p : pts) {
+    mean += p;
+  }
   mean = mean / static_cast<double>(pts.size());
 
-  #累加协方差：cxx += dx*dx、cxy += dx*dy、cyy += dy*dy 构造的是未归一化的 2×2 协方差矩阵，
-  #没有除以点数 N 是故意的：这里只要特征向量的方向，而整体乘以同一个正比例因子不会改变方向，θ 只取决于比值 2cxy / (cxx−cyy)。除以 N 或 N−1 结果完全一样。
+  //累加协方差：cxx += dx*dx、    cxy += dx*dy、    cyy += dy*dy 构造的是未归一化的 2×2 协方差矩阵，
+  //没有除以点数 N 是故意的：这里只要特征向量的方向，而整体乘以同一个正比例因子不会改变方向，θ 只取决于比值 2cxy / (cxx−cyy)。除以 N 或 N−1 结果完全一样。
   double cxx = 0.0;
   double cxy = 0.0;
   double cyy = 0.0;

@@ -1,8 +1,8 @@
 outdoor_coverage_planner:
   ros__parameters:
     # 资料与输出目录
-    data_dir: "/home/qin/akeman_path/清洁机器人路径规划资料"
-    output_dir: "/home/qin/akeman_path/output"
+    data_dir: "data"
+    output_dir: "output"
     frame_id: "map"
 
     # 规划参数

@@ -1,0 +1,81 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Found OpenCV: /usr (found version "4.6.0") found components: core imgproc imgcodecs 
+-- Found nlohmann_json: /usr/share/cmake/nlohmann_json/nlohmann_jsonConfig.cmake (found version "3.11.3") 
+-- Found rclcpp: 28.1.23 (/opt/ros/jazzy/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 8.4.5 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+-- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found nav_msgs: 5.3.8 (/opt/ros/jazzy/share/nav_msgs/cmake)
+-- Found visualization_msgs: 5.3.8 (/opt/ros/jazzy/share/visualization_msgs/cmake)
+-- Configuring done (2.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/qin/clearning_planning/build/outdoor_coverage_planner
+[ 20%] Building CXX object CMakeFiles/coverage_core.dir/src/geometry.cpp.o
+[ 20%] Building CXX object CMakeFiles/coverage_core.dir/src/planning_grid.cpp.o
+[ 20%] Building CXX object CMakeFiles/coverage_core.dir/src/vehicle_model.cpp.o
+[ 26%] Building CXX object CMakeFiles/coverage_core.dir/src/occupancy_map.cpp.o
+[ 33%] Building CXX object CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o
+[ 40%] Building CXX object CMakeFiles/coverage_core.dir/src/visualization.cpp.o
+[ 46%] Building CXX object CMakeFiles/coverage_core.dir/src/coverage_planner.cpp.o
+[ 53%] Building CXX object CMakeFiles/coverage_core.dir/src/metrics.cpp.o
+[ 60%] Building CXX object CMakeFiles/coverage_core.dir/src/map_processor.cpp.o
+[ 66%] Building CXX object CMakeFiles/coverage_core.dir/src/io_utils.cpp.o
+[ 73%] Linking CXX shared library libcoverage_core.so
+[ 73%] Built target coverage_core
+[ 86%] Building CXX object CMakeFiles/coverage_planner_node.dir/src/planner_node.cpp.o
+[ 86%] Building CXX object CMakeFiles/coverage_planner_cli.dir/src/planner_cli.cpp.o
+[ 93%] Linking CXX executable coverage_planner_cli
+[ 93%] Built target coverage_planner_cli
+[100%] Linking CXX executable coverage_planner_node
+[100%] Built target coverage_planner_node
+-- Install configuration: "Release"
+-- Execute custom install script
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/lib/outdoor_coverage_planner/coverage_planner_cli
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/lib/outdoor_coverage_planner/coverage_planner_node
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/lib/libcoverage_core.so
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/coverage_planner.hpp
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/geometry.hpp
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/hybrid_astar.hpp
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/io_utils.hpp
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/map_processor.hpp
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/metrics.hpp
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/occupancy_map.hpp
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/planning_grid.hpp
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/vehicle_model.hpp
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/include/ocp/visualization.hpp
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/launch/coverage_planner.launch.py
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/config/planner_params.yaml
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/library_path.sh
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/library_path.dsv
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/ament_index/resource_index/package_run_dependencies/outdoor_coverage_planner
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/ament_index/resource_index/parent_prefix_path/outdoor_coverage_planner
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/ament_prefix_path.sh
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/ament_prefix_path.dsv
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/path.sh
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/environment/path.dsv
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/local_setup.bash
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/local_setup.sh
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/local_setup.zsh
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/local_setup.dsv
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/package.dsv
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/ament_index/resource_index/packages/outdoor_coverage_planner
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/ament_cmake_export_libraries-extras.cmake
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/outdoor_coverage_plannerConfig.cmake
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/cmake/outdoor_coverage_plannerConfig-version.cmake
+-- Symlinking: /home/qin/clearning_planning/install/outdoor_coverage_planner/share/outdoor_coverage_planner/package.xml

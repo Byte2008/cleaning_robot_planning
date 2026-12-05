@@ -21,10 +21,10 @@ def generate_launch_description():
             'params_file', default_value=default_params,
             description='ROS 2 参数文件路径'),
         DeclareLaunchArgument(
-            'data_dir', default_value='/home/qin/akeman_path/清洁机器人路径规划资料',
+            'data_dir', default_value='data',
             description='资料目录'),
         DeclareLaunchArgument(
-            'output_dir', default_value='/home/qin/akeman_path/output',
+            'output_dir', default_value='output',
             description='输出目录'),
         Node(
             package='outdoor_coverage_planner',

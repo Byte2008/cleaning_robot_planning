@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = -Dcoverage_core_EXPORTS
 
-CXX_INCLUDES = -I/home/qin/akeman_path/src/outdoor_coverage_planner/include -isystem /usr/include/opencv4
+CXX_INCLUDES = -I/home/qin/clearning_planning/src/outdoor_coverage_planner/include -isystem /usr/include/opencv4
 
 CXX_FLAGS = -O3 -DNDEBUG -std=c++17 -fPIC
 

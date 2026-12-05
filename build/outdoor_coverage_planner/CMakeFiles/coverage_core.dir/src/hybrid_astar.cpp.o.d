@@ -1,7 +1,7 @@
 CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o: \
- /home/qin/akeman_path/src/outdoor_coverage_planner/src/hybrid_astar.cpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/src/hybrid_astar.cpp \
  /usr/include/stdc-predef.h \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/hybrid_astar.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/hybrid_astar.hpp \
  /usr/include/c++/13/vector /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
@@ -52,7 +52,7 @@ CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o: \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
  /usr/include/c++/13/bits/uses_allocator.h \
  /usr/include/c++/13/bits/uses_allocator_args.h /usr/include/c++/13/tuple \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/geometry.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/geometry.hpp \
  /usr/include/c++/13/cmath /usr/include/math.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/x86_64-linux-gnu/bits/types.h \
@@ -151,7 +151,7 @@ CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o: \
  /usr/include/x86_64-linux-gnu/bits/types/error_t.h \
  /usr/include/c++/13/bits/charconv.h \
  /usr/include/c++/13/bits/basic_string.tcc \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/planning_grid.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/planning_grid.hpp \
  /usr/include/opencv4/opencv2/core.hpp \
  /usr/include/opencv4/opencv2/core/cvdef.h \
  /usr/include/opencv4/opencv2/core/version.hpp \
@@ -273,8 +273,8 @@ CMakeFiles/coverage_core.dir/src/hybrid_astar.cpp.o: \
  /usr/include/opencv4/opencv2/core/optim.hpp \
  /usr/include/opencv4/opencv2/core/ovx.hpp \
  /usr/include/opencv4/opencv2/core/cvdef.h \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/occupancy_map.hpp \
- /home/qin/akeman_path/src/outdoor_coverage_planner/include/ocp/vehicle_model.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/occupancy_map.hpp \
+ /home/qin/clearning_planning/src/outdoor_coverage_planner/include/ocp/vehicle_model.hpp \
  /usr/include/c++/13/chrono /usr/include/c++/13/queue \
  /usr/include/c++/13/deque /usr/include/c++/13/bits/stl_deque.h \
  /usr/include/c++/13/bits/deque.tcc /usr/include/c++/13/bits/stl_queue.h
