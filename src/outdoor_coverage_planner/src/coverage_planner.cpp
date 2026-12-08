@@ -354,7 +354,7 @@ std::vector<CleaningSegment> CoveragePlanner::generateLanes(const cv::Mat1b & ma
       //最近邻查掩码：worldToGrid → lround → 越界检查 → 非零为真。这里的 mask 是“内部核心区”掩码，所以已隐含了岛标签和距禁区距离两重约束。
       bool ok = maskAtWorld(mask, grid_, p.x, p.y);
       //只有掩码判定通过、且调用方要求二次校验时才执行标签检查。当前调用传的是 false，这段不会走到。
-      //require_label 分支里比较的是 island_labels_ 的原始连通分量 label，而参数名和调用方传的是排序后的 island.id。当前 require_label=false 所以不会触发；
+      //require_label 分支里比较的是 island_labels_ 的原始连通分量label，而参数名和调用方传的是排序后的 island.id。当前 require_label=false所以不会触发；
       // 将来若打开这个开关，必须传 island.label，否则所有点都会被判为异岛、车道全空。
       if (ok && require_label) {
         double col = 0.0;
@@ -437,6 +437,12 @@ std::vector<CleaningSegment> CoveragePlanner::generateLanes(const cv::Mat1b & ma
 // 内部牛耕车道：只在离禁行区足够远的核心区生成，避免和沿边轮廓重复清扫。
 // 外圈由 contour 负责，内圈由 lane 负责，两者在空间上互斥，这是本规划器
 // 控制“总路径长度/重复覆盖率”的主要手段。
+//把三张尺寸完全一致的栅格图“按格子对齐”扫一遍，从中裁出一张只属于当前岛、且离禁区足够远的二值掩码。
+//buildContourSegments() 负责外圈等距轮廓，本函数负责内部牛耕车道。它在"中心线生成区域"上刻意与轮廓互斥——轮廓走 d≈1.05 m 的等值线，车道只在 d≥1.60 m 处生成，
+// 从而控制总路径长度和重复覆盖率。输入 const Island & island 是私有结构：label = OpenCV 连通分量原编号，id = 按面积排序后的序号，centroid 是世界坐标，bbox 是像素坐标。
+// 返回 std::vector<CleaningSegment>。i返回段数组，每段含 id / island_id / is_contour / centerline(Polyline) / length。
+//功能：三张 H×W 图中，island_labels_（CV_32SC1）和 distForbidden()（CV_32FC1）全程只读，通过行指针逐格比对；mask（CV_8UC1）是本函数新建并唯一写入的图，它把"属于本岛"和"离禁区够远"
+// 两条约束压缩成一张二值图，使下游 generateLanes 完全不必再接触标签图和距离场。
 std::vector<CleaningSegment> CoveragePlanner::buildInteriorLaneSegments(const Island & island)
 {
   if (!cfg_.enable_interior_lanes) {return {};}
@@ -444,28 +450,46 @@ std::vector<CleaningSegment> CoveragePlanner::buildInteriorLaneSegments(const Is
   // 只取距离禁行区 >= interior_clearance 的核心区域。
   // 外圈由沿边轮廓负责，这样避免同一条带被扫两遍。
   // 注意 cv::Mat 是 (rows, cols) = (height, width)。
+  //新建一张 H×W 的 cv::Mat1b（=Mat_<uint8_t>，CV_8UC1，1 字节/格），全 0 初始化。这是本函数唯一被修改的图对象，也是唯一产物：255=允许铺车道，0=禁止。zeros 分配独立缓冲区，不是浅拷贝。
   cv::Mat1b mask = cv::Mat1b::zeros(grid_.height(), grid_.width());
+  //累计被置 255 的格子数，供第 24 行换算面积。
   int count = 0;
+  // H×W 的 cv::Mat1f（=Mat_<float>，CV_32FC1，4 字节/格）距离场的 const&，零拷贝。值是到禁区的最近距离（米），禁区内部为负、外部为正。
   const cv::Mat1f & d = grid_.distForbidden();
+  //遍历 H 行。r 是图像行号（y 方向），不是世界坐标；grid_.height() 是廉价 inline getter。
   for (int r = 0; r < grid_.height(); ++r) {
+    //取 H×W 的 cv::Mat1i（CV_32SC1，4 字节/格）标签图第 r 行首地址。ptr(r) 内部按 step 跳过前 r 行，即使 Mat 是带 padding 的 ROI 也正确；const 图返回只读指针。
+    //island_labels_：H×W，CV_32S；0=背景，1..n-1=分区,labels：输出标签图，和输入同尺寸。像素值为 0（背景）或 1…n-1（所属连通块）。;  
     const int * lrow = island_labels_.ptr<int>(r);
+    //取距离图同一行首地址。行号 r 在两张图中严格对应同一物理栅格。
     const float * drow = d.ptr<float>(r);
+    //mask 非 const，得到可写指针；元素类型 uint8_t 与 Mat1b 一致。
     uint8_t * mrow = mask.ptr<uint8_t>(r);
+    //遍历该行的 W 列。至此 (r,c) 在三张图中指向同一格，世界中心为 cellCenter(c, r)（注意列在前）。
     for (int c = 0; c < grid_.width(); ++c) {
+      //双重过滤：① 该格属于当前连通块——必须用 label（OpenCV 连通分量原编号）​，不能用 id（排序序号）；② 到禁区距离 ≥ 1.60 m——有符号距离使禁区内负值自动淘汰。
+      // 1.60 ≈ 轮廓 1.05 + 刷半宽 0.496 + 余量 0.054，使车道带与轮廓扫幅不重不漏。
       if (lrow[c] == island.label && drow[c] >= cfg_.interior_clearance) {
+        //在掩码对应格写 255，遵循 OpenCV 二值图惯例；下游 generateLanes 只判断"非零"。
         mrow[c] = 255;
         ++count;
       }
     }
   }
+  //像素数 × 格边长² = 实际面积（0.1 m 格 → 0.01 m²/格）。用 double 避免小数截断。
   const double area = count * grid_.resolution() * grid_.resolution();
+  //打印核心区面积和阈值，便于用日志核对调参效果。
   std::cout << "[CoveragePlanner]   内部核心区(D>=" << cfg_.interior_clearance
             << "m) 面积=" << area << "m^2" << std::endl;
+  //核心区不足 1 m² 就放弃，避免生成"刚起步就得掉头"的碎片短段。注意门槛针对核心区，不是岛的总面积。
   if (area < 1.0) {
     return {};
   }
   // mask 已经按 island.label 限制过，这里不再重复比较 label；
   // 注意 island.label 是 OpenCV 连通分量编号，island.id 是排序后的序号，二者不同。
+  //把筛好的掩码交给通用车道生成器：PCA 求主方向 → 按 lane_pitch_（为 0 时构造期取车辆 strictLanePitch()≈0.8925 m）铺道 → 每 0.1 m 采样并做 maskAtWorld + 双向 poseSafe → 
+  // 生成段。island.id 只用于段的归属标记；require_label=false 因为标签已在 mask 中筛过——⚠️ 该函数内部标签分支实际比较 island_labels_ == island_id，若改成 true，
+  // 排序号与 OpenCV 标签号不匹配会导致校验全失败。
   return generateLanes(mask, island.id, lane_pitch_, false);
 }
 
@@ -473,30 +497,57 @@ std::vector<CleaningSegment> CoveragePlanner::buildInteriorLaneSegments(const Is
 // 为什么需要它：轮廓段在切分时用的是整条轮廓的切线航向，子折线首点的航向
 // 可能不同；直接拿子折线首点作为 A* 起点会偶发“起点不安全”（expansions=0）。
 // 收缩按 0.1m 步进，最多 200 次，避免在极端几何下死循环。
+/*
+trimSegmentToSafe 是清扫段进入排序/A* 连接之前的最后一道安全闸门。generateLanes() 和 buildContourSegments() 生成段后都会调用它。它要解决的问题是：
+轮廓段切分时用整条轮廓的切线航向判断安全，但子折线首/末点的实际航向由子折线自己决定。直接把这个位姿交给 Hybrid A* 当起点，会偶发“起点不安全”，
+A* 直接 expansions=0 失败。
+它做四件事：
+用当前折线的真实航向算起终点位姿，以 5 mm 净距检查；不安全就从两端每次向内缩 0.1 m（端点段太短则直接删掉该端点），最多 200 次。
+把折线按 0.1 m 弧长重采样。
+重采样会改变首点航向，所以再修剪一次端点，并检查全部内部位姿。
+重算长度，短于 min_segment_length（默认 0.60 m）就整段丢弃。
+输出：seg 原地被改写（centerline 被裁短并重采样，length 被更新）；返回 true 表示保留该段，false 表示丢弃，不做切分重试。
+它做四件事：
+用当前折线的真实航向算起终点位姿，以 5 mm 净距检查；不安全就从两端每次向内缩 0.1 m（端点段太短则直接删掉该端点），最多 200 次。
+把折线按 0.1 m 弧长重采样。
+重采样会改变首点航向，所以再修剪一次端点，并检查全部内部位姿。
+重算长度，短于 min_segment_length（默认 0.60 m）就整段丢弃。
+输出：seg 原地被改写（centerline 被裁短并重采样，length 被更新）；返回 true 表示保留该段，false 表示丢弃，不做切分重试。
+*/
 bool CoveragePlanner::trimSegmentToSafe(CleaningSegment & seg) const
 {
+  //取引用别名，后面所有收缩、重采样都直接作用在 seg.centerline 上，无需回写。
   Polyline & line = seg.centerline;
   if (line.size() < 2) {return false;}
 
-  // 内部 lambda：把折线两端逐步向内收缩 0.1m，直到用当前折线航向计算出的
-  // 起点/终点位姿安全。返回 false 表示无法收缩到安全。
+  // 内部 lambda：把折线两端逐步向内收缩 0.1m，直到用当前折线航向计算出的起点/终点位姿安全。返回 false 表示无法收缩到安全。
+  //内部 lambda，[&] 按引用捕获 grid_/vehicle_；参数 l 是引用，所以能原地收缩。它被复用两次：一次对原始折线，一次对重采样后的折线。
   const auto trim_ends = [&](Polyline & l) -> bool {
+    //最多 200 轮，即单端最多内缩 20 m，避免极端几何下死循环。
       for (int iter = 0; iter < 200; ++iter) {
+        //每轮开头复查点数：上一轮可能把首点 erase 掉，只剩 1 个点就无法再判断。
         if (l.size() < 2) {return false;}
+        //把折线转成位姿序列。关键点：首点航向 = 首段方向，末点航向 = 末段方向，中间点 = 前后两段单位向量之和。这就是注释说的“按当前折线航向”，而不是原轮廓切线。
         auto poses = polylineToPoses(l);
+        //对首尾位姿各做一次 poseSafe(..., 0.005)：车辆外廓所有采样点在 dist_forbidden_ 上的值必须 ≥ 5 mm
         const bool front_ok = grid_.poseSafe(poses.front(), vehicle_, 0.005);
         const bool back_ok = grid_.poseSafe(poses.back(), vehicle_, 0.005);
+        //两端都安全即成功退出，不再裁剪。
         if (front_ok && back_ok) {return true;}
-
+        //首端不安全：d 是从首点指向第二点的向量，即“向内”的方向。
         if (!front_ok) {
           const Vec2 d = l[1] - l[0];
+          //首段剩余长度 ≤ 0.101 m（0.10 m 步长 + 1 mm 容差）时，再移 0.1 m 会留下零长甚至反向段，所以直接删掉整个首点；否则首点沿 d 前进 0.10 m，
+          // 完成一次内缩。
           if (d.norm() <= 0.101) {
             l.erase(l.begin());
           } else {
             l.front() += d.normalized() * 0.10;
           }
         }
+        //完首点后再次检查：可能只剩 1 个点。
         if (l.size() < 2) {return false;}
+        //末端完全对称：d = l[n-2] - l.back() 指向前一个点；≤0.101 m 就 pop_back()，否则末点沿 d 移动 0.10 m。注意两端在同一轮里都会按需各缩一次。
         if (!back_ok) {
           const Vec2 d = l[l.size() - 2] - l.back();
           if (d.norm() <= 0.101) {
@@ -506,22 +557,27 @@ bool CoveragePlanner::trimSegmentToSafe(CleaningSegment & seg) const
           }
         }
       }
+      //200 轮仍调不出安全端点 → 整段放弃。
       return false;
     };
-
+    //第一次调用：对生成器给出的原始折线做端点收缩。
   if (!trim_ends(line)) {return false;}
 
   // 关键：最终路径会用 resamplePolyline(line, 0.1) 重新采样。
   // 重采样后首点的航向可能取的是“下一段”的方向，和原始首段不同，
   // 因此必须对重采样后的折线再做一次端点安全检查。
+  //按弧长每 0.1 m 采一个点，强制包含首尾。若首段短于 0.1 m，第二个采样点会落到下一段上，首点航向随之改变——这正是上面注释的成因。
   line = resamplePolyline(line, 0.10);
+  //|| 短路：点数不够就不调 lambda；否则对重采样后的折线再做一次端点收缩。
   if (line.size() < 2 || !trim_ends(line)) {return false;}
-
+  //拿到最终会用于执行的 0.1 m 位姿序列。
   auto poses = polylineToPoses(line);
   // 内部点也要安全；若中间存在坏点，说明该段跨过了障碍拐角，保守丢弃。
+  //不只查两端，内部每个点也以 5 mm 净距检查。中间出现坏点说明这一段跨过了障碍拐角，保守起见整段丢弃，而不是在坏点处再切成两段。
   for (const auto & p : poses) {
     if (!grid_.poseSafe(p, vehicle_, 0.005)) {return false;}
   }
+  //裁剪和重采样后旧长度已失效，重新累加各小段欧氏距离。
   seg.length = polylineLength(line);
   return seg.length >= cfg_.min_segment_length;
 }
@@ -534,20 +590,36 @@ bool CoveragePlanner::trimSegmentToSafe(CleaningSegment & seg) const
 // 1.05 的来源：安全外廓横向半宽 ≈ 刷半宽 0.496 + 安全距离 0.5 = 0.996m，
 // 再加约 0.05m（半个 0.1m 栅格）的离散/曲率裕量；上限受 interior_clearance
 // 约束：1.60 - 刷半宽 0.496 ≈ 1.104m，超过它轮廓扫幅会侵入内部核心区。
+/*
+为一个 Island 生成沿禁行区等距边界的清扫段。它不是把整条轮廓直接作为一条路径，而是先提取边界，再按“车辆碰撞安全 + 曲率可执行”切成若干短折线；断开处交给 Hybrid A* 做转弯连接。
+1. 整体思路
+构造安全区域掩码
+在本岛内，只保留距离禁行区 >= contour_offset 的格子（默认约 1.05 m）。这块区域的边界，就是靠近禁行区的沿边清扫位置。
+提取轮廓
+用 findContours 取所有边界，包括外轮廓和孔洞。孔洞可能来自树、建筑等障碍物。
+过滤与规整
+丢掉点数太少、面积太小的孔；用 approxPolyDP 去掉栅格锯齿；转成世界坐标、闭合、按固定步长重采样。
+切分可执行段
+沿重采样后的折线逐点检查：车辆安全外廓是否安全、局部曲率是否超过车辆最小转弯半径允许值。不安全或急弯处断开。
+裁剪与输出
+子段长度达标后，调用 trimSegmentToSafe() 做最后端点安全收缩，通过后才作为 CleaningSegment 输出。
+关键理解：轮廓只是几何线索，真正输出的是一组车辆可以直接执行的平滑子段；段与段之间的非完整转弯由后续 Hybrid A* 负责。
+*/
 std::vector<CleaningSegment> CoveragePlanner::buildContourSegments(const Island & island)
 {
   std::vector<CleaningSegment> out;
+  //如果配置关闭沿边轮廓，直接返回空。
   if (!cfg_.enable_contour) {return out;}
 
-  // 在距离禁行区 contour_offset 的等距线上找轮廓。
-  // 比 centerSeed 边界略往里一点，给足迹纵向留一点余量。
-  cv::Mat1b level = cv::Mat1b::zeros(grid_.height(), grid_.width());
-  const cv::Mat1f & d = grid_.distForbidden();
+  //② 构造 level 二值掩码
+  cv::Mat1b level = cv::Mat1b::zeros(grid_.height(), grid_.width());  //新建一张和栅格同尺寸的 8 位单通道图，初始全 0。
+  const cv::Mat1f & d = grid_.distForbidden();  //拿到禁区距离场的只读引用，单位是米。
   for (int r = 0; r < grid_.height(); ++r) {
-    const int * lrow = island_labels_.ptr<int>(r);
-    const float * drow = d.ptr<float>(r);
-    uint8_t * mrow = level.ptr<uint8_t>(r);
+    const int * lrow = island_labels_.ptr<int>(r);//当前行的岛标签；
+    const float * drow = d.ptr<float>(r);         //当前行的距离值；
+    uint8_t * mrow = level.ptr<uint8_t>(r);      //当前行要写入的掩码。用行指针比逐元素 at() 更快。
     for (int c = 0; c < grid_.width(); ++c) {
+      //只有“属于当前岛”且“距离禁区不少于 contour_offset”的格子才置为 255。
       if (lrow[c] == island.label && drow[c] >= cfg_.contour_offset) {
         mrow[c] = 255;
       }
@@ -555,19 +627,24 @@ std::vector<CleaningSegment> CoveragePlanner::buildContourSegments(const Island 
   }
   if (cv::countNonZero(level) == 0) {return out;}
 
-  std::vector<std::vector<cv::Point>> contours;
+  // ③ 提取轮廓
+  std::vector<std::vector<cv::Point>> contours;     //存放所有轮廓，每条轮廓是一串像素坐标。
   // RETR_LIST 取所有轮廓（外轮廓和孔洞），因为树/建筑可能形成内部孔洞；
   // CHAIN_APPROX_NONE 保留全部像素点，后续再按米制容差简化。
   cv::findContours(level, contours, cv::RETR_LIST, cv::CHAIN_APPROX_NONE);
+  //没有轮廓则退出。
   if (contours.empty()) {return out;}
-
+  //④ 准备两个阈值
+  // eps_px把米制简化容差换成像素。默认 0.12 m / 0.1 m = 1.2 px；下限 0.05 m 防止设置过小导致锯齿保留过多。
+  // max_curvature最大允许曲率，等于最小转弯半径的倒数。max(0.1, ...) 防止半径为 0 时除零。
   const double eps_px = std::max(0.05, cfg_.contour_approx_eps) / grid_.resolution();
   const double max_curvature = 1.0 / std::max(0.1, vehicle_.planning_radius);
 
   for (const auto & contour : contours) {
+    //像素点太少的轮廓通常是噪声或极小孔，直接跳过。
     if (contour.size() < 12) {continue;}
-    // 跳过很小的孔洞（单棵树/灯杆）。这些位置的沿边段通常只有 1~2m，
-    // 却会制造大量断点；牛耕车道和相邻轮廓的扫幅通常已经能覆盖其周边。
+    // 跳过很小的孔洞（单棵树/灯杆）。这些位置的沿边段通常只有 1~2m， 却会制造大量断点；牛耕车道和相邻轮廓的扫幅通常已经能覆盖其周边。
+    //把像素面积换算成平方米。
     const double contour_area = cv::contourArea(contour) *
       grid_.resolution() * grid_.resolution();
     if (contour_area < cfg_.min_contour_area) {continue;}
