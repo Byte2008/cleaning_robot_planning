@@ -10,14 +10,22 @@
 
 namespace ocp
 {
+  //匿名命名空间（unnamed namespace）。它相当于现代 C++ 版的 static：里面的函数只有内部链接，仅在本翻译单元（这个 .cpp）可见。
+  // 好处是 getDouble 这种通用名字不会和其他 .cpp 里的同名函数发生链接冲突，也不会暴露到符号表中。
 namespace
 {
-// 从 JSON 中安全读取 double，缺字段时给出明确错误。
+// const nlohmann::json &：json 对象可能很大，用 const 引用避免拷贝，同时保证函数不修改它。
+//字段名的 C 字符串。选它是因为下面要和字符串字面量拼接；调用处传的都是字面量（如 "wheelbase_m"），不需要 std::string 的构造开销。
+//函数本身不检查 nullptr，调用方需保证传入有效字符串。
 double getDouble(const nlohmann::json & j, const char * key)
 {
+  //contains() 是 nlohmann::json 提供的成员检查：对象里有这个 key 才返回 true。对非对象类型（数组、标量）它返回 false 而不抛异常，
+  //所以这里同时承担了"顶层不是对象"的防护。
   if (!j.contains(key)) {
     throw std::runtime_error(std::string("vehicle_model 缺少字段: ") + key);
   }
+  //at(key) 按下标取值的引用；contains 已确认存在，所以这里不会再抛 out_of_range。 get<double>() 做显式类型转换：
+  //JSON 数字（整数或浮点）都能转 double；如果字段是字符串 "0.5"，会抛 type_error 而不是静默转换——这也是"安全读取"的另一层含义。
   return j.at(key).get<double>();
 }
 }  // namespace
